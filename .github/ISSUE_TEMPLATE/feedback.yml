@@ -1,0 +1,20 @@
+name: 피드백
+description: OW 팀 빌더에 대한 의견을 자유롭게 (상성이 이상하다, 이 조합은 말이 안 된다, 프로 경기에서는 이랬다 등)
+title: "[피드백] "
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: opinion
+    attributes:
+      label: 의견
+      description: 채팅하듯 편하게 쓰세요. 영웅 이름은 별명(볼, 디바, 퀸 등)도 괜찮습니다. 저장소 주인이 모아서 읽고 상성 가중치에 반영한 뒤, 이 이슈에 무엇을 바꿨는지 답하고 닫습니다.
+      placeholder: |
+        예) 볼은 라인·라마 상대로는 괜찮지만 윈스턴 같은 맞다이브 탱커 상대로는 구림.
+        오리사는 투창을 턴마다 맞출 수 있으면 볼 상대로 괜찮음. 마우가는 화력이 세서 볼이 불리.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: 보고 있던 화면 (자동 입력)
+      description: 사이트에서 넘어왔다면 채워져 있습니다. 지워도 됩니다.

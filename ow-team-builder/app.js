@@ -305,13 +305,14 @@
     $('#search').addEventListener('input', renderRoster);
     $('#matrix').addEventListener('click', (e) => {
       const td = e.target.closest('td[data-a]'); if (!td) return;
-      const q = new URLSearchParams({ template: 'counter-feedback.yml', title: `[상성] ${td.dataset.a} vs ${td.dataset.b}`, hero_a: td.dataset.a, hero_b: td.dataset.b, current: td.dataset.cur });
+      const q = new URLSearchParams({ template: 'feedback.yml', title: `[피드백] ${td.dataset.a} vs ${td.dataset.b}`, context: `시뮬레이터 상성표: ${td.dataset.a} vs ${td.dataset.b} (지금 ${td.dataset.cur}) | ${location.href}` });
       window.open('https://github.com/chihungim/chihungim.github.io/issues/new?' + q, '_blank', 'noopener');
     });
     $('#swaps').addEventListener('click', (e) => {
       const c = e.target.closest('[data-swap]'); if (!c) return;
       state.ally[Number(c.dataset.swap)] = c.dataset.id; render();
     });
+    $('#feedback').onclick = () => window.open('https://github.com/chihungim/chihungim.github.io/issues/new?' + new URLSearchParams({ template: 'feedback.yml', context: `시뮬레이터: ${location.href}` }), '_blank', 'noopener');
     $('#optimize').onclick = optimize;
     $('#reset').onclick = () => { state.ally = Array(5).fill(null); state.enemy = Array(5).fill(null); state.active = { side: 'ally', k: 0 }; render(); };
     $('#share').onclick = async () => {

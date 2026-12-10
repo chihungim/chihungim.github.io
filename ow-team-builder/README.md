@@ -52,14 +52,9 @@ python -m http.server -d ow-team-builder 8000
 - 합치는 규칙: 단계 −3..+3을 1단계 1.5%p로 환산합니다. 저장소 주인 의견은 나무위키를 덮어쓰고, 다른 피드백은 1건당 나무위키의 2배 무게로 평균합니다. 2.5단계 이상은 하드 카운터(⚠)로 표시합니다.
 
 ### 피드백 받기
-1. 상성표 칸, 영웅 옆 ✎, 시뮬레이터 상성표 칸 중 하나를 누르면 GitHub 이슈 양식(`.github/ISSUE_TEMPLATE/counter-feedback.yml`)이 열립니다. 영웅 A·B는 미리 채워져 있고, 라벨은 `counter-feedback`입니다.
-2. 반영은 아래 명령으로 합니다.
-   ```bash
-   node ow-team-builder/_tools/apply-feedback.mjs                   # 미리보기
-   node ow-team-builder/_tools/apply-feedback.mjs --write --close   # 원장·사전 갱신 + 이슈에 결과 댓글 후 닫기
-   git add -A ow-team-builder && git commit -m "counter feedback" && git push
-   ```
-   저장소 Settings → General → Features → **Issues**가 켜져 있어야 합니다.
+- 사이트의 "피드백" 버튼이나 상성표 칸·✎를 누르면 평문 이슈 양식(`.github/ISSUE_TEMPLATE/feedback.yml`, 라벨 `feedback`)이 열립니다. 채팅하듯 자유롭게 쓰면 되고, 보고 있던 화면은 자동으로 채워집니다.
+- 반영: `node ow-team-builder/_tools/feedback-inbox.mjs`로 열린 의견을 읽습니다. 의견을 해석해 `_tools/counters/feedback.json`에 `{a, b, lv, issue, src}` 항목을 추가하고, `build-counters.mjs`를 실행한 뒤 이슈에 바꾼 내용을 답하고 닫습니다. (Claude에게 "피드백 반영해"라고 하면 이 과정을 대신 합니다.)
+- 저장소 Settings → General → Features → **Issues**가 켜져 있어야 합니다.
 
 ## 넥슨 원식 (`app-assets/hcbVQ783.js`의 `ri()`)
 ```
