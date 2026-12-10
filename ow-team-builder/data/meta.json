@@ -1,12 +1,44 @@
 {
- "generatedAt": "2026-12-10T14:49:07.752Z",
+ "generatedAt": "2026-12-10T16:03:25.148Z",
  "season": "2026: 6시즌",
- "seasonRefreshedAt": "2026-12-10T01:02:56.81+09:00",
+ "seasonRefreshedAt": "2026-12-11T01:01:18.737+09:00",
  "interactionSeason": "2026: 5시즌",
  "tiers": [
   {
    "tier": 0,
    "name": "모든 등급"
+  },
+  {
+   "tier": 1,
+   "name": "브론즈"
+  },
+  {
+   "tier": 2,
+   "name": "실버"
+  },
+  {
+   "tier": 3,
+   "name": "골드"
+  },
+  {
+   "tier": 4,
+   "name": "플래티넘"
+  },
+  {
+   "tier": 5,
+   "name": "에메랄드"
+  },
+  {
+   "tier": 6,
+   "name": "다이아몬드"
+  },
+  {
+   "tier": 7,
+   "name": "마스터"
+  },
+  {
+   "tier": 8,
+   "name": "그랜드마스터·챔피언"
   }
  ],
  "maps": [
