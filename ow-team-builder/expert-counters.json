@@ -1,0 +1,11 @@
+{
+ "about": "전문가 상성 사전. a 가 b 를 상대로 pp(%p)만큼 유리하다. 래더 통계의 교체 편향·스머프 편향을 보정하기 위한 사람의 판단이며, 앱의 '상성 사전 반영' 슬라이더 비율만큼 데이터 상성에 더해진다. hard: true 인 항목은 경고(⚠) 대상. 영웅 id 는 data/meta.json 의 id 를 쓴다. 자유롭게 고쳐서 PR/커밋하세요.",
+ "version": 1,
+ "pairs": [
+  { "a": "reaper",       "b": "winston", "pp": 5, "hard": true, "src": "사용자 피드백: 월즈 Dallas Fuel(윈스턴) vs Zeta, 지브롤터" },
+  { "a": "junker-queen", "b": "winston", "pp": 3, "hard": true, "src": "사용자 피드백" },
+  { "a": "hanzo",        "b": "winston", "pp": 3, "hard": true, "src": "사용자 피드백: 월즈 Dallas Fuel vs Zeta" },
+  { "a": "dva",          "b": "winston", "pp": 3, "hard": true, "src": "사용자 피드백: 월즈 Dallas Fuel vs Zeta" },
+  { "a": "bastion",      "b": "winston", "pp": 3, "hard": true, "src": "통념" }
+ ]
+}
