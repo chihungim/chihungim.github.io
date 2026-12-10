@@ -47,16 +47,39 @@
       #ow-embed-panel .pos{color:#4f95ff}#ow-embed-panel .neg{color:#f87575}
       #ow-embed-panel h4{margin:10px 0 4px;font-size:12px;color:#9aa0a6;font-weight:600}
       #ow-embed-panel .sw{font-size:12px;padding:1px 0}
-      #ow-embed-panel.min .body{display:none}
+      #ow-embed-panel.min .body,#ow-embed-panel.min .exp{display:none}
+      #ow-embed-panel .exp{border-top:1px solid #2c3038;padding:8px 12px;display:flex;gap:8px;align-items:center}
+      #ow-embed-panel .exp button{background:#ff9c38;color:#1b1206;border:0;border-radius:6px;padding:5px 10px;font:inherit;font-weight:700;cursor:pointer}
+      #ow-embed-panel .exp button[disabled]{opacity:.5;cursor:wait}
     </style>
     <header><b>임베딩 모델 예상 승률</b><span class="sub" id="owe-toggle">접기</span></header>
-    <div class="body"><div class="sub">모델 학습 중…</div></div>`;
+    <div class="body"><div class="sub">모델 학습 중…</div></div>
+    <div class="exp"><button id="owe-export">데이터 내보내기</button><span class="sub" id="owe-export-log">GitHub Pages용 전체 데이터</span></div>`;
   document.body.appendChild(box);
   box.querySelector('header').onclick = () => {
     box.classList.toggle('min');
     box.querySelector('#owe-toggle').textContent = box.classList.contains('min') ? '펼치기' : '접기';
   };
   const body = box.querySelector('.body');
+
+  // GitHub Pages 용 데이터 내보내기: 이 페이지 안에서 전 등급·전장을 학습해 JSON 한 파일로 내려받는다.
+  // → node ow-team-builder/_tools/refresh.mjs --from <파일>
+  box.querySelector('#owe-export').onclick = async (ev) => {
+    const btn = ev.currentTarget, logEl = box.querySelector('#owe-export-log');
+    btn.disabled = true;
+    try {
+      const res = await OWBuild.build({ log: (m) => { logEl.textContent = m; } });
+      const blob = new Blob([JSON.stringify(res)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ow-team-builder-data-${res.meta.generatedAt.slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      logEl.textContent = `완료 (${Math.round(blob.size / 1024)}KB) → refresh.mjs --from`;
+    } catch (e) {
+      logEl.textContent = '실패: ' + e.message;
+    } finally { btn.disabled = false; }
+  };
 
   const sgn = (x, d = 1) => (x > 0 ? '+' : '') + x.toFixed(d);
   const cls = (x) => (x > 0.05 ? 'pos' : x < -0.05 ? 'neg' : '');

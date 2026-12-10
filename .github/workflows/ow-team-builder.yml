@@ -1,8 +1,8 @@
 name: ow-team-builder
 
 # master 의 ow-team-builder/ 를 gh-pages 의 /ow-team-builder/ 로 배포한다.
-# 데이터(data/*.json)는 넥슨 API가 해외 IP를 막기 때문에 여기서 받지 않는다.
-#  → 한국 IP의 PC에서 `node ow-team-builder/_tools/refresh.mjs` 로 갱신·푸시하면 이 워크플로가 배포한다.
+# 데이터(data/*.json)는 넥슨 API가 브라우저 밖 요청을 403으로 막기 때문에 여기서 받지 않는다.
+#  → 유저스크립트 [데이터 내보내기] + `refresh.mjs --from <파일>` 로 푸시하면 이 워크플로가 배포한다.
 on:
   workflow_dispatch:
   push:
