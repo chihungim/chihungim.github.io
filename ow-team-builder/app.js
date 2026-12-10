@@ -150,11 +150,11 @@
       const tip = `데이터 ${sgn(d)}%p` + (src ? ` · 사전 ${sgn(e)}%p (${src.src})` : '');
       const alpha = Math.min(Math.abs(v) / 6, 1) * 0.55;
       const bg = v > 0.3 ? `rgba(63,169,245,${alpha})` : v < -0.3 ? `rgba(229,72,77,${alpha})` : '';
-      return `<td title="${esc(tip)}" style="${bg ? `background:${bg}` : ''}">${sgn(v)}${src && state.we ? '<sup>★</sup>' : ''}</td>`;
+      return `<td title="${esc(tip + ' · 클릭하면 피드백')}" data-a="${esc(heroById.get(a)?.name ?? a)}" data-b="${esc(heroById.get(b)?.name ?? b)}" data-cur="${sgn(v)}%p" style="cursor:pointer;${bg ? `background:${bg}` : ''}">${sgn(v)}${src && state.we ? '<sup>★</sup>' : ''}</td>`;
     };
     return `<table class="mx"><tr><th></th>${B.map((b) => `<th>${nm(b.id)}</th>`).join('')}</tr>` +
       A.map((a) => `<tr><th class="mx__row">${nm(a.id)}</th>${B.map((b) => cell(a.id, b.id)).join('')}</tr>`).join('') +
-      `</table><p class="mx__note">숫자는 우리 영웅이 그 상대에게 갖는 상성(%p). ★는 상성 사전이 반영된 칸입니다.</p>`;
+      `</table><p class="mx__note">숫자는 우리 영웅이 그 상대에게 갖는 상성(%p). ★는 상성 사전이 반영된 칸입니다. 칸을 누르면 그 상성에 대한 피드백 양식이 열립니다.</p>`;
   }
 
   // ---------- UI ----------
@@ -303,6 +303,11 @@
       advance(); render();
     });
     $('#search').addEventListener('input', renderRoster);
+    $('#matrix').addEventListener('click', (e) => {
+      const td = e.target.closest('td[data-a]'); if (!td) return;
+      const q = new URLSearchParams({ template: 'counter-feedback.yml', title: `[상성] ${td.dataset.a} vs ${td.dataset.b}`, hero_a: td.dataset.a, hero_b: td.dataset.b, current: td.dataset.cur });
+      window.open('https://github.com/chihungim/chihungim.github.io/issues/new?' + q, '_blank', 'noopener');
+    });
     $('#swaps').addEventListener('click', (e) => {
       const c = e.target.closest('[data-swap]'); if (!c) return;
       state.ally[Number(c.dataset.swap)] = c.dataset.id; render();

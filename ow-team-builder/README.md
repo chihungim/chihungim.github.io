@@ -10,6 +10,8 @@
 ```
 ow-team-builder/
 ├─ index.html, app.js, style.css    정적 웹앱 (학습된 JSON만 읽음)
+├─ counters.html                    55×55 상성표 + 영웅별 유리/불리 (피드백 링크)
+├─ expert-counters.json             상성 사전 (자동 생성)
 ├─ model.js                          학습 라이브러리 (브라우저/Node 공용, 의존성 없음)
 ├─ ow-teambuilder-embed.user.js      넥슨 사이트 위에 패널을 띄우는 유저스크립트 (빌드 산출물)
 ├─ data/                             meta.json, tier-<t>.json (학습 결과)
@@ -41,6 +43,23 @@ node ow-team-builder/_tools/build-data.mjs --tiers 0 --no-maps   # 빌드만
 node ow-team-builder/_tools/build-userscript.mjs
 python -m http.server -d ow-team-builder 8000
 ```
+
+## 상성 사전과 피드백
+- `counters.html`: 55×55 상성표와 영웅별 유리/불리 목록
+- `expert-counters.json`: 앱이 쓰는 상성 사전입니다. `_tools/build-counters.mjs`가 아래 두 원천을 합쳐 자동으로 생성합니다.
+  - `_tools/counters/namu.json`: 나무위키 각 영웅 문서 상성 항목의 판정(양쪽 문서 평균)을 숫자 행렬로 바꾼 것입니다. 판정 라벨만 쓰고 본문은 넣지 않았습니다.
+  - `_tools/counters/feedback.json`: 반영된 피드백 원장입니다.
+- 합치는 규칙: 단계 −3..+3을 1단계 1.5%p로 환산합니다. 저장소 주인 의견은 나무위키를 덮어쓰고, 다른 피드백은 1건당 나무위키의 2배 무게로 평균합니다. 2.5단계 이상은 하드 카운터(⚠)로 표시합니다.
+
+### 피드백 받기
+1. 상성표 칸, 영웅 옆 ✎, 시뮬레이터 상성표 칸 중 하나를 누르면 GitHub 이슈 양식(`.github/ISSUE_TEMPLATE/counter-feedback.yml`)이 열립니다. 영웅 A·B는 미리 채워져 있고, 라벨은 `counter-feedback`입니다.
+2. 반영은 아래 명령으로 합니다.
+   ```bash
+   node ow-team-builder/_tools/apply-feedback.mjs                   # 미리보기
+   node ow-team-builder/_tools/apply-feedback.mjs --write --close   # 원장·사전 갱신 + 이슈에 결과 댓글 후 닫기
+   git add -A ow-team-builder && git commit -m "counter feedback" && git push
+   ```
+   저장소 Settings → General → Features → **Issues**가 켜져 있어야 합니다.
 
 ## 넥슨 원식 (`app-assets/hcbVQ783.js`의 `ri()`)
 ```

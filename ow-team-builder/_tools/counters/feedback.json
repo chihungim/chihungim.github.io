@@ -1,0 +1,77 @@
+{
+ "about": "반영된 상성 피드백 원장. lv = a 가 b 상대로의 단계(-3..+3). owner=true 는 저장소 주인 의견으로 나무위키를 덮어쓴다. issue = 출처 GitHub 이슈 번호.",
+ "entries": [
+  {
+   "a": "reaper",
+   "b": "winston",
+   "lv": 3,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅: 월즈 Dallas Fuel(윈스턴) vs Zeta, 지브롤터",
+   "at": "2026-12-11"
+  },
+  {
+   "a": "junker-queen",
+   "b": "winston",
+   "lv": 2,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅",
+   "at": "2026-12-11"
+  },
+  {
+   "a": "hanzo",
+   "b": "winston",
+   "lv": 2,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅: 월즈 Dallas Fuel vs Zeta",
+   "at": "2026-12-11"
+  },
+  {
+   "a": "dva",
+   "b": "winston",
+   "lv": 2,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅: 월즈 Dallas Fuel vs Zeta",
+   "at": "2026-12-11"
+  },
+  {
+   "a": "bastion",
+   "b": "winston",
+   "lv": 2,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅 + 통념",
+   "at": "2026-12-11"
+  },
+  {
+   "a": "winston",
+   "b": "wrecking-ball",
+   "lv": 2,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅: 볼은 맞다이브 탱커 윈스턴에 불리(아이치 가위바위보 영상 예시)",
+   "at": "2026-12-11"
+  },
+  {
+   "a": "mauga",
+   "b": "wrecking-ball",
+   "lv": 2,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅: 볼이 한 번 찍을 때 마우가 화력이 너무 셈",
+   "at": "2026-12-11"
+  },
+  {
+   "a": "wrecking-ball",
+   "b": "orisa",
+   "lv": 0,
+   "by": "chihungim",
+   "owner": true,
+   "src": "채팅: 볼 vs 오리사는 불리로 보기 어려움(투창 적중에 따라 다름)",
+   "at": "2026-12-11"
+  }
+ ]
+}
