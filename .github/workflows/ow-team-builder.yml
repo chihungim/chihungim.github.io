@@ -43,7 +43,7 @@ jobs:
           rsync -a --exclude '_tools' ow-team-builder/ /tmp/pages/ow-team-builder/
           # 캐시 무효화: Pages 는 정적 파일을 10분 캐시하므로 새 HTML 이 옛 JS/CSS 를 쓰지 않게 버전을 붙인다
           V="${GITHUB_SHA::7}"
-          sed -i -e "s#href=\"style.css\"#href=\"style.css?v=$V\"#" -e "s#src=\"app.js\"#src=\"app.js?v=$V\"#" /tmp/pages/ow-team-builder/index.html
+          sed -i -e "s#href=\"style.css\"#href=\"style.css?v=$V\"#" -e "s#src=\"app.js\"#src=\"app.js?v=$V\"#" /tmp/pages/ow-team-builder/index.html /tmp/pages/ow-team-builder/counters.html
           grep -q "app.js?v=$V" /tmp/pages/ow-team-builder/index.html
           cd /tmp/pages
           git config user.name "github-actions[bot]"
