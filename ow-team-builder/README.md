@@ -12,23 +12,33 @@ ow-team-builder/
 ├─ index.html, app.js, style.css    정적 웹앱 (학습된 JSON만 읽음)
 ├─ model.js                          학습 라이브러리 (브라우저/Node 공용, 의존성 없음)
 ├─ ow-teambuilder-embed.user.js      넥슨 사이트 위에 패널을 띄우는 유저스크립트 (빌드 산출물)
-├─ data/                             meta.json, tier-<0..8>.json, status.json (Actions가 갱신)
+├─ data/                             meta.json, tier-<t>.json (학습 결과)
 └─ _tools/                           Jekyll이 무시하는 빌드 도구
-   ├─ build-data.mjs                 Labs API → 학습 → data/*.json
+   ├─ build-core.js                  Labs API → 학습 → JSON (브라우저/Node 공용)
+   ├─ build-data.mjs                 Node CLI: data/*.json 생성
+   ├─ refresh.mjs                    build-data + git commit + push
    ├─ build-userscript.mjs           header + model.js + overlay.js → user.js
    ├─ overlay.js, userscript-header.txt
 ```
-`.github/workflows/ow-team-builder.yml`이 매일 04:17(KST)에 실행됩니다. 데이터를 받아 학습한 뒤 `master`에 커밋하고 `gh-pages/ow-team-builder/`에 배포합니다.
-수동 실행: Actions 탭 → ow-team-builder → Run workflow.
 
-github.io에서는 넥슨 API를 직접 호출할 수 없습니다(CORS). 그래서 학습은 Actions(서버)에서 하고, 페이지는 결과 JSON만 읽습니다.
+## 데이터 갱신 (중요)
+넥슨 API는 **해외 IP를 403으로 막습니다**. GitHub Actions 러너에서 확인한 결과 `/Labs/*`, `/Hero/meta`, `/HeroRate/filters` 모두 403이었습니다.
+그래서 데이터는 **한국 IP의 PC**에서 만듭니다.
+
+```bash
+git clone https://github.com/chihungim/chihungim.github.io && cd chihungim.github.io
+node ow-team-builder/_tools/refresh.mjs     # 전 등급(9개) + 전장 31개 학습 → 커밋 → 푸시 (약 30초~1분, Node 18+)
+```
+푸시하면 `.github/workflows/ow-team-builder.yml`이 `gh-pages/ow-team-builder/`로 배포합니다(1~2분).
+github.io에서는 넥슨 API를 직접 호출할 수도 없어서(CORS), 페이지는 미리 학습된 JSON만 읽습니다.
+
+현재 저장소에 들어 있는 데이터는 "모든 등급"뿐입니다. 위 명령을 한 번 실행하면 등급별 데이터가 채워집니다.
 
 ## 로컬 실행
 ```bash
-node ow-team-builder/_tools/build-data.mjs            # 전 등급 + 전장 (약 1~2분)
-node ow-team-builder/_tools/build-data.mjs --tiers 0 --no-maps
+node ow-team-builder/_tools/build-data.mjs --tiers 0 --no-maps   # 빌드만
 node ow-team-builder/_tools/build-userscript.mjs
-npx serve ow-team-builder                            # 또는 python -m http.server
+python -m http.server -d ow-team-builder 8000
 ```
 
 ## 넥슨 원식 (`app-assets/hcbVQ783.js`의 `ri()`)
@@ -75,6 +85,6 @@ API: `overwatch-api.nexon.com` `/Labs/{seasons,heroes,pairs,combos}`, `/Hero/met
 
 ## 한계
 - 공개 API에 5대5 경기 단위 데이터가 없습니다. 그래서 팀 단위 보정은 검증하지 못했습니다.
-- 넥슨 API가 해외 IP(Actions 러너)를 막으면 자동 갱신이 실패합니다. 이때는 `data/status.json`에 오류가 남고, 페이지는 이전 데이터를 씁니다.
+- 자동 갱신이 없습니다(넥슨 API의 해외 IP 차단). 데이터가 7일 넘게 지나면 페이지 하단에 경고가 표시됩니다.
 
 비공식 팬 프로젝트이며 넥슨·블리자드와 관계없습니다.
