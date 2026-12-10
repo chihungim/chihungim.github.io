@@ -33,6 +33,10 @@ jobs:
       - name: Build userscript
         run: node ow-team-builder/_tools/build-userscript.mjs
 
+      # 상황표(conditions.json)·피드백 원장·나무위키 행렬만 고쳐서 푸시해도 사이트에 반영되게 상성 사전을 다시 만든다
+      - name: Build counters
+        run: node ow-team-builder/_tools/build-counters.mjs
+
       - name: Deploy to gh-pages/ow-team-builder
         run: |
           set -e

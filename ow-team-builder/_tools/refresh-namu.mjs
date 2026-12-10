@@ -9,13 +9,16 @@
  * 파일은 namu.wiki 에서 "나무위키 상성 내보내기" 북마클릿(update.html)으로 받는다.
  * counters/namu.json 을 교체하고 build-counters 로 expert-counters.json 을 다시 만든다.
  * 피드백 원장(counters/feedback.json)은 그대로 유지되어 다시 합쳐진다.
+ * 끝에 상황표(counters/conditions.json)의 별칭에 매칭되지 않은 괄호 조건을 빈도순으로 출력한다.
+ * 자주 나오는 것은 새 상황 후보다. 승인하면 conditions.mjs 로 추가(add)하거나 기존 상황의 별칭(alias)으로 넣는다.
+ * 승인 전에는 그 조건의 판정이 기본값(평균)에만 들어간다.
  */
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { buildCounters } from './build-counters.mjs';
+import { buildCounters, printUnmatched } from './build-counters.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..', '..');
@@ -48,10 +51,16 @@ try {
   const filled = [...n.m].filter((c) => c !== '.').length;
   if (n.stats?.pages != null && n.stats.pages < H * 0.6) throw new Error(`영웅 문서를 ${n.stats.pages}/${H}개만 읽었습니다. 나무위키 구조가 바뀌었을 수 있으니 반영하지 않습니다.`);
   if (filled < ((H * (H - 1)) / 2) * 0.3) throw new Error(`상성이 ${filled}쌍뿐입니다. 너무 적어서 반영하지 않습니다.`);
+  if (n.c != null && (!Array.isArray(n.c) || n.c.some((x) => !Array.isArray(x) || x.length !== 4 || typeof x[3] !== 'string' || x[3].length > 40))) throw new Error(`${file}: 조건별 판정(c) 형식이 이상합니다`);
+  if (n.c == null) console.log('이 파일에는 조건별 판정(c)이 없습니다(옛 북마클릿). 기본값만 갱신하고, 기존 조건별 판정은 비웁니다.');
   if (n.stats?.skipped?.length) console.log(`읽지 못한 문서: ${n.stats.skipped.join(', ')} (이 영웅들은 상대 문서의 판정만 씁니다)`);
 
   const before = pairMap(JSON.parse(await readFile(EXPERT, 'utf8')));
-  await writeFile(NAMU, JSON.stringify(n, null, 1) + '\n');
+  // 조건별 판정(c)은 한 줄에 하나씩
+  const { c: conds, ...rest } = n;
+  let body = JSON.stringify(rest, null, 1);
+  if (conds) body = body.replace(/\n}$/, `,\n "c": [\n${conds.map((x) => '  ' + JSON.stringify(x)).join(',\n')}\n ]\n}`);
+  await writeFile(NAMU, body + '\n');
   const after = await buildCounters();
   const am = pairMap(after);
   const ids = n.ids; const changed = [];
@@ -61,6 +70,9 @@ try {
   }
   console.log(`나무위키 ${n.collected}: 문서 ${n.stats?.pages ?? '?'}/${H}, 상성 ${filled}쌍 → expert-counters ${after.pairs.length}쌍, 바뀐 상성 ${changed.length}쌍`);
   changed.sort((x, y) => Math.abs(y[3] - y[2]) - Math.abs(x[3] - x[2])).slice(0, 15).forEach(([a, b, x, y]) => console.log(`  ${a} vs ${b}: ${x} → ${y}`));
+  console.log(`조건별 판정 ${n.c?.length ?? 0}개 → 상황별 값이 있는 쌍 ${after.pairs.filter((p) => p.cond).length}개`);
+  for (const c of after.conditions) if (c.kind !== 'base' && c.pairs) console.log(`  ${c.name}: ${c.pairs}쌍`);
+  printUnmatched(after);
 } catch (e) {
   console.error(e.message.split('\n')[0]);
   process.exitCode = 1;

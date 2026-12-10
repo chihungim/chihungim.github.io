@@ -179,3 +179,10 @@ button,select,input{font:inherit;color:inherit}
   .card.is-filled .card__img{animation:none}
   .tug__ally{transition:none}
 }
+
+/* 상황·특전 선택 줄 */
+.conds{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:13px}
+.conds__label{font:700 12px var(--body);color:var(--dim);letter-spacing:.04em}
+.conds__now{color:var(--text)}
+.chip--cond{font-size:12px;padding:3px 10px}
+.chip--cond.on{background:var(--accent);border-color:var(--accent);color:#1a1205}

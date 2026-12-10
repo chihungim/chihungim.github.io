@@ -10,8 +10,9 @@
 ```
 ow-team-builder/
 ├─ index.html, app.js, style.css    정적 웹앱 (학습된 JSON만 읽음)
-├─ counters.html                    영웅별 유리/불리 + 역할별로 잘라 보는 상성표 (피드백 링크)
-├─ expert-counters.json             상성 사전 (자동 생성)
+├─ counters.html                    영웅별 유리/불리 + 역할별로 잘라 보는 상성표 + 상황표 (피드백 링크)
+├─ expert-counters.json             상성 사전: 기본값 + 상황별 값 + 상황표 사본 (자동 생성)
+├─ namu-export.js                   나무위키 상성 내보내기 북마클릿 본체
 ├─ model.js                          학습 라이브러리 (브라우저/Node 공용, 의존성 없음)
 ├─ ow-teambuilder-embed.user.js      넥슨 사이트 위에 패널을 띄우는 유저스크립트 (빌드 산출물)
 ├─ data/                             meta.json, tier-<t>.json (학습 결과)
@@ -21,6 +22,13 @@ ow-team-builder/
    ├─ refresh.mjs                    --from <내보낸 파일> → data/ 교체 + commit + push
    ├─ build-userscript.mjs           → ow-teambuilder-embed.user.js, export.js(북마클릿용)
    ├─ export-ui.js                   북마클릿 진행 표시 + 다운로드
+   ├─ build-counters.mjs             counters/*.json → expert-counters.json
+   ├─ refresh-namu.mjs               --latest/--from → counters/namu.json 교체 + 새 상황 후보 출력 + commit + push
+   ├─ conditions.mjs, conditions-lib.mjs   상황표 편집 CLI / 별칭 매칭
+   ├─ feedback-inbox.mjs             열린 피드백 이슈 읽기
+   ├─ counters/namu.json             나무위키 판정 (기본 행렬 m + 조건별 판정 c)
+   ├─ counters/feedback.json         피드백 원장
+   ├─ counters/conditions.json       상황표
    ├─ overlay.js, userscript-header.txt
 ```
 
@@ -48,16 +56,46 @@ python -m http.server -d ow-team-builder 8000
 ```
 
 ## 상성 사전과 피드백
-- `counters.html`: 위쪽은 영웅 하나의 유리/불리 목록입니다. 아래쪽 상성표는 행·열을 역할(돌격/공격/지원/전체)로 잘라 보고, 숫자는 ±2.5%p 이상만 표시하며, 마우스를 올리면 행·열 영웅이 강조됩니다.
-- `expert-counters.json`: 앱이 쓰는 상성 사전입니다. `_tools/build-counters.mjs`가 아래 두 원천을 합쳐 자동으로 생성합니다.
-  - `_tools/counters/namu.json`: 나무위키 각 영웅 문서 상성 항목의 판정(양쪽 문서 평균)을 숫자 행렬로 바꾼 것입니다. 판정 라벨만 쓰고 본문은 넣지 않았습니다.
+- `counters.html`: 위쪽은 영웅 하나의 유리/불리 목록입니다. 아래쪽 상성표는 행·열을 역할(돌격/공격/지원/전체)로 잘라 보고, 숫자는 ±2.5%p 이상만 표시하며, 마우스를 올리면 행·열 영웅이 강조됩니다. 맨 아래 **상황표**에서 어떤 상황이 있고 각 상황에 상성이 몇 쌍 있는지 봅니다(`counters.html#conditions`).
+- `expert-counters.json`: 앱이 쓰는 상성 사전입니다. `_tools/build-counters.mjs`가 아래 세 파일을 합쳐 자동으로 생성합니다. 배포 워크플로도 매번 다시 만들기 때문에, 세 파일만 고쳐서 푸시해도 사이트에 반영됩니다.
+  - `_tools/counters/namu.json`: 나무위키 각 영웅 문서 상성 항목의 판정입니다. `m`은 양쪽 문서 평균 행렬(기본값), `c`는 괄호 조건이 붙은 판정 `[i, j, 단계, 조건 라벨]`입니다. 판정 라벨과 짧은 조건 라벨만 쓰고 본문은 넣지 않았습니다.
   - `_tools/counters/feedback.json`: 반영된 피드백 원장입니다.
-- 나무위키 갱신: `update.html`의 "나무위키 상성 내보내기" 북마클릿을 namu.wiki에서 실행(약 4분) → `node ow-team-builder/_tools/refresh-namu.mjs --latest`. 판정 라벨만 읽고, 한 문서에 조건별 판정이 여러 개면(예: 대인전 매우 불리, 팀파이트 유리) 평균합니다. 피드백 원장은 유지되어 다시 합쳐집니다.
-- 합치는 규칙: 단계 −3..+3을 1단계 1.5%p로 환산합니다. 저장소 주인 의견은 나무위키를 덮어쓰고, 다른 피드백은 1건당 나무위키의 2배 무게로 평균합니다. 2.5단계 이상은 하드 카운터(⚠)로 표시합니다.
+  - `_tools/counters/conditions.json`: **상황표**입니다(아래).
+- 나무위키 갱신: `update.html`의 "나무위키 상성 내보내기" 북마클릿을 namu.wiki에서 실행(약 4분) → `node ow-team-builder/_tools/refresh-namu.mjs --latest`. 피드백 원장과 상황표는 유지되어 다시 합쳐집니다.
+- 합치는 규칙: 단계 −3..+3을 1단계 1.5%p로 환산합니다. 저장소 주인 의견은 나무위키를 덮어쓰고, 다른 피드백은 1건당 나무위키의 2배 무게로 평균합니다. 2.5단계 이상은 하드 카운터(⚠)로 표시합니다. 한 쌍은 최대 ±3단계(±4.5%p)입니다.
+
+### 상황별 상성
+나무위키 판정에는 "라마트라 - 유리 (팀파이트) 약간 불리 (1대1)"처럼 조건이 붙은 것이 있습니다. 피드백에도 "창을 맞히면 괜찮다" 같은 조건부 의견이 옵니다. 이것을 상황별로 나눠 씁니다.
+- **기본값**(상황을 안 고름): 지금까지처럼 그 쌍의 모든 판정을 평균합니다. 상황을 안 고른 화면은 예전과 같습니다.
+- **상황별 값**: 나무위키 괄호 조건과 `cond`가 붙은 피드백을 같은 규칙으로 합친 뒤, 기본값에서 그쪽으로 **50%만** 옮깁니다(`기본 + 0.5 × (조건 판정 − 기본)`). 넥슨 데이터로 검증할 수 없는 값이라 보수적으로 넣습니다. 저장소 주인 피드백이 있는 상황은 그 값을 그대로 씁니다.
+- 화면: 팀 빌더 위쪽 "상황"에서 경기 상황(1대1, 한타, 운영 …)을 고르고, 라인업에 들어간 영웅의 개별 특전·스킬(오리사 보호 방벽 특전, 바스티온 강습 모드 …)은 버튼으로 켭니다. 영웅 전용 조건이 켜져 있으면 그 값이 우선하고, 없으면 고른 경기 상황, 그것도 없으면 기본값입니다. 상성표 칸의 ◆는 상황 값이 쓰인 칸입니다. 상성표 페이지에서도 같은 선택이 되고, 상황 값이 쓰인 칸은 초록 테두리입니다. 선택은 URL(`c=`, `k=`)에 남아 링크로 공유됩니다.
+
+### 상황표 (`_tools/counters/conditions.json`)
+상황표는 코드가 아니라 이 파일에 있습니다. build-counters와 사이트(expert-counters.json의 `conditions`로 복사됨)가 모두 이 파일을 읽으므로, 항목을 추가하면 코드 수정 없이 반영됩니다.
+- 항목: `id`, `name`(표시 이름), `kind`, `hero`(특전·스킬만), `desc`(설명), `aliases`(나무위키·피드백에서 같은 뜻으로 쓰는 표현), `match`(선택, 정규식), `added`(추가 날짜), `source`(출처), `oldIds`(합치거나 이름을 바꾸기 전 id).
+- `kind`: `situation`(경기 상황: 1대1, 한타, 운영, 공격 측, 수비 측, 근거리, 원거리, 궁극기 대결), `perk`(개별 특전: 영웅별), `skill`(영웅 스킬·형태: 바스티온 강습 모드, 라마트라 네메시스 형태, 메르시 발키리, 겐지 용검, 자리야 고에너지), `base`(평상시·수색 모드·옴닉 형태처럼 기본 상태를 뜻하는 표현. 기본값에만 들어감).
+- 별칭은 띄어쓰기, 전각 문자, 끝의 "시"를 무시하고 비교합니다("공격 시" = "공격"). 특전·스킬은 그 영웅이 낀 쌍에서만 매칭됩니다.
+
+### 상황표 갱신 방법
+1. **나무위키에서 새 조건이 나올 때**: `refresh-namu.mjs`가 끝에 상황표의 별칭에 매칭되지 않은 괄호 조건을 빈도순으로 출력합니다(2회 이상은 "새 상황 후보"). 언제든 `node ow-team-builder/_tools/conditions.mjs candidates`로 다시 볼 수 있습니다. 승인 전에는 그 조건의 판정이 기본값(평균)에만 들어갑니다.
+2. **승인하면** 아래 중 하나를 실행하고 커밋·푸시합니다(expert-counters.json은 자동으로 다시 만들어짐).
+   ```bash
+   node ow-team-builder/_tools/conditions.mjs alias macro "운영 및 팀파이트"            # 기존 상황의 별칭으로
+   node ow-team-builder/_tools/conditions.mjs add poke --name "포킹" --desc "멀리서 견제" --alias "견제,포킹"   # 새 경기 상황
+   node ow-team-builder/_tools/conditions.mjs add juno.hyper-ring --kind skill --hero juno --name "주노: 하이퍼 링" --alias "하이퍼 링 사용"   # 영웅 스킬
+   node ow-team-builder/_tools/conditions.mjs list                                       # 목록과 상성 쌍 수
+   ```
+3. **이름 바꾸기·합치기**: id가 깨지지 않게 전용 명령을 씁니다.
+   - `conditions.mjs rename <id> --name "새 이름"`: 옛 이름은 별칭으로 남습니다. `--id <새 id>`를 주면 옛 id가 `oldIds`에 남아, 피드백 원장의 `cond: "옛 id"`가 그대로 새 상황으로 연결됩니다.
+   - `conditions.mjs merge <없앨 id> <남길 id>`: 없앨 상황의 이름·별칭은 남길 상황의 별칭으로, id는 `oldIds`로 옮깁니다.
+   - 상황을 지우는 명령은 없습니다. 쓰지 않으려면 다른 상황에 합칩니다.
+4. **피드백에서 새 조건이 나올 때**: 아래 "피드백 받기" 참고.
 
 ### 피드백 받기
 - 사이트의 "피드백" 버튼이나 상성표 칸·✎를 누르면 평문 이슈 양식(`.github/ISSUE_TEMPLATE/feedback.yml`, 라벨 `feedback`)이 열립니다. 채팅하듯 자유롭게 쓰면 되고, 보고 있던 화면은 자동으로 채워집니다.
-- 반영: `node ow-team-builder/_tools/feedback-inbox.mjs`로 열린 의견을 읽습니다. 의견을 해석해 `_tools/counters/feedback.json`에 `{a, b, lv, issue, src}` 항목을 추가하고, `build-counters.mjs`를 실행한 뒤 이슈에 바꾼 내용을 답하고 닫습니다. (Claude에게 "피드백 반영해"라고 하면 이 과정을 대신 합니다.)
+- 반영: `node ow-team-builder/_tools/feedback-inbox.mjs`로 열린 의견을 읽습니다(끝에 상황표 id 목록이 같이 나옴). 의견을 해석해 `_tools/counters/feedback.json`에 `{a, b, lv, issue, src}` 항목을 추가하고, `build-counters.mjs`를 실행한 뒤 이슈에 바꾼 내용을 답하고 닫습니다. (Claude에게 "피드백 반영해"라고 하면 이 과정을 대신 합니다.)
+  - 조건이 붙은 의견("1대1이면", "보호 방벽 특전이면")은 상황표의 id를 `cond`에 넣습니다. 그 상황 값에만 들어갑니다.
+  - 상황표에 없는 조건("창을 맞히면")이면 원문을 `condRaw`에 넣고, 저장소 주인에게 새 상황 추가나 기존 상황의 별칭 추가를 제안합니다. 승인 전에는 그 의견이 기본값(평균)에만 반영되고, `build-counters`가 "상황표에 없는 조건이 붙은 피드백"으로 계속 보여 줍니다. 승인해서 `conditions.mjs add/alias`를 하면 원장을 고치지 않아도 그 상황으로 옮겨 갑니다.
 - 저장소 Settings → General → Features → **Issues**가 켜져 있어야 합니다.
 - 반영은 자동이 아니라 사람이 확인하고 합니다. Actions에서 AI로 자동 반영하면 API 비용이 들고, 누구나 쓸 수 있는 이슈 내용이 그대로 가중치를 바꿀 수 있기 때문입니다. 피드백이 많아지면 주인이 승인 라벨을 붙인 이슈만 처리하는 자동화를 검토합니다.
 - 운영 원칙: 신뢰할 수 있는 사용자 의견을 가장 중요하게 봅니다. 다만 의견 하나로 결과가 과하게 흔들리는지는 반영할 때마다 확인합니다(한 쌍 최대 ±4.5%p, 모든 변경은 git 기록으로 되돌릴 수 있음).
@@ -112,7 +150,7 @@ API: `overwatch-api.nexon.com` `/Labs/{seasons,heroes,pairs,combos}`, `/Hero/met
 ## 한계
 - 공개 API에 5대5 경기 단위 데이터가 없습니다. 그래서 팀 단위 보정은 검증하지 못했습니다.
 - 자동 갱신이 없습니다. 넥슨 API가 브라우저 밖의 요청을 막기 때문입니다. 갱신은 위의 수동 절차로 합니다.
-- 모델 입력은 "누가 누구와 같은 팀이고 누구를 상대하는가"와 등급·전장뿐입니다. "창을 맞히면 괜찮다"처럼 조건이 붙은 의견은 평균값 하나로 들어갑니다. 조건(전장 종류, 조합 성향)을 피처로 넣는 것은 피드백이 모인 뒤 검토합니다.
+- 모델 입력은 "누가 누구와 같은 팀이고 누구를 상대하는가"와 등급·전장뿐입니다. 조건이 붙은 상성은 상황표로 나눠 고를 수 있지만, 상황별 값은 나무위키·피드백 판정만으로 만들고 넥슨 데이터로 검증하지 못했습니다. 그래서 기본값에서 50%만 옮겨 반영합니다. 조건(전장 종류, 조합 성향)을 모델 피처로 넣는 것은 피드백이 모인 뒤 검토합니다.
 - 상성 사전을 100%로 반영하면 맞대결 25쌍의 보정이 모두 더해져 80%대 같은 극단적인 승률이 나올 수 있습니다. 설정의 상성 사전 반영 비율로 줄일 수 있습니다.
 - 신규 영웅은 데이터를 갱신하면 강도부터 반영됩니다. 시너지·카운터는 직전 시즌으로 학습하므로 다음 시즌까지 중립이고, 나무위키 상성도 문서가 정리될 때까지 비어 있습니다(피드백으로 먼저 채울 수 있음).
 
