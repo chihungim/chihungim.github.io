@@ -11,8 +11,10 @@
   const tone = (x, eps = 0.05) => (x > eps ? 'pos' : x < -eps ? 'neg' : '');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-  const state = { tier: 0, map: 'all', ally: Array(5).fill(null), enemy: Array(5).fill(null), ws: 1, we: 1, active: { side: 'ally', k: 0 } };
-  let EXPERT = { pairs: [] }; // expert-counters.json
+  // cond = 고른 경기 상황 id ('' = 평균), ck = 켠 영웅 전용 조건(개별 특전·스킬) id 목록
+  const state = { tier: 0, map: 'all', ally: Array(5).fill(null), enemy: Array(5).fill(null), ws: 1, we: 1, cond: '', ck: [], active: { side: 'ally', k: 0 } };
+  let EXPERT = { pairs: [], conditions: [] }; // expert-counters.json (상황표 conditions 포함)
+  let COND = new Map(); // 상황 id -> {id,name,kind,hero,desc,pairs}
   let META = null, T = null; // 현재 등급 데이터 (디코드됨)
   const cache = new Map();
   let heroById = new Map();
@@ -28,17 +30,40 @@
       return M;
     };
     const idx = new Map(d.ids.map((id, k) => [id, k]));
-    // 전문가 상성 사전 → 로짓 (pp/25), 반대칭
-    const E = Array.from({ length: n }, () => new Float64Array(n));
+    const T2 = { ...d, n, idx, S: mat(d.S, false), C: mat(d.C, true), Z1: mat(d.Z1, false), Z2: mat(d.Z2, true) };
+    applyExpert(T2);
+    return T2;
+  }
+
+  // 상성 사전의 한 쌍을 지금 고른 상황으로 본 값. 영웅 전용 조건(특전·스킬)이 켜져 있고 그 쌍에 값이 있으면 그것(여럿이면 평균),
+  // 아니면 고른 경기 상황의 값, 둘 다 없으면 기본값(평균). 결과는 유리한 쪽이 a 가 되게 돌려준다.
+  function effPair(e) {
+    let pp = e.pp, hard = e.hard, src = e.src, cond = null;
+    const hit = e.cond ? state.ck.filter((id) => e.cond[id]) : [];
+    if (hit.length) {
+      pp = hit.reduce((s, id) => s + e.cond[id].pp, 0) / hit.length;
+      hard = Math.abs(pp) >= 2.5 * 1.5; src = hit.map((id) => e.cond[id].src).join(' / '); cond = hit.map((id) => COND.get(id)?.name ?? id).join(', ');
+    } else if (state.cond && e.cond && e.cond[state.cond]) {
+      const c = e.cond[state.cond]; pp = c.pp; hard = c.hard; src = c.src; cond = COND.get(state.cond)?.name ?? state.cond;
+    }
+    return pp >= 0 ? { a: e.a, b: e.b, pp, hard, src, cond, base: e.pp } : { a: e.b, b: e.a, pp: -pp, hard, src, cond, base: -e.pp };
+  }
+  // 전문가 상성 사전 → 로짓 (pp/25), 반대칭. 상황을 바꾸면 다시 계산한다.
+  function applyExpert(t) {
+    const E = Array.from({ length: t.n }, () => new Float64Array(t.n));
     const Esrc = new Map();
-    for (const e of EXPERT.pairs || []) {
-      const i = idx.get(e.a), j = idx.get(e.b);
-      if (i == null || j == null || !(Math.abs(e.pp) > 0)) continue;
+    for (const e0 of EXPERT.pairs || []) {
+      const i0 = t.idx.get(e0.a), j0 = t.idx.get(e0.b);
+      if (i0 == null || j0 == null) continue;
+      const e = effPair(e0);
+      if (!(Math.abs(e.pp) > 0) && !e.cond) continue;
+      const i = t.idx.get(e.a), j = t.idx.get(e.b);
       E[i][j] += e.pp / 25; E[j][i] -= e.pp / 25;
       Esrc.set(`${e.a}>${e.b}`, e);
     }
-    return { ...d, n, idx, S: mat(d.S, false), C: mat(d.C, true), Z1: mat(d.Z1, false), Z2: mat(d.Z2, true), E, Esrc };
+    t.E = E; t.Esrc = Esrc;
   }
+  function setConditions() { for (const p of cache.values()) p.then(applyExpert); if (T) applyExpert(T); render(); }
   async function loadTier(t) {
     if (!cache.has(t)) cache.set(t, getJSON(`data/tier-${t}.json`).then(decode));
     return cache.get(t);
@@ -147,14 +172,14 @@
       const i = T.idx.get(a), j = T.idx.get(b);
       const d = T.C[i][j] * 25, e = state.we * T.E[i][j] * 25, v = d + e;
       const src = T.Esrc.get(`${a}>${b}`) || T.Esrc.get(`${b}>${a}`);
-      const tip = `데이터 ${sgn(d)}%p` + (src ? ` · 사전 ${sgn(e)}%p (${src.src})` : '');
+      const tip = `데이터 ${sgn(d)}%p` + (src ? ` · 사전 ${sgn(e)}%p${src.cond ? ` [${src.cond}, 평균이면 ${sgn(state.we * (src.a === a ? src.base : -src.base))}%p]` : ''} (${src.src})` : '');
       const alpha = Math.min(Math.abs(v) / 6, 1) * 0.55;
       const bg = v > 0.3 ? `rgba(63,169,245,${alpha})` : v < -0.3 ? `rgba(229,72,77,${alpha})` : '';
-      return `<td title="${esc(tip + ' · 클릭하면 피드백')}" data-a="${esc(heroById.get(a)?.name ?? a)}" data-b="${esc(heroById.get(b)?.name ?? b)}" data-cur="${sgn(v)}%p" style="cursor:pointer;${bg ? `background:${bg}` : ''}">${sgn(v)}${src && state.we ? '<sup>★</sup>' : ''}</td>`;
+      return `<td title="${esc(tip + ' · 클릭하면 피드백')}" data-a="${esc(heroById.get(a)?.name ?? a)}" data-b="${esc(heroById.get(b)?.name ?? b)}" data-cur="${sgn(v)}%p" style="cursor:pointer;${bg ? `background:${bg}` : ''}">${sgn(v)}${src && state.we ? `<sup>${src.cond ? '◆' : '★'}</sup>` : ''}</td>`;
     };
     return `<table class="mx"><tr><th></th>${B.map((b) => `<th>${nm(b.id)}</th>`).join('')}</tr>` +
       A.map((a) => `<tr><th class="mx__row">${nm(a.id)}</th>${B.map((b) => cell(a.id, b.id)).join('')}</tr>`).join('') +
-      `</table><p class="mx__note">숫자는 우리 영웅이 그 상대에게 갖는 상성(%p). ★는 상성 사전이 반영된 칸입니다. 칸을 누르면 그 상성에 대한 피드백 양식이 열립니다.</p>`;
+      `</table><p class="mx__note">숫자는 우리 영웅이 그 상대에게 갖는 상성(%p). ★는 상성 사전이 반영된 칸, ◆는 고른 상황·특전의 값이 쓰인 칸입니다. 칸을 누르면 그 상성에 대한 피드백 양식이 열립니다.</p>`;
   }
 
   // ---------- UI ----------
@@ -240,6 +265,7 @@
       `<div class="stat ${p.n ? tone(v, 0.1) : ''}"><div class="stat__label">${k}</div><div class="stat__val">${p.n ? sgn(v) : '—'}<small>${p.n ? '%p' : ''}</small></div></div>`).join('');
 
     renderRoster();
+    renderConds();
 
     const sw = p.n ? swapRecs() : [];
     $('#swaps').innerHTML = p.n ? sw.map(({ slot, cur, recs }) => `<div class="swap">
@@ -267,10 +293,25 @@
     }
   }
 
+  // 상황 선택: 경기 상황(select) + 지금 라인업 영웅의 개별 특전·스킬(토글)
+  function renderConds() {
+    const inLineup = new Set([...state.ally, ...state.enemy].filter(Boolean));
+    const hs = EXPERT.conditions.filter((c) => (c.kind === 'perk' || c.kind === 'skill') && c.pairs && inLineup.has(c.hero));
+    const sel = state.cond ? COND.get(state.cond) : null;
+    // 지금 라인업(우리×상대)의 칸 중 그 상황 값이 쓰인 칸 수
+    const used = (id) => { const nm = COND.get(id)?.name; let n = 0;
+      for (const a of state.ally) for (const b of state.enemy) { if (!a || !b) continue;
+        const e = T.Esrc.get(`${a}>${b}`) || T.Esrc.get(`${b}>${a}`); if (e && e.cond && e.cond.split(', ').includes(nm)) n++; }
+      return n; };
+    $('#conds').innerHTML = `<span class="conds__label">상황</span>${sel ? `<span class="conds__now" title="${esc(sel.desc)}">${esc(sel.name)}: 상성 사전 ${sel.pairs}쌍 중 이 조합에 ${used(sel.id)}칸 적용</span>` : '<span class="conds__now dim">평균 (상황을 고르면 그 조건의 상성으로 바뀝니다)</span>'}` +
+      (hs.length ? `<span class="conds__label">특전·스킬</span>` + hs.map((c) => `<button type="button" class="chip chip--cond${state.ck.includes(c.id) ? ' on' : ''}" data-ck="${esc(c.id)}" aria-pressed="${state.ck.includes(c.id)}" title="${esc(c.desc)} (상성 ${c.pairs}쌍)">${esc(c.name)}</button>`).join('') : '');
+    $('#cond').value = state.cond;
+  }
+
   // ---------- URL 상태 ----------
   function writeHash() {
     const enc = (a) => a.map((x) => x ?? '').join(',');
-    const h = `t=${state.tier}&m=${encodeURIComponent(state.map)}&a=${enc(state.ally)}&e=${enc(state.enemy)}&s=${Math.round(state.ws * 100)}&x=${Math.round(state.we * 100)}`;
+    const h = `t=${state.tier}&m=${encodeURIComponent(state.map)}&a=${enc(state.ally)}&e=${enc(state.enemy)}&s=${Math.round(state.ws * 100)}&x=${Math.round(state.we * 100)}${state.cond ? `&c=${encodeURIComponent(state.cond)}` : ''}${state.ck.length ? `&k=${state.ck.map(encodeURIComponent).join(',')}` : ''}`;
     history.replaceState(null, '', '#' + h);
   }
   function readHash() {
@@ -282,6 +323,7 @@
     if (p.has('e')) state.enemy = dec(p.get('e'));
     const pct = (k, d, max) => { const v = Number(p.get(k)); return p.has(k) && Number.isFinite(v) ? Math.min(Math.max(v, 0), max) / 100 : d; };
     state.ws = pct('s', state.ws, 100); state.we = pct('x', state.we, 200);
+    state.cond = p.get('c') || ''; state.ck = (p.get('k') || '').split(',').filter(Boolean);
   }
 
   // ---------- 이벤트 ----------
@@ -323,6 +365,12 @@
     };
     $('#tier').onchange = async (e) => { state.tier = Number(e.target.value); T = await loadTier(state.tier); render(); };
     $('#map').onchange = (e) => { state.map = e.target.value; render(); };
+    $('#cond').onchange = (e) => { state.cond = e.target.value; setConditions(); };
+    $('#conds').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ck]'); if (!b) return;
+      const id = b.dataset.ck; state.ck = state.ck.includes(id) ? state.ck.filter((x) => x !== id) : [...state.ck, id];
+      setConditions();
+    });
     $('#ws').oninput = (e) => { state.ws = Number(e.target.value) / 100; render(); };
     $('#we').oninput = (e) => { state.we = Number(e.target.value) / 100; render(); };
   }
@@ -347,6 +395,12 @@
     }
     heroById = new Map(META.heroes.map((h) => [h.id, h]));
     EXPERT = await getJSON('expert-counters.json').catch(() => ({ pairs: [] }));
+    EXPERT.conditions ||= [];
+    COND = new Map(EXPERT.conditions.map((c) => [c.id, c]));
+    // 상황표의 경기 상황만 고를 수 있게 (특전·스킬은 라인업에 그 영웅이 있을 때 토글로)
+    $('#cond').innerHTML = '<option value="">평균</option>' + EXPERT.conditions.filter((c) => c.kind === 'situation').map((c) => `<option value="${esc(c.id)}"${c.pairs ? '' : ' disabled'}>${esc(c.name)}${c.pairs ? ` (${c.pairs})` : ''}</option>`).join('');
+    if (state.cond && !COND.has(state.cond)) state.cond = '';
+    state.ck = state.ck.filter((id) => COND.has(id));
     $('#ws').value = Math.round(state.ws * 100); $('#we').value = Math.round(state.we * 100);
     $('#expertCount').textContent = `${(EXPERT.pairs || []).length}개 항목`;
     fillFilters();

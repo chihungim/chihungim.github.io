@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=68c989e">
+<link rel="stylesheet" href="style.css?v=03acb09">
 </head>
 <body>
 <div class="stage">
@@ -20,6 +20,7 @@
       <a class="btn" href="counters.html">상성표</a>
       <label class="pill"><span>등급</span><select id="tier"></select></label>
       <label class="pill"><span>전장</span><select id="map"></select></label>
+      <label class="pill" title="상황을 고르면 상성 사전이 그 조건의 판정으로 바뀝니다. 괄호 안은 그 상황 값이 있는 상성 쌍 수"><span>상황</span><select id="cond"></select></label>
     </div>
   </header>
 
@@ -48,6 +49,9 @@
       <ol class="cards" id="enemy"></ol>
     </div>
   </section>
+
+  <!-- 상황·특전 선택 -->
+  <div class="conds" id="conds" aria-label="상황 선택"></div>
 
   <!-- 픽창: 영웅 선택 그리드 -->
   <section class="roster" aria-label="영웅 선택">
@@ -86,7 +90,7 @@
           <span>래더 승률 자체(스머프·숙련도 편향 포함)를 얼마나 믿을지. 0%면 상성·시너지만 봅니다.</span></label>
         <label class="slider">상성 사전 반영 <b id="weVal"></b>
           <input type="range" id="we" min="0" max="200" step="10">
-          <span><a href="expert-counters.json">expert-counters.json</a>(<span id="expertCount"></span>, 나무위키 영웅 문서 + 사용자 의견, <a href="counters.html">표로 보기</a>)의 상성 지식을 래더 상성에 더하는 비율입니다.</span></label>
+          <span><a href="expert-counters.json">expert-counters.json</a>(<span id="expertCount"></span>, 나무위키 영웅 문서 + 사용자 의견, <a href="counters.html">표로 보기</a>)의 상성 지식을 래더 상성에 더하는 비율입니다. 위쪽 "상황"과 특전·스킬 버튼으로 조건별 상성을 고를 수 있습니다(<a href="counters.html#conditions">상황표</a>).</span></label>
       </article>
 
       <article class="panel panel--wide explain">
@@ -101,6 +105,6 @@
 
   <footer class="foot" id="foot">데이터 불러오는 중</footer>
 </div>
-<script src="app.js?v=68c989e"></script>
+<script src="app.js?v=03acb09"></script>
 </body>
 </html>
