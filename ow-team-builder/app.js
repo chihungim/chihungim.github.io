@@ -357,7 +357,7 @@
     const days = Math.floor((Date.now() - when) / 864e5);
     $('#foot').innerHTML = `데이터: 넥슨 Labs API, 강도 ${esc(META.season)}, 상호작용 ${esc(META.interactionSeason)}, ${esc(when.toLocaleString('ko-KR'))} 학습`
       + (days >= 7 ? `. <span class="neg">${days}일 전 데이터입니다.</span>` : '')
-      + ` | <a href="ow-teambuilder-embed.user.js">유저스크립트</a> | <a href="https://github.com/chihungim/chihungim.github.io/tree/master/ow-team-builder">소스</a>`
+      + ` | <a href="update.html">데이터 갱신</a> | <a href="ow-teambuilder-embed.user.js">유저스크립트</a> | <a href="https://github.com/chihungim/chihungim.github.io/tree/master/ow-team-builder">소스</a>`
       + `<br>비공식 팬 프로젝트이며 넥슨·블리자드와 관계없습니다.`;
   }
   main();

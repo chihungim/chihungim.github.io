@@ -19,7 +19,8 @@ ow-team-builder/
    ├─ build-core.js                  Labs API → 학습 → JSON (브라우저/Node 공용)
    ├─ build-data.mjs                 Node CLI: data/*.json 생성
    ├─ refresh.mjs                    --from <내보낸 파일> → data/ 교체 + commit + push
-   ├─ build-userscript.mjs           header + model.js + overlay.js → user.js
+   ├─ build-userscript.mjs           → ow-teambuilder-embed.user.js, export.js(북마클릿용)
+   ├─ export-ui.js                   북마클릿 진행 표시 + 다운로드
    ├─ overlay.js, userscript-header.txt
 ```
 
@@ -27,13 +28,15 @@ ow-team-builder/
 넥슨 API는 **브라우저 밖에서 오는 요청을 403으로 막습니다**. GitHub Actions 러너(해외 IP)와 한국 IP PC의 Node 모두 403이었습니다.
 넥슨 팀 빌더 페이지 안에서 호출할 때만 응답하므로, 학습은 그 페이지에서 유저스크립트로 합니다. 차단을 우회(브라우저 위장 등)하지는 않습니다.
 
-1. Tampermonkey에 [`ow-teambuilder-embed.user.js`](ow-teambuilder-embed.user.js)를 설치합니다.
-2. https://overwatch.nexon.com/hero/team-builder 를 열고, 오른쪽 아래 패널에서 **[데이터 내보내기]**를 누릅니다. 전 등급과 전장 31개를 학습하며 약 30초 걸리고, `ow-team-builder-data-YYYY-MM-DD.json`이 내려받아집니다.
+1. https://chihungim.github.io/ow-team-builder/update.html 의 **OW 데이터 내보내기** 버튼을 즐겨찾기 막대로 끌어다 놓습니다(북마클릿, 확장 프로그램 불필요). Tampermonkey 유저스크립트 패널의 [데이터 내보내기]도 같은 기능입니다.
+2. https://overwatch.nexon.com/hero/team-builder 를 열고 그 즐겨찾기를 누릅니다. 전 등급과 전장 31개를 학습하며 약 30초 걸리고, `ow-team-builder-data-YYYY-MM-DD.json`이 내려받아집니다.
 3. 저장소에서 아래 명령을 실행합니다.
    ```bash
    node ow-team-builder/_tools/refresh.mjs --from ~/Downloads/ow-team-builder-data-YYYY-MM-DD.json
    ```
-   `data/`를 교체하고 커밋·푸시합니다. 그러면 `.github/workflows/ow-team-builder.yml`이 `gh-pages/ow-team-builder/`로 배포합니다(1~2분).
+   `data/`를 교체하고 커밋·푸시합니다. 그러면 Actions가 배포합니다.
+
+GitHub Actions로 완전 자동화하지 않는 이유: 넥슨 API가 브라우저 밖의 요청을 막기 때문입니다. 자동화하려면 브라우저인 척해야 하는데, 이는 차단을 우회하는 일이라 하지 않습니다.
 
 데이터가 7일 넘게 지나면 페이지 하단에 경고가 뜹니다.
 
