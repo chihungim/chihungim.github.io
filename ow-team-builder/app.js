@@ -251,10 +251,10 @@
     for (const s of ['ally', 'enemy']) state[s] = state[s].map((id) => (id && heroById.has(id) ? id : null));
     bind();
     render();
-    const st = await getJSON('data/status.json').catch(() => null);
-    const when = new Date(META.generatedAt).toLocaleString('ko-KR');
-    $('#foot').innerHTML = `데이터: 넥슨 Labs API · 강도 ${esc(META.season)} · 상호작용 ${esc(META.interactionSeason)} · 학습 ${esc(when)}`
-      + (st && !st.ok ? ` · <span class="neg">최근 자동 갱신 실패 (이전 데이터 사용 중)</span>` : '')
+    const when = new Date(META.generatedAt);
+    const days = Math.floor((Date.now() - when) / 864e5);
+    $('#foot').innerHTML = `데이터: 넥슨 Labs API · 강도 ${esc(META.season)} · 상호작용 ${esc(META.interactionSeason)} · 학습 ${esc(when.toLocaleString('ko-KR'))}`
+      + (days >= 7 ? ` · <span class="neg">${days}일 전 데이터</span>` : '')
       + ` · <a href="ow-teambuilder-embed.user.js">유저스크립트</a> · <a href="https://github.com/chihungim/chihungim.github.io/tree/master/ow-team-builder">소스</a>`
       + `<br>비공식 팬 프로젝트이며 넥슨·블리자드와 관계없습니다.`;
   }

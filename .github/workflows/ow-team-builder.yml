@@ -1,9 +1,9 @@
 name: ow-team-builder
 
-# 넥슨 Labs API에서 데이터를 받아 모델을 학습하고, 결과를 gh-pages 의 /ow-team-builder/ 에 배포한다.
+# master 의 ow-team-builder/ 를 gh-pages 의 /ow-team-builder/ 로 배포한다.
+# 데이터(data/*.json)는 넥슨 API가 해외 IP를 막기 때문에 여기서 받지 않는다.
+#  → 한국 IP의 PC에서 `node ow-team-builder/_tools/refresh.mjs` 로 갱신·푸시하면 이 워크플로가 배포한다.
 on:
-  schedule:
-    - cron: '17 19 * * *'   # 매일 04:17 KST
   workflow_dispatch:
   push:
     branches: [master]
@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,22 +32,6 @@ jobs:
 
       - name: Build userscript
         run: node ow-team-builder/_tools/build-userscript.mjs
-
-      - name: Fetch data & train
-        run: node ow-team-builder/_tools/build-data.mjs
-
-      - name: Commit data to master
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ow-team-builder/data ow-team-builder/ow-teambuilder-embed.user.js
-          if git diff --cached --quiet; then
-            echo "no data changes"
-          else
-            # [skip ci]: 이 커밋으로 al-folio deploy / 이 워크플로가 다시 돌지 않게
-            git commit -m "ow-team-builder: data refresh [skip ci]"
-            for i in 1 2 3; do git pull --rebase origin master && git push origin HEAD:master && break; sleep 5; done
-          fi
 
       - name: Deploy to gh-pages/ow-team-builder
         run: |
