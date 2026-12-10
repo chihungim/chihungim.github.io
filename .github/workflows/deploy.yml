@@ -9,6 +9,7 @@ on:
     paths-ignore:
       - 'ow-team-builder/**'
       - '.github/workflows/ow-team-builder.yml'
+      - '.github/ISSUE_TEMPLATE/**'
   pull_request:
     branches:
       - master
