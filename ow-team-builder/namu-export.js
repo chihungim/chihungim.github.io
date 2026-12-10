@@ -53,16 +53,23 @@
         if (s.length > 20) { toks.push('\u0000'); continue; } // 본문 문장 = 구분자
         toks.push(...s.split(/\s+/));
       }
+      // "[vs] 영웅이름 - [매우|약간] 유리/불리/중립 (...)" : 대시 앞 1~4 단어가 영웅 이름이면 판정으로 읽는다
+      const DASH = /^[-–—]$/, STOP = (t) => t === '\u0000' || DASH.test(t);
       const out = new Map();
-      for (let i = 0; i < toks.length; i++) {
-        if (toks[i] !== 'vs') continue;
-        let j = i + 1; const name = [];
-        while (j < toks.length && !/^[-–—]$/.test(toks[j]) && toks[j] !== 'vs' && toks[j] !== '\u0000' && name.length < 4) name.push(toks[j++]);
-        if (!/^[-–—]$/.test(toks[j] || '')) continue;
-        const id = byName.get(norm(name.join('')));
+      for (let i = 1; i < toks.length; i++) {
+        if (!DASH.test(toks[i])) continue;
+        let id = null;
+        for (let k = 1; k <= 4 && i - k >= 0 && !id; k++) {
+          const seg = toks.slice(i - k, i);
+          if (seg.some(STOP)) break;
+          id = byName.get(norm(seg.filter((t) => t !== 'vs').join('')));
+        }
         if (!id) continue;
-        const words = []; j++;
-        while (j < toks.length && toks[j] !== 'vs' && toks[j] !== '\u0000' && words.length < 16) words.push(toks[j++]);
+        const words = []; let j = i + 1;
+        while (j < toks.length && !STOP(toks[j]) && toks[j] !== 'vs' && words.length < 16) {
+          if (byName.has(norm(toks[j])) && DASH.test(toks[j + 1] || '')) break; // 다음 영웅
+          words.push(toks[j++]);
+        }
         const v = verdict(words);
         if (v != null) out.set(id, v);
       }
