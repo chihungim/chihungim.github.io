@@ -16,23 +16,24 @@ ow-team-builder/
 └─ _tools/                           Jekyll이 무시하는 빌드 도구
    ├─ build-core.js                  Labs API → 학습 → JSON (브라우저/Node 공용)
    ├─ build-data.mjs                 Node CLI: data/*.json 생성
-   ├─ refresh.mjs                    build-data + git commit + push
+   ├─ refresh.mjs                    --from <내보낸 파일> → data/ 교체 + commit + push
    ├─ build-userscript.mjs           header + model.js + overlay.js → user.js
    ├─ overlay.js, userscript-header.txt
 ```
 
 ## 데이터 갱신 (중요)
-넥슨 API는 **해외 IP를 403으로 막습니다**. GitHub Actions 러너에서 확인한 결과 `/Labs/*`, `/Hero/meta`, `/HeroRate/filters` 모두 403이었습니다.
-그래서 데이터는 **한국 IP의 PC**에서 만듭니다.
+넥슨 API는 **브라우저 밖에서 오는 요청을 403으로 막습니다**. GitHub Actions 러너(해외 IP)와 한국 IP PC의 Node 모두 403이었습니다.
+넥슨 팀 빌더 페이지 안에서 호출할 때만 응답하므로, 학습은 그 페이지에서 유저스크립트로 합니다. 차단을 우회(브라우저 위장 등)하지는 않습니다.
 
-```bash
-git clone https://github.com/chihungim/chihungim.github.io && cd chihungim.github.io
-node ow-team-builder/_tools/refresh.mjs     # 전 등급(9개) + 전장 31개 학습 → 커밋 → 푸시 (약 30초~1분, Node 18+)
-```
-푸시하면 `.github/workflows/ow-team-builder.yml`이 `gh-pages/ow-team-builder/`로 배포합니다(1~2분).
-github.io에서는 넥슨 API를 직접 호출할 수도 없어서(CORS), 페이지는 미리 학습된 JSON만 읽습니다.
+1. Tampermonkey에 [`ow-teambuilder-embed.user.js`](ow-teambuilder-embed.user.js)를 설치합니다.
+2. https://overwatch.nexon.com/hero/team-builder 를 열고, 오른쪽 아래 패널에서 **[데이터 내보내기]**를 누릅니다. 전 등급과 전장 31개를 학습하며 약 30초 걸리고, `ow-team-builder-data-YYYY-MM-DD.json`이 내려받아집니다.
+3. 저장소에서 아래 명령을 실행합니다.
+   ```bash
+   node ow-team-builder/_tools/refresh.mjs --from ~/Downloads/ow-team-builder-data-YYYY-MM-DD.json
+   ```
+   `data/`를 교체하고 커밋·푸시합니다. 그러면 `.github/workflows/ow-team-builder.yml`이 `gh-pages/ow-team-builder/`로 배포합니다(1~2분).
 
-현재 저장소에 들어 있는 데이터는 "모든 등급"뿐입니다. 위 명령을 한 번 실행하면 등급별 데이터가 채워집니다.
+데이터가 7일 넘게 지나면 페이지 하단에 경고가 뜹니다.
 
 ## 로컬 실행
 ```bash
@@ -85,6 +86,6 @@ API: `overwatch-api.nexon.com` `/Labs/{seasons,heroes,pairs,combos}`, `/Hero/met
 
 ## 한계
 - 공개 API에 5대5 경기 단위 데이터가 없습니다. 그래서 팀 단위 보정은 검증하지 못했습니다.
-- 자동 갱신이 없습니다(넥슨 API의 해외 IP 차단). 데이터가 7일 넘게 지나면 페이지 하단에 경고가 표시됩니다.
+- 자동 갱신이 없습니다. 넥슨 API가 브라우저 밖의 요청을 막기 때문입니다. 갱신은 위의 수동 절차로 합니다.
 
 비공식 팬 프로젝트이며 넥슨·블리자드와 관계없습니다.
