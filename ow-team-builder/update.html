@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 갱신 — OW 팀 빌더</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;max-width:78ch}
+  .steps>li{counter-increment:s;position:relative;padding:14px 0 14px 56px;border-bottom:1px solid var(--line)}
+  .steps>li::before{content:counter(s);position:absolute;left:0;top:8px;font:800 40px/1 var(--display);font-style:italic;color:var(--accent)}
+  .steps b{font-weight:700}
+  .bm{display:inline-block;margin:8px 0;background:var(--accent);color:#1d1203;font-weight:900;padding:10px 18px;text-decoration:none;transform:skewX(var(--skew));cursor:grab}
+  pre{background:var(--navy);border:1px solid var(--line);padding:10px 12px;overflow:auto;font-size:13px}
+  code{font-size:13px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="bar">
+    <div class="brand"><span class="brand__mark"></span><span class="brand__name">UPDATE</span><span class="brand__sub">데이터 갱신</span></div>
+    <div class="bar__filters"><a class="btn" href="./">팀 조합 시뮬레이터로</a></div>
+  </header>
+
+  <section class="panel">
+    <p class="dim" style="max-width:78ch">넥슨 API는 브라우저 밖의 요청(GitHub Actions, Node)을 막아서, 데이터는 넥슨 팀 빌더 페이지 안에서 만들어야 합니다. 확장 프로그램 없이 즐겨찾기 버튼 하나로 할 수 있습니다.</p>
+    <ol class="steps">
+      <li><b>처음 한 번:</b> 아래 주황 버튼을 브라우저 즐겨찾기 막대로 끌어다 놓으세요. 즐겨찾기 막대가 안 보이면 Ctrl+Shift+B.<br>
+        <a class="bm" id="bm" href="#" title="즐겨찾기 막대로 끌어다 놓기">OW 데이터 내보내기</a></li>
+      <li><a href="https://overwatch.nexon.com/hero/team-builder" target="_blank" rel="noopener">넥슨 팀 빌더</a>를 열고, 즐겨찾기 막대의 <b>OW 데이터 내보내기</b>를 누릅니다. 왼쪽 아래에 진행 상황이 나오고 30초~1분 뒤 <code>ow-team-builder-data-날짜.json</code>이 다운로드 폴더에 저장됩니다.</li>
+      <li>저장소 폴더에서 아래 명령을 실행합니다. <code>data/</code>를 교체하고 커밋·푸시하면 1~2분 뒤 사이트에 반영됩니다.
+<pre>cd C:\Users\chihu\chihungim.github.io
+git pull
+node ow-team-builder/_tools/refresh.mjs --from C:\Users\chihu\Downloads\ow-team-builder-data-날짜.json</pre></li>
+    </ol>
+    <p class="dim" style="max-width:78ch">즐겨찾기 버튼은 이 사이트의 <a href="export.js">export.js</a>를 넥슨 페이지 안에서 불러와 실행합니다. 넥슨 페이지가 평소 쓰는 API만 호출하고, 결과는 내 컴퓨터에 파일로만 저장됩니다.</p>
+  </section>
+</div>
+<script>
+  const src = new URL('export.js', location.href).href;
+  document.getElementById('bm').href = "javascript:(()=>{const s=document.createElement('script');s.src='" + src + "?t='+Date.now();document.body.appendChild(s)})()";
+  document.getElementById('bm').addEventListener('click', (e) => { e.preventDefault(); alert('누르지 말고 즐겨찾기 막대로 끌어다 놓으세요. 그다음 넥슨 팀 빌더 페이지에서 누르면 됩니다.'); });
+</script>
+</body>
+</html>
