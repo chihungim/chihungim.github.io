@@ -5,100 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OW 팀 조합 시뮬레이터 — 임베딩 승률 모델</title>
 <meta name="description" content="오버워치 팀 조합 예상 승률을 개인 강도 + 임베딩 시너지/카운터 모델로 계산합니다. 넥슨 팀 빌더 공식의 이중 반영 버그를 고친 버전.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top__inner">
-    <div>
-      <div class="eyebrow">TEAM BUILDER · EMBEDDING MODEL</div>
-      <h1>팀 조합 시뮬레이터</h1>
-    </div>
-    <div class="filters">
-      <label>등급 <select id="tier"></select></label>
-      <label>전장 <select id="map"></select></label>
-    </div>
-  </div>
-</header>
+<div class="stage">
 
-<main class="wrap">
-  <section class="card predict" aria-live="polite">
-    <div class="predict__main">
-      <div class="predict__label">예상 승률 <span class="muted">(임베딩 모델)</span></div>
-      <div class="predict__rate" id="rate">—</div>
-      <div class="predict__msg" id="msg">영웅을 배치하세요</div>
-      <div class="gauge"><div class="gauge__fill" id="gauge"></div><div class="gauge__mid"></div></div>
-      <div class="predict__orig">넥슨 사이트 공식: <b id="orig">—</b></div>
+  <header class="bar">
+    <div class="brand"><span class="brand__mark"></span><span class="brand__name">TEAM BUILDER</span><span class="brand__sub">임베딩 승률 모델</span></div>
+    <div class="bar__filters">
+      <label class="pill"><span>등급</span><select id="tier"></select></label>
+      <label class="pill"><span>전장</span><select id="map"></select></label>
     </div>
-    <div class="predict__factors" id="factors"></div>
-    <div class="predict__actions">
-      <button class="btn btn--primary" id="optimize">조합 최적화</button>
-      <button class="btn" id="share">링크 복사</button>
-      <button class="btn btn--ghost" id="reset">초기화</button>
+  </header>
+
+  <!-- 픽창: 양 팀 라인업 + 가운데 예상 승률 -->
+  <section class="lineup" aria-label="팀 구성">
+    <div class="side side--ally">
+      <div class="side__title">우리 팀</div>
+      <ol class="cards" id="ally"></ol>
     </div>
-  </section>
 
-  <section class="teams">
-    <div class="team team--ally"><h2>우리 팀</h2><ol class="slots" id="ally"></ol></div>
-    <div class="vs">VS</div>
-    <div class="team team--enemy"><h2>상대 팀</h2><ol class="slots" id="enemy"></ol></div>
-  </section>
+    <div class="score" aria-live="polite">
+      <div class="score__label">예상 승률</div>
+      <div class="score__rate" id="rate">—</div>
+      <div class="score__msg" id="msg">영웅을 배치하세요</div>
+      <div class="tug"><div class="tug__ally" id="gauge"></div></div>
+      <div class="score__orig">넥슨 사이트 공식 <b id="orig">—</b></div>
+      <div class="score__actions">
+        <button class="btn btn--accent" id="optimize">조합 최적화</button>
+        <button class="btn" id="share">링크 복사</button>
+        <button class="btn btn--ghost" id="reset">초기화</button>
+      </div>
+    </div>
 
-  <section class="grid2">
-    <div class="card"><h3>상성표 <span class="muted">우리 팀(행) vs 상대 팀(열)</span></h3><div id="matrix"></div></div>
-    <div class="card settings"><h3>모델 설정</h3>
-      <label>영웅 강도 반영 <b id="wsVal"></b>
-        <input type="range" id="ws" min="0" max="100" step="5">
-        <span class="muted">래더 승률 자체(스머프·숙련도 편향 포함)를 얼마나 믿을지. 0%면 상성·시너지만 봅니다.</span></label>
-      <label>상성 사전 반영 <b id="weVal"></b>
-        <input type="range" id="we" min="0" max="200" step="10">
-        <span class="muted"><a href="expert-counters.json">expert-counters.json</a> (<span id="expertCount"></span>)에 적힌 프로·사용자 상성 지식을 래더 상성에 더하는 비율입니다.</span></label>
+    <div class="side side--enemy">
+      <div class="side__title">상대 팀</div>
+      <ol class="cards" id="enemy"></ol>
     </div>
   </section>
 
-  <section class="grid2">
-    <div class="card"><h3>교체 추천 <span class="muted">우리 팀 · 승률이 오르는 순</span></h3><div id="swaps"></div></div>
-    <div class="card"><h3>밴 추천 <span class="muted">우리 팀이 상대하기 어려운 영웅</span></h3><ol class="bans" id="bans"></ol></div>
-  </section>
-
-  <section class="card explain">
-    <h3>왜 넥슨 팀 빌더는 캐서디를 넣으면 승률이 항상 내려갔나</h3>
-    <p>넥슨 사이트는 두 영웅의 <b>쌍 승률 − 50</b>을 그대로 시너지·카운터로 씁니다. 이 값에는 두 영웅의 <b>개인 승률</b>이 섞여 있습니다.
-      지난 시즌 데이터로 재 보면 쌍 승률 차이의 91%(같은 팀)와 95%(맞대결)가 개인 강도만으로 설명됩니다.
-      개인 승률이 낮은 영웅은 누구와 짝지어도 음수가 나와서, 넣기만 하면 승률이 떨어집니다.</p>
-    <p>이 페이지의 모델은 로짓 공간에서 <b>영웅 강도 b</b>와 <b>임베딩 상호작용</b>(같은 팀 u<sub>i</sub>·u<sub>j</sub>, 맞대결 p<sub>i</sub>·q<sub>j</sub>−p<sub>j</sub>·q<sub>i</sub>)을 따로 학습합니다.
-      상호작용은 픽률 가중 평균 0으로 중심화해서 강도가 b에만 남게 했습니다. 팀 승률은 sigmoid(Σ강도차 + Σ시너지차 + Σ카운터 + 전장)이고, 빈 슬롯은 평균 영웅으로 봅니다.</p>
-    <table class="tbl">
-      <caption>지난 시즌으로 학습해서 이번 시즌 쌍 결과를 예측 (게임당 로그손실, 개인 강도만 쓴 모델 대비, 1e-4 nats, 낮을수록 좋음)</caption>
-      <tr><th>임베딩 (중심화, 이 페이지)</th><td class="pos">−1.09</td></tr>
-      <tr><th>넥슨식 (쌍 승률 − 50)</th><td class="neg">+6.49</td></tr>
-      <tr><th>넥슨식 + 개인 강도 (이중 반영)</th><td class="neg">+22.5</td></tr>
-    </table>
-    <h3 style="margin-top:16px">래더 데이터가 직관과 어긋나는 이유</h3>
-    <p>예를 들어 이번 시즌 래더 통계에서는 윈스턴이 리퍼(+6.4%p)와 D.Va(+9.8%p)를 오히려 이기는 것으로 나옵니다. 모델 탓이 아니라 데이터 쪽 편향입니다.</p>
-    <p><b>교체 편향:</b> 지고 있는 팀이 카운터 영웅으로 바꾸는 경우가 많아서, 카운터 영웅의 맞대결 승률이 실제보다 낮게 찍힙니다.
-      <b>스머프 편향:</b> 숙련자가 낮은 계정으로 즐겨 고르는 영웅(예: 젠야타)은 개인 승률이 부풀려집니다.
-      <b>래더와 프로의 차이:</b> 프로 경기처럼 연계가 맞물리는 상황은 래더 평균에 묻힙니다.
-      이런 편향은 상성 사전과 두 슬라이더로 보정하고, 근거는 상성표와 추천 칩의 툴팁에서 확인할 수 있습니다. 상위 등급 필터를 고르면 스머프 영향도 줄어듭니다.</p>
-    <p class="muted">진짜 시너지·카운터는 표준편차 약 0.7~1%p로 작습니다. 시즌 초반에는 이번 시즌 쌍 데이터가 노이즈 수준이라 상호작용은 직전 시즌으로 학습하고, 강도는 이번 시즌 값을 씁니다.
-      넥슨 사이트 위에 바로 패널을 띄우고 싶다면 <a href="ow-teambuilder-embed.user.js">유저스크립트</a>를 Tampermonkey에 설치하세요.</p>
-  </section>
-</main>
-
-<footer class="wrap foot" id="foot">데이터 로딩 중…</footer>
-
-<dialog id="picker">
-  <form method="dialog" class="picker">
-    <div class="picker__head">
-      <b id="pickerTitle"></b>
-      <input id="pickerSearch" type="search" placeholder="이름 검색" autocomplete="off">
-      <button class="btn btn--ghost" value="close" aria-label="닫기">✕</button>
+  <!-- 픽창: 영웅 선택 그리드 -->
+  <section class="roster" aria-label="영웅 선택">
+    <div class="roster__head">
+      <div class="roster__now" id="pickingFor"></div>
+      <input id="search" type="search" placeholder="영웅 이름" autocomplete="off" aria-label="영웅 이름 검색">
+      <span class="roster__hint">숫자는 지금 슬롯에 넣었을 때 승률 변화</span>
     </div>
-    <div class="picker__hint muted">숫자 = 이 슬롯에 넣었을 때 예상 승률 변화</div>
-    <ul class="picker__grid" id="pickerGrid"></ul>
-  </form>
-</dialog>
+    <div class="roster__groups" id="roster"></div>
+  </section>
 
+  <!-- 스탯창 -->
+  <section class="stats">
+    <div class="stats__tiles" id="factors"></div>
+
+    <div class="stats__grid">
+      <article class="panel panel--wide">
+        <h2 class="panel__title">상성표 <small>우리 팀(행) 대 상대 팀(열), 칸 위에 올리면 데이터·사전 내역</small></h2>
+        <div id="matrix"></div>
+      </article>
+
+      <article class="panel">
+        <h2 class="panel__title">교체 추천 <small>우리 팀, 승률이 오르는 순</small></h2>
+        <div id="swaps"></div>
+      </article>
+
+      <article class="panel">
+        <h2 class="panel__title">밴 추천 <small>우리 팀이 상대하기 어려운 영웅</small></h2>
+        <ol class="bans" id="bans"></ol>
+      </article>
+
+      <article class="panel">
+        <h2 class="panel__title">모델 설정</h2>
+        <label class="slider">영웅 강도 반영 <b id="wsVal"></b>
+          <input type="range" id="ws" min="0" max="100" step="5">
+          <span>래더 승률 자체(스머프·숙련도 편향 포함)를 얼마나 믿을지. 0%면 상성·시너지만 봅니다.</span></label>
+        <label class="slider">상성 사전 반영 <b id="weVal"></b>
+          <input type="range" id="we" min="0" max="200" step="10">
+          <span><a href="expert-counters.json">expert-counters.json</a>(<span id="expertCount"></span>)의 프로·사용자 상성 지식을 래더 상성에 더하는 비율입니다.</span></label>
+      </article>
+
+      <article class="panel panel--wide explain">
+        <h2 class="panel__title">이 모델이 넥슨 팀 빌더와 다른 점</h2>
+        <p>넥슨 사이트는 두 영웅의 <b>쌍 승률 − 50</b>을 그대로 시너지·카운터로 씁니다. 이 값에는 두 영웅의 개인 승률이 섞여 있어서, 지난 시즌 기준으로 쌍 승률 차이의 91%(같은 팀)와 95%(맞대결)가 개인 강도만으로 설명됩니다. 그래서 개인 승률이 낮은 캐서디는 누구와 짝지어도 음수가 나왔습니다.</p>
+        <p>여기서는 로짓 공간에서 영웅 강도와 임베딩 상호작용(같은 팀 u<sub>i</sub>·u<sub>j</sub>, 맞대결 p<sub>i</sub>·q<sub>j</sub>−p<sub>j</sub>·q<sub>i</sub>)을 따로 학습합니다. 상호작용은 픽률 가중 평균 0으로 맞춰서 강도는 강도 항에만 남게 했습니다. 지난 시즌으로 학습해 이번 시즌 쌍 결과를 맞히게 하면, 이 모델은 개인 강도만 쓴 기준보다 게임당 로그손실이 1.09×10⁻⁴ 낮고, 넥슨식은 6.49×10⁻⁴ 높습니다.</p>
+        <p>래더 데이터 자체에도 편향이 있습니다. 지고 있는 팀이 카운터로 바꾸는 경우가 많아 카운터 영웅의 맞대결 승률이 낮게 찍힙니다(이번 시즌 윈스턴이 리퍼 상대로 +6.4%p로 나오는 이유). 숙련자가 즐겨 고르는 영웅은 개인 승률이 부풀려집니다. 상성 사전과 두 슬라이더는 이 편향을 사람의 판단으로 보정하는 장치입니다.</p>
+        <p class="dim">넥슨 사이트 위에 바로 패널을 띄우고 데이터를 내보내려면 <a href="ow-teambuilder-embed.user.js">유저스크립트</a>를 Tampermonkey에 설치하세요.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot">데이터 불러오는 중</footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

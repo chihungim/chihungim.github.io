@@ -1,5 +1,5 @@
-/* OW 팀 조합 시뮬레이터 — 정적 프론트엔드
- * data/meta.json + data/tier-<t>.json (GitHub Actions 가 매일 학습해 생성) 만 읽는다. */
+/* OW 팀 조합 시뮬레이터 — 정적 프론트엔드 (픽창 + 스탯창 UI)
+ * data/meta.json + data/tier-<t>.json + expert-counters.json 만 읽는다. */
 (() => {
   'use strict';
   const ROLE_KO = { tank: '돌격', damage: '공격', support: '지원' };
@@ -11,7 +11,7 @@
   const tone = (x, eps = 0.05) => (x > eps ? 'pos' : x < -eps ? 'neg' : '');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-  const state = { tier: 0, map: 'all', ally: Array(5).fill(null), enemy: Array(5).fill(null), ws: 1, we: 1 };
+  const state = { tier: 0, map: 'all', ally: Array(5).fill(null), enemy: Array(5).fill(null), ws: 1, we: 1, active: { side: 'ally', k: 0 } };
   let EXPERT = { pairs: [] }; // expert-counters.json
   let META = null, T = null; // 현재 등급 데이터 (디코드됨)
   const cache = new Map();
@@ -141,35 +141,48 @@
   function matrixHTML() {
     const A = state.ally.map((id, k) => ({ id, k })).filter((x) => x.id && T.idx.has(x.id));
     const B = state.enemy.map((id, k) => ({ id, k })).filter((x) => x.id && T.idx.has(x.id));
-    if (!A.length || !B.length) return '<p class="muted">양 팀에 영웅을 배치하면 칸별 상성을 보여 줍니다.</p>';
+    if (!A.length || !B.length) return '<p class="empty">양 팀에 영웅을 한 명 이상 넣으면 칸별 상성이 나옵니다.</p>';
     const nm = (id) => esc(heroById.get(id)?.name ?? id);
     const cell = (a, b) => {
       const i = T.idx.get(a), j = T.idx.get(b);
       const d = T.C[i][j] * 25, e = state.we * T.E[i][j] * 25, v = d + e;
       const src = T.Esrc.get(`${a}>${b}`) || T.Esrc.get(`${b}>${a}`);
       const tip = `데이터 ${sgn(d)}%p` + (src ? ` · 사전 ${sgn(e)}%p (${src.src})` : '');
-      return `<td class="${tone(v, 0.3)}" title="${esc(tip)}">${sgn(v)}${src && state.we ? '<sup>★</sup>' : ''}</td>`;
+      const alpha = Math.min(Math.abs(v) / 6, 1) * 0.55;
+      const bg = v > 0.3 ? `rgba(63,169,245,${alpha})` : v < -0.3 ? `rgba(229,72,77,${alpha})` : '';
+      return `<td title="${esc(tip)}" style="${bg ? `background:${bg}` : ''}">${sgn(v)}${src && state.we ? '<sup>★</sup>' : ''}</td>`;
     };
     return `<table class="mx"><tr><th></th>${B.map((b) => `<th>${nm(b.id)}</th>`).join('')}</tr>` +
-      A.map((a) => `<tr><th>${nm(a.id)}</th>${B.map((b) => cell(a.id, b.id)).join('')}</tr>`).join('') +
-      `</table><p class="muted">칸 = 우리 영웅이 그 상대에게 갖는 상성(%p, 50% 근처 기준). ★ = 상성 사전 반영. 칸에 마우스를 올리면 데이터/사전 내역.</p>`;
+      A.map((a) => `<tr><th class="mx__row">${nm(a.id)}</th>${B.map((b) => cell(a.id, b.id)).join('')}</tr>`).join('') +
+      `</table><p class="mx__note">숫자는 우리 영웅이 그 상대에게 갖는 상성(%p). ★는 상성 사전이 반영된 칸입니다.</p>`;
   }
 
   // ---------- UI ----------
-  const img = (h, cls = '') => h?.img ? `<img class="${cls}" src="${esc(h.img)}" alt="" decoding="async" referrerpolicy="no-referrer">` : `<span class="${cls}">?</span>`;
+  const ROLE_ICON = {
+    tank: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 2 3.5v4C2 11 4.6 14 8 15c3.4-1 6-4 6-7.5v-4Z"/></svg>',
+    damage: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v9H3zm4 0h2v9H7zm4 0h2v9h-2zM2 11h12v2H2zm0 3h12v1H2z"/></svg>',
+    support: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5z"/></svg>',
+  };
+  const img = (h, cls = '') => h?.img ? `<img class="${cls}" src="${esc(h.img)}" alt="" decoding="async" referrerpolicy="no-referrer">` : '';
+  const sideKo = (s) => (s === 'ally' ? '우리 팀' : '상대 팀');
 
-  function slotHTML(side, k) {
+  function cardHTML(side, k) {
     const id = state[side][k], h = id && heroById.get(id);
     const i = id != null ? T.idx.get(id) : null;
+    const active = state.active.side === side && state.active.k === k;
     const threats = hardThreats(side, id);
-    const meta = h && i != null ? `강도 ${(sig(T.b[i]) * 100).toFixed(1)}% · 픽 ${T.pick[i]}%`
-      + (threats.length ? ` · <span class="neg" title="${esc(threats.map((t) => t.src).join(' / '))}">⚠ 하드 카운터: ${threats.map((t) => esc(heroById.get(t.a)?.name ?? t.a)).join(', ')}</span>` : '')
-      : '클릭해서 영웅 선택';
-    return `<li class="slot" data-side="${side}" data-k="${k}">
-      ${h ? img(h, 'slot__img') : `<span class="slot__img">${ROLE_KO[SLOT_ROLES[k]]}</span>`}
-      <div class="slot__body"><div class="slot__role">${SLOT_LABEL[k]}</div>
-        <div class="slot__name">${h ? esc(h.name) : '빈 슬롯'}</div><div class="slot__meta">${meta}</div></div>
-      ${h ? `<button class="slot__x" data-x="1" aria-label="${esc(h.name)} 제거">✕</button>` : ''}
+    const label = `${sideKo(side)} ${SLOT_LABEL[k]}: ${h ? h.name : '빈 슬롯'}`;
+    return `<li class="card${h ? ' is-filled' : ''}${active ? ' is-active' : ''}" data-side="${side}" data-k="${k}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(label)}">
+      <div class="card__inner">
+        ${h ? img(h, 'card__img') + '<div class="card__shade"></div>' : `<div class="card__empty">${ROLE_ICON[SLOT_ROLES[k]]}</div>`}
+        <div class="card__body">
+          <div class="card__role">${ROLE_ICON[SLOT_ROLES[k]]}${SLOT_LABEL[k]}</div>
+          <div class="card__name">${h ? esc(h.name) : (active ? '선택 중' : '빈 슬롯')}</div>
+          ${h && i != null ? `<div class="card__meta">강도 ${(sig(T.b[i]) * 100).toFixed(1)}%</div>` : ''}
+          ${threats.length ? `<span class="card__warn" title="${esc(threats.map((t) => t.src).join(' / '))}">⚠ ${threats.map((t) => esc(heroById.get(t.a)?.name ?? t.a)).join('·')}</span>` : ''}
+        </div>
+        ${h ? `<button class="card__x" data-x="1" aria-label="${esc(h.name)} 빼기">✕</button>` : ''}
+      </div>
     </li>`;
   }
 
@@ -181,27 +194,56 @@
     return d > 0 ? '우위를 점했습니다' : '조금 밀리고 있습니다';
   }
 
+  // 로스터: 지금 활성 슬롯 역할의 영웅만 고를 수 있고, 각 타일에 Δ%p
+  function renderRoster() {
+    const { side, k } = state.active, role = SLOT_ROLES[k], team = state[side];
+    const q = $('#search').value.trim();
+    const base = predict(state.ally, state.enemy).rate;
+    $('#pickingFor').innerHTML = `<em>${sideKo(side)} ${SLOT_LABEL[k]}</em> 고르는 중`;
+    let best = null;
+    const deltas = new Map();
+    for (const h of candidates(role)) {
+      if (team.includes(h.id) && team[k] !== h.id) continue;
+      const t2 = team.slice(); t2[k] = h.id;
+      const r = side === 'ally' ? predict(t2, state.enemy).rate : predict(state.ally, t2).rate;
+      const d = side === 'ally' ? r - base : base - r; // 상대 슬롯은 "상대에게 좋은 정도"
+      deltas.set(h.id, d);
+      if (!best || d > best.d) best = { id: h.id, d };
+    }
+    $('#roster').innerHTML = ['tank', 'damage', 'support'].map((r) => {
+      const hs = META.heroes.filter((h) => h.role === r && T.idx.has(h.id));
+      return `<div class="rgroup rgroup--${r}"><div class="rgroup__head">${ROLE_ICON[r]}${ROLE_KO[r]}</div><div class="rgroup__tiles">${hs.map((h) => {
+        const usable = r === role, taken = usable && !deltas.has(h.id), d = deltas.get(h.id);
+        const hidden = q && !h.name.includes(q);
+        return `<button class="tile${!usable || taken ? ' is-taken' : ''}${best && best.id === h.id ? ' is-best' : ''}" data-id="${esc(h.id)}" ${!usable || taken ? 'disabled' : ''} ${hidden ? 'hidden' : ''} title="${esc(h.name)}${usable && d != null ? ` ${sgn(d)}%p` : ''}" aria-label="${esc(h.name)}">
+          ${h.img ? img(h) : `<span class="tile__name">${esc(h.name)}</span>`}
+          ${usable && d != null ? `<span class="tile__d ${tone(d, 0.2)}">${sgn(d)}</span>` : ''}
+        </button>`; }).join('')}</div></div>`;
+    }).join('');
+  }
+
   function render() {
     if (!T) return;
-    $('#ally').innerHTML = [0, 1, 2, 3, 4].map((k) => slotHTML('ally', k)).join('');
-    $('#enemy').innerHTML = [0, 1, 2, 3, 4].map((k) => slotHTML('enemy', k)).join('');
+    $('#ally').innerHTML = [0, 1, 2, 3, 4].map((k) => cardHTML('ally', k)).join('');
+    $('#enemy').innerHTML = [0, 1, 2, 3, 4].map((k) => cardHTML('enemy', k)).join('');
 
     const p = predict(state.ally, state.enemy), o = original(state.ally, state.enemy), d = p.rate - 50;
     $('#rate').textContent = p.n ? `${p.rate.toFixed(1)}%` : '—';
-    $('#rate').className = 'predict__rate ' + (p.n ? tone(d, 0.5) : '');
+    $('#rate').className = 'score__rate ' + (p.n ? tone(d, 0.5) : '');
     $('#msg').textContent = message(d, p.n);
     $('#orig').textContent = p.n ? `${o.toFixed(1)}%` : '—';
-    const g = $('#gauge');
-    g.style.width = `${p.n ? Math.min(Math.max(p.rate, 0), 100) : 50}%`;
-    g.style.background = !p.n || Math.abs(d) < 0.5 ? 'var(--muted)' : d > 0 ? 'var(--win)' : 'var(--lose)';
+    $('#gauge').style.width = `${p.n ? Math.min(Math.max(p.rate, 0), 100) : 50}%`;
+
     $('#factors').innerHTML = Object.entries(p.f).map(([k, v]) =>
-      `<div class="row"><span>${k}</span><b class="${tone(v)}">${p.n ? sgn(v) + '%p' : '—'}</b></div>`).join('');
+      `<div class="stat ${p.n ? tone(v, 0.1) : ''}"><div class="stat__label">${k}</div><div class="stat__val">${p.n ? sgn(v) : '—'}<small>${p.n ? '%p' : ''}</small></div></div>`).join('');
+
+    renderRoster();
 
     const sw = p.n ? swapRecs() : [];
     $('#swaps').innerHTML = p.n ? sw.map(({ slot, cur, recs }) => `<div class="swap">
         <span class="swap__slot">${SLOT_LABEL[slot]} · ${cur ? esc(heroById.get(cur)?.name ?? cur) : '빈 슬롯'}</span>
-        ${recs.length ? recs.map((r) => `<button class="chip" data-swap="${slot}" data-id="${esc(r.h.id)}" title="${esc(why(slot, r.h.id))}">${img(r.h)}${esc(r.h.name)} <b class="pos">${sgn(r.d)}</b></button>`).join('') : '<span class="muted">현재가 최선</span>'}
-      </div>`).join('') : '<p class="muted">영웅을 배치하면 추천합니다.</p>';
+        ${recs.length ? recs.map((r) => `<button class="chip" data-swap="${slot}" data-id="${esc(r.h.id)}" title="${esc(why(slot, r.h.id))}">${img(r.h)}${esc(r.h.name)} <b class="pos">${sgn(r.d)}</b></button>`).join('') : '<span class="empty">지금 영웅이 가장 좋습니다</span>'}
+      </div>`).join('') : '<p class="empty">우리 팀 슬롯에 영웅을 넣으면 바꿀 만한 영웅을 찾아 줍니다.</p>';
 
     $('#matrix').innerHTML = matrixHTML();
     $('#wsVal').textContent = `${Math.round(state.ws * 100)}%`;
@@ -209,33 +251,18 @@
 
     const bans = banRecs();
     $('#bans').innerHTML = bans.length ? bans.map((b) => { const h = heroById.get(b.id);
-      return `<li>${esc(h.name)} <span class="muted">${ROLE_KO[h.role]} · 상대 픽 시 ${sgn((sig(b.dz) - 0.5) * 100)}%p</span></li>`; }).join('')
-      : '<p class="muted">우리 팀 영웅을 배치하면 추천합니다.</p>';
+      return `<li>${img(h)}<b>${esc(h.name)}</b><small class="dim">${ROLE_KO[h.role]}</small><span>${sgn((sig(b.dz) - 0.5) * 100)}</span></li>`; }).join('')
+      : '<p class="empty">우리 팀 슬롯에 영웅을 넣으면 밴할 영웅을 찾아 줍니다.</p>';
 
     writeHash();
   }
 
-  // ---------- 피커 ----------
-  let pickCtx = null;
-  function openPicker(side, k) {
-    pickCtx = { side, k };
-    $('#pickerTitle').textContent = `${side === 'ally' ? '우리 팀' : '상대 팀'} · ${SLOT_LABEL[k]}`;
-    $('#pickerSearch').value = '';
-    fillPicker();
-    $('#picker').showModal();
-    $('#pickerSearch').focus();
-  }
-  function fillPicker() {
-    const { side, k } = pickCtx, q = $('#pickerSearch').value.trim();
-    const team = state[side], base = predict(state.ally, state.enemy).rate;
-    const list = candidates(SLOT_ROLES[k]).filter((h) => !q || h.name.includes(q)).map((h) => {
-      const t2 = team.slice(); t2[k] = h.id;
-      const r = side === 'ally' ? predict(t2, state.enemy).rate : predict(state.ally, t2).rate;
-      return { h, d: r - base, taken: team.includes(h.id) && team[k] !== h.id };
-    }).sort((a, b) => (side === 'ally' ? b.d - a.d : a.d - b.d));
-    $('#pickerGrid').innerHTML = list.map(({ h, d, taken }) =>
-      `<li><button type="button" class="pick" data-id="${esc(h.id)}" ${taken ? 'disabled' : ''}>${img(h)}<span>${esc(h.name)}</span>
-        <span class="pick__d ${tone(d)}">${sgn(d)}%p</span></button></li>`).join('');
+  // 다음 빈 슬롯으로 (같은 팀 우선, 없으면 상대 팀)
+  function advance() {
+    for (const side of [state.active.side, state.active.side === 'ally' ? 'enemy' : 'ally']) {
+      const k = state[side].findIndex((x) => !x);
+      if (k >= 0) { state.active = { side, k }; return; }
+    }
   }
 
   // ---------- URL 상태 ----------
@@ -251,30 +278,37 @@
     const dec = (s) => { const a = (s || '').split(',').slice(0, 5).map((x) => x || null); while (a.length < 5) a.push(null); return a; };
     if (p.has('a')) state.ally = dec(p.get('a'));
     if (p.has('e')) state.enemy = dec(p.get('e'));
-    const pct = (k, d) => { const v = Number(p.get(k)); return p.has(k) && Number.isFinite(v) ? Math.min(Math.max(v, 0), 100) / 100 : d; };
-    state.ws = pct('s', state.ws); state.we = pct('x', state.we);
+    const pct = (k, d, max) => { const v = Number(p.get(k)); return p.has(k) && Number.isFinite(v) ? Math.min(Math.max(v, 0), max) / 100 : d; };
+    state.ws = pct('s', state.ws, 100); state.we = pct('x', state.we, 200);
   }
 
   // ---------- 이벤트 ----------
   function bind() {
-    document.querySelector('.teams').addEventListener('click', (e) => {
-      const li = e.target.closest('.slot'); if (!li) return;
-      const { side, k } = li.dataset;
-      if (e.target.closest('[data-x]')) { state[side][k] = null; render(); return; }
-      openPicker(side, Number(k));
+    const lineup = document.querySelector('.lineup');
+    const pickCard = (el, ev) => {
+      const { side, k } = el.dataset;
+      if (ev.target.closest('[data-x]')) { state[side][k] = null; state.active = { side, k: Number(k) }; render(); return; }
+      state.active = { side, k: Number(k) }; render();
+      $('#roster').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    lineup.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) pickCard(c, e); });
+    lineup.addEventListener('keydown', (e) => {
+      const c = e.target.closest('.card'); if (!c || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); pickCard(c, e);
     });
-    $('#pickerGrid').addEventListener('click', (e) => {
-      const b = e.target.closest('.pick'); if (!b || b.disabled) return;
-      state[pickCtx.side][pickCtx.k] = b.dataset.id;
-      $('#picker').close(); render();
+    $('#roster').addEventListener('click', (e) => {
+      const t = e.target.closest('.tile'); if (!t || t.disabled) return;
+      const { side, k } = state.active;
+      state[side][k] = t.dataset.id;
+      advance(); render();
     });
-    $('#pickerSearch').addEventListener('input', fillPicker);
+    $('#search').addEventListener('input', renderRoster);
     $('#swaps').addEventListener('click', (e) => {
       const c = e.target.closest('[data-swap]'); if (!c) return;
       state.ally[Number(c.dataset.swap)] = c.dataset.id; render();
     });
     $('#optimize').onclick = optimize;
-    $('#reset').onclick = () => { state.ally = Array(5).fill(null); state.enemy = Array(5).fill(null); render(); };
+    $('#reset').onclick = () => { state.ally = Array(5).fill(null); state.enemy = Array(5).fill(null); state.active = { side: 'ally', k: 0 }; render(); };
     $('#share').onclick = async () => {
       try { await navigator.clipboard.writeText(location.href); $('#share').textContent = '복사됨'; } catch { prompt('링크', location.href); }
       setTimeout(() => ($('#share').textContent = '링크 복사'), 1500);
@@ -301,7 +335,7 @@
     try {
       META = await getJSON('data/meta.json');
     } catch (e) {
-      $('#foot').innerHTML = `<span class="neg">데이터를 불러오지 못했습니다: ${esc(e.message)}</span>`; return;
+      $('#foot').innerHTML = `<span class="neg">데이터를 불러오지 못했습니다(${esc(e.message)}). 잠시 뒤 새로고침하세요.</span>`; return;
     }
     heroById = new Map(META.heroes.map((h) => [h.id, h]));
     EXPERT = await getJSON('expert-counters.json').catch(() => ({ pairs: [] }));
@@ -309,15 +343,15 @@
     $('#expertCount').textContent = `${(EXPERT.pairs || []).length}개 항목`;
     fillFilters();
     T = await loadTier(state.tier);
-    // 알 수 없는 영웅 id 정리
     for (const s of ['ally', 'enemy']) state[s] = state[s].map((id) => (id && heroById.has(id) ? id : null));
+    state.active = { side: 'ally', k: 0 }; advance();
     bind();
     render();
     const when = new Date(META.generatedAt);
     const days = Math.floor((Date.now() - when) / 864e5);
-    $('#foot').innerHTML = `데이터: 넥슨 Labs API · 강도 ${esc(META.season)} · 상호작용 ${esc(META.interactionSeason)} · 학습 ${esc(when.toLocaleString('ko-KR'))}`
-      + (days >= 7 ? ` · <span class="neg">${days}일 전 데이터</span>` : '')
-      + ` · <a href="ow-teambuilder-embed.user.js">유저스크립트</a> · <a href="https://github.com/chihungim/chihungim.github.io/tree/master/ow-team-builder">소스</a>`
+    $('#foot').innerHTML = `데이터: 넥슨 Labs API, 강도 ${esc(META.season)}, 상호작용 ${esc(META.interactionSeason)}, ${esc(when.toLocaleString('ko-KR'))} 학습`
+      + (days >= 7 ? `. <span class="neg">${days}일 전 데이터입니다.</span>` : '')
+      + ` | <a href="ow-teambuilder-embed.user.js">유저스크립트</a> | <a href="https://github.com/chihungim/chihungim.github.io/tree/master/ow-team-builder">소스</a>`
       + `<br>비공식 팬 프로젝트이며 넥슨·블리자드와 관계없습니다.`;
   }
   main();
