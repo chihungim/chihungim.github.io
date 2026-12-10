@@ -172,14 +172,16 @@
     const active = state.active.side === side && state.active.k === k;
     const threats = hardThreats(side, id);
     const label = `${sideKo(side)} ${SLOT_LABEL[k]}: ${h ? h.name : '빈 슬롯'}`;
+    const warn = threats.length
+      ? `<div class="card__warn" title="${esc('하드 카운터: ' + threats.map((t) => `${heroById.get(t.a)?.name ?? t.a} (${t.src})`).join(' / '))}">⚠ ${threats.slice(0, 3).map((t) => `<span>${esc(heroById.get(t.a)?.name ?? t.a)}</span>`).join('')}${threats.length > 3 ? `<span>+${threats.length - 3}</span>` : ''}</div>` : '';
     return `<li class="card${h ? ' is-filled' : ''}${active ? ' is-active' : ''}" data-side="${side}" data-k="${k}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(label)}">
       <div class="card__inner">
-        ${h ? img(h, 'card__img') + '<div class="card__shade"></div>' : `<div class="card__empty">${ROLE_ICON[SLOT_ROLES[k]]}</div>`}
+        <div class="card__pic">${h ? img(h, 'card__img') : `<div class="card__empty">${ROLE_ICON[SLOT_ROLES[k]]}</div>`}</div>
         <div class="card__body">
           <div class="card__role">${ROLE_ICON[SLOT_ROLES[k]]}${SLOT_LABEL[k]}</div>
           <div class="card__name">${h ? esc(h.name) : (active ? '선택 중' : '빈 슬롯')}</div>
           ${h && i != null ? `<div class="card__meta">강도 ${(sig(T.b[i]) * 100).toFixed(1)}%</div>` : ''}
-          ${threats.length ? `<span class="card__warn" title="${esc(threats.map((t) => t.src).join(' / '))}">⚠ ${threats.map((t) => esc(heroById.get(t.a)?.name ?? t.a)).join('·')}</span>` : ''}
+          ${warn}
         </div>
         ${h ? `<button class="card__x" data-x="1" aria-label="${esc(h.name)} 빼기">✕</button>` : ''}
       </div>
