@@ -450,7 +450,7 @@
     const blob = new Blob([JSON.stringify(res)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `ow-team-builder-data-${res.meta.generatedAt.slice(0, 10)}.json`;
+    a.download = `ow-team-builder-data-${new Date().toLocaleDateString('sv-SE')}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     log(`완료: ${a.download} (${Math.round(blob.size / 1024)}KB, ${Math.round((Date.now() - t0) / 1000)}초). 이제 refresh.mjs --from 으로 푸시하세요.`);
