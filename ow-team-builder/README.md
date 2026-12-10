@@ -32,7 +32,7 @@ ow-team-builder/
 2. https://overwatch.nexon.com/hero/team-builder 를 열고 그 즐겨찾기를 누릅니다. 전 등급과 전장 31개를 학습하며 약 30초 걸리고, `ow-team-builder-data-YYYY-MM-DD.json`이 내려받아집니다.
 3. 저장소에서 아래 명령을 실행합니다.
    ```bash
-   node ow-team-builder/_tools/refresh.mjs --from ~/Downloads/ow-team-builder-data-YYYY-MM-DD.json
+   node ow-team-builder/_tools/refresh.mjs --latest     # 또는 --from <파일>
    ```
    `data/`를 교체하고 커밋·푸시합니다. 그러면 Actions가 배포합니다.
 
