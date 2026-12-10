@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=c014cc7">
+<link rel="stylesheet" href="style.css?v=32ee193">
 </head>
 <body>
 <div class="stage">
@@ -16,6 +16,7 @@
   <header class="bar">
     <div class="brand"><span class="brand__mark"></span><span class="brand__name">TEAM BUILDER</span><span class="brand__sub">임베딩 승률 모델</span></div>
     <div class="bar__filters">
+      <a class="btn" href="counters.html">상성표</a>
       <label class="pill"><span>등급</span><select id="tier"></select></label>
       <label class="pill"><span>전장</span><select id="map"></select></label>
     </div>
@@ -84,7 +85,7 @@
           <span>래더 승률 자체(스머프·숙련도 편향 포함)를 얼마나 믿을지. 0%면 상성·시너지만 봅니다.</span></label>
         <label class="slider">상성 사전 반영 <b id="weVal"></b>
           <input type="range" id="we" min="0" max="200" step="10">
-          <span><a href="expert-counters.json">expert-counters.json</a>(<span id="expertCount"></span>)의 프로·사용자 상성 지식을 래더 상성에 더하는 비율입니다.</span></label>
+          <span><a href="expert-counters.json">expert-counters.json</a>(<span id="expertCount"></span>, 나무위키 영웅 문서 + 사용자 의견, <a href="counters.html">표로 보기</a>)의 상성 지식을 래더 상성에 더하는 비율입니다.</span></label>
       </article>
 
       <article class="panel panel--wide explain">
@@ -99,6 +100,6 @@
 
   <footer class="foot" id="foot">데이터 불러오는 중</footer>
 </div>
-<script src="app.js?v=c014cc7"></script>
+<script src="app.js?v=32ee193"></script>
 </body>
 </html>

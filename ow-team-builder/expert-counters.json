@@ -1,11 +1,9337 @@
 {
- "about": "전문가 상성 사전. a 가 b 를 상대로 pp(%p)만큼 유리하다. 래더 통계의 교체 편향·스머프 편향을 보정하기 위한 사람의 판단이며, 앱의 '상성 사전 반영' 슬라이더 비율만큼 데이터 상성에 더해진다. hard: true 인 항목은 경고(⚠) 대상. 영웅 id 는 data/meta.json 의 id 를 쓴다. 자유롭게 고쳐서 PR/커밋하세요.",
- "version": 1,
- "pairs": [
-  { "a": "reaper",       "b": "winston", "pp": 5, "hard": true, "src": "사용자 피드백: 월즈 Dallas Fuel(윈스턴) vs Zeta, 지브롤터" },
-  { "a": "junker-queen", "b": "winston", "pp": 3, "hard": true, "src": "사용자 피드백" },
-  { "a": "hanzo",        "b": "winston", "pp": 3, "hard": true, "src": "사용자 피드백: 월즈 Dallas Fuel vs Zeta" },
-  { "a": "dva",          "b": "winston", "pp": 3, "hard": true, "src": "사용자 피드백: 월즈 Dallas Fuel vs Zeta" },
-  { "a": "bastion",      "b": "winston", "pp": 3, "hard": true, "src": "통념" }
- ]
+"about": "전문가 상성 사전. a 가 b 상대로 pp(%p)만큼 유리. 나무위키 각 영웅 문서의 상성 항목 판정(매우 유리 3 / 유리 2 / 약간 유리 1 / 중립 0 / 약간 불리 -1 / 불리 -2 / 매우 불리 -3)을 A 문서와 B 문서 양쪽에서 모아 평균한 뒤 1.5%p 단위로 환산했다(lv = 평균 단계). 매우 유리(2.5 이상)는 hard. 사용자 의견은 나무위키보다 우선한다. 앱의 상성 사전 반영 슬라이더 비율만큼 데이터 상성에 더해진다.",
+"version": 2,
+"sources": {
+"나무위키": "나무위키 영웅 문서 상성 항목(양쪽 문서 평균), 2026-12-11 수집 (CC BY-NC-SA 2.0 KR, https://namu.wiki)"
+},
+"pairs": [
+{
+"a": "ana",
+"b": "doomfist",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ana",
+"b": "wrecking-ball",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ana",
+"b": "roadhog",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ana",
+"b": "mauga",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ana",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ana",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ana",
+"b": "bastion",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "ana",
+"b": "pharah",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "ana",
+"b": "jetpack-cat",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "ana",
+"b": "junker-queen",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ana",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ana",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ana",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ana",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ana",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ana",
+"b": "moira",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ana",
+"b": "illari",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ana",
+"b": "lifeweaver",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ana",
+"b": "ramattra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "anran",
+"b": "dva",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "anran",
+"b": "genji",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "anran",
+"b": "widowmaker",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "anran",
+"b": "hanzo",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "anran",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "anran",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "anran",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "anran",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "anran",
+"b": "sojourn",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "anran",
+"b": "symmetra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "anran",
+"b": "sierra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "anran",
+"b": "soldier-76",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "anran",
+"b": "illari",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "anran",
+"b": "bastion",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "anran",
+"b": "mercy",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "ashe",
+"b": "jetpack-cat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ashe",
+"b": "cassidy",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "ashe",
+"b": "pharah",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "ashe",
+"b": "freja",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "ashe",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "junker-queen",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ashe",
+"b": "reaper",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ashe",
+"b": "baptiste",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ashe",
+"b": "ana",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ashe",
+"b": "zarya",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ashe",
+"b": "sojourn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ashe",
+"b": "doctrine",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ashe",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ashe",
+"b": "mizuki",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ashe",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ashe",
+"b": "illari",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ashe",
+"b": "soldier-76",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "ashe",
+"b": "tracer",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "ashe",
+"b": "zenyatta",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "baptiste",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "pharah",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "baptiste",
+"b": "mei",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "baptiste",
+"b": "sierra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "baptiste",
+"b": "echo",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "baptiste",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "dva",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "venture",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "anran",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "emre",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "cassidy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "freja",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "illari",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "baptiste",
+"b": "zarya",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "bastion",
+"b": "dmon",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "bastion",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "bastion",
+"b": "orisa",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "bastion",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "wrecking-ball",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "symmetra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "pharah",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "bastion",
+"b": "winston",
+"pp": 3,
+"hard": true,
+"src": "사용자 피드백 + 통념"
+},
+{
+"a": "bastion",
+"b": "kiriko",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "bastion",
+"b": "doomfist",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "bastion",
+"b": "mauga",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "bastion",
+"b": "mei",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "bastion",
+"b": "moira",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "bastion",
+"b": "mizuki",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "brigitte",
+"b": "sigma",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "brigitte",
+"b": "dva",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "brigitte",
+"b": "anran",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "brigitte",
+"b": "wrecking-ball",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "brigitte",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "brigitte",
+"b": "tracer",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "brigitte",
+"b": "hazard",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "brigitte",
+"b": "lucio",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "brigitte",
+"b": "doomfist",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "brigitte",
+"b": "winston",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "brigitte",
+"b": "venture",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "brigitte",
+"b": "shion",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "brigitte",
+"b": "moira",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "brigitte",
+"b": "mizuki",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "cassidy",
+"b": "vendetta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "venture",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "echo",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "tracer",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "freja",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "mercy",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "moira",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "sombra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "cassidy",
+"b": "pharah",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "cassidy",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "wrecking-ball",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "cassidy",
+"b": "doomfist",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "cassidy",
+"b": "symmetra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "cassidy",
+"b": "mei",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "cassidy",
+"b": "doctrine",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "cassidy",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dmon",
+"b": "sigma",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dmon",
+"b": "pharah",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dmon",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dmon",
+"b": "jetpack-cat",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "dmon",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "winston",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dmon",
+"b": "wrecking-ball",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dmon",
+"b": "genji",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dmon",
+"b": "sojourn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dmon",
+"b": "mizuki",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dmon",
+"b": "ana",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dmon",
+"b": "juno",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dmon",
+"b": "freja",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "doctrine",
+"b": "pharah",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "doctrine",
+"b": "juno",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "doctrine",
+"b": "brigitte",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "doctrine",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "junker-queen",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "symmetra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "freja",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doctrine",
+"b": "orisa",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doctrine",
+"b": "mei",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doctrine",
+"b": "sierra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doctrine",
+"b": "echo",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "domina",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "domina",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "domina",
+"b": "widowmaker",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "domina",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "domina",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "domina",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "domina",
+"b": "illari",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "domina",
+"b": "roadhog",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "domina",
+"b": "lifeweaver",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "domina",
+"b": "moira",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "domina",
+"b": "hazard",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "domina",
+"b": "dva",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "domina",
+"b": "sierra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "domina",
+"b": "shion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "domina",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "domina",
+"b": "juno",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "domina",
+"b": "junker-queen",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "doomfist",
+"b": "domina",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "doomfist",
+"b": "widowmaker",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "doomfist",
+"b": "lucio",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "doomfist",
+"b": "wuyang",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "doomfist",
+"b": "soldier-76",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "doomfist",
+"b": "shion",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "doomfist",
+"b": "winston",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doomfist",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doomfist",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doomfist",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doomfist",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "doomfist",
+"b": "venture",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "doomfist",
+"b": "ramattra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doomfist",
+"b": "wrecking-ball",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doomfist",
+"b": "sojourn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doomfist",
+"b": "symmetra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doomfist",
+"b": "ashe",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "doomfist",
+"b": "zarya",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "doomfist",
+"b": "hanzo",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "dva",
+"b": "ashe",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "emre",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "cassidy",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "tracer",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "pharah",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "freja",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "mercy",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "ana",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "illari",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "juno",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "dva",
+"b": "mauga",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "dva",
+"b": "sierra",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "dva",
+"b": "moira",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "dva",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dva",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dva",
+"b": "widowmaker",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dva",
+"b": "hanzo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dva",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dva",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "dva",
+"b": "winston",
+"pp": 3,
+"hard": true,
+"src": "사용자 피드백: 월즈 Dallas Fuel vs Zeta"
+},
+{
+"a": "dva",
+"b": "wuyang",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "dva",
+"b": "reinhardt",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dva",
+"b": "dmon",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dva",
+"b": "sojourn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dva",
+"b": "zenyatta",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "dva",
+"b": "kiriko",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "echo",
+"b": "sigma",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "echo",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "echo",
+"b": "hazard",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "echo",
+"b": "genji",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "echo",
+"b": "vendetta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "echo",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "echo",
+"b": "junkrat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "echo",
+"b": "doomfist",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "echo",
+"b": "reinhardt",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "echo",
+"b": "venture",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "echo",
+"b": "lifeweaver",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "echo",
+"b": "brigitte",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "echo",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "echo",
+"b": "wrecking-ball",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "echo",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "echo",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "echo",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "echo",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "echo",
+"b": "zarya",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "echo",
+"b": "dva",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "echo",
+"b": "pharah",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "echo",
+"b": "ramattra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "echo",
+"b": "orisa",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "echo",
+"b": "mei",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "echo",
+"b": "hanzo",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "emre",
+"b": "pharah",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "emre",
+"b": "jetpack-cat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "emre",
+"b": "torbjorn",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "emre",
+"b": "brigitte",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "emre",
+"b": "ramattra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "junker-queen",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "symmetra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "freja",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "moira",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "illari",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "emre",
+"b": "bastion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "emre",
+"b": "tracer",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "freja",
+"b": "doomfist",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "reinhardt",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "bastion",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "junkrat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "lifeweaver",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "moira",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "freja",
+"b": "roadhog",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "freja",
+"b": "torbjorn",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "freja",
+"b": "zenyatta",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "freja",
+"b": "ramattra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "pharah",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "hanzo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "freja",
+"b": "domina",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "freja",
+"b": "genji",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "freja",
+"b": "venture",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "freja",
+"b": "mizuki",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "freja",
+"b": "orisa",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "freja",
+"b": "winston",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "freja",
+"b": "juno",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "genji",
+"b": "bastion",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "genji",
+"b": "ashe",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "genji",
+"b": "widowmaker",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "genji",
+"b": "zenyatta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "genji",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "dva",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "sojourn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "soldier-76",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "hanzo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "genji",
+"b": "juno",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "genji",
+"b": "roadhog",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "genji",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "genji",
+"b": "shion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "genji",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "mauga",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hanzo",
+"b": "zarya",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hanzo",
+"b": "bastion",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hanzo",
+"b": "lifeweaver",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hanzo",
+"b": "mizuki",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hanzo",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hanzo",
+"b": "torbjorn",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "hanzo",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "moira",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "baptiste",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hanzo",
+"b": "winston",
+"pp": 3,
+"hard": true,
+"src": "사용자 피드백: 월즈 Dallas Fuel vs Zeta (나무위키는 윈스턴 유리로 서술)"
+},
+{
+"a": "hanzo",
+"b": "junker-queen",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "hanzo",
+"b": "venture",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "hanzo",
+"b": "orisa",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "reaper",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "soldier-76",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "widowmaker",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "junkrat",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "tracer",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "ana",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hanzo",
+"b": "symmetra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "hanzo",
+"b": "illari",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "hazard",
+"b": "soldier-76",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hazard",
+"b": "emre",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hazard",
+"b": "hanzo",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hazard",
+"b": "lucio",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hazard",
+"b": "baptiste",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hazard",
+"b": "juno",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "hazard",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "sojourn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "ashe",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "widowmaker",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "moira",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "illari",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "hazard",
+"b": "mei",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "hazard",
+"b": "symmetra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "hazard",
+"b": "anran",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "hazard",
+"b": "winston",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hazard",
+"b": "vendetta",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hazard",
+"b": "sierra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "hazard",
+"b": "cassidy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "illari",
+"b": "ramattra",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "illari",
+"b": "reaper",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "illari",
+"b": "freja",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "illari",
+"b": "brigitte",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "illari",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "illari",
+"b": "cassidy",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "illari",
+"b": "doomfist",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "illari",
+"b": "roadhog",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "illari",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "illari",
+"b": "junkrat",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "illari",
+"b": "pharah",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "illari",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "illari",
+"b": "echo",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "jetpack-cat",
+"b": "zarya",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "mei",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "vendetta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "junkrat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "pharah",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "wuyang",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "jetpack-cat",
+"b": "doomfist",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "jetpack-cat",
+"b": "reinhardt",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "jetpack-cat",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "hanzo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "jetpack-cat",
+"b": "echo",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "jetpack-cat",
+"b": "ramattra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "jetpack-cat",
+"b": "sigma",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "jetpack-cat",
+"b": "hazard",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "jetpack-cat",
+"b": "reaper",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junker-queen",
+"b": "moira",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junker-queen",
+"b": "dva",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junker-queen",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junker-queen",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junker-queen",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junker-queen",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junker-queen",
+"b": "winston",
+"pp": 3,
+"hard": true,
+"src": "사용자 피드백"
+},
+{
+"a": "junker-queen",
+"b": "venture",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "junker-queen",
+"b": "illari",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "junker-queen",
+"b": "wrecking-ball",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "hazard",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "bastion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "torbjorn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "lifeweaver",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "baptiste",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "brigitte",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junker-queen",
+"b": "ramattra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "junker-queen",
+"b": "roadhog",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "junker-queen",
+"b": "genji",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "junker-queen",
+"b": "anran",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "junkrat",
+"b": "domina",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "reinhardt",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "orisa",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "dmon",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "vendetta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "junkrat",
+"b": "ramattra",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "junkrat",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "winston",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "symmetra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "junkrat",
+"b": "doomfist",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "junkrat",
+"b": "roadhog",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junkrat",
+"b": "venture",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junkrat",
+"b": "torbjorn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junkrat",
+"b": "lifeweaver",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junkrat",
+"b": "lucio",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "junkrat",
+"b": "ana",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "juno",
+"b": "jetpack-cat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "juno",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "juno",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "juno",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "juno",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "juno",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "juno",
+"b": "pharah",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "juno",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "juno",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "juno",
+"b": "kiriko",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "juno",
+"b": "brigitte",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "kiriko",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "kiriko",
+"b": "mei",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "kiriko",
+"b": "tracer",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "kiriko",
+"b": "ana",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "kiriko",
+"b": "anran",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "kiriko",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "kiriko",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "kiriko",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "kiriko",
+"b": "echo",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "kiriko",
+"b": "domina",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "kiriko",
+"b": "doomfist",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "kiriko",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "kiriko",
+"b": "venture",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "kiriko",
+"b": "symmetra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "kiriko",
+"b": "widowmaker",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "kiriko",
+"b": "brigitte",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "kiriko",
+"b": "ashe",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "lifeweaver",
+"b": "reinhardt",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "lifeweaver",
+"b": "dmon",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "lifeweaver",
+"b": "doomfist",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "ramattra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lifeweaver",
+"b": "cassidy",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "lifeweaver",
+"b": "brigitte",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "lifeweaver",
+"b": "shion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lifeweaver",
+"b": "anran",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lifeweaver",
+"b": "torbjorn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lifeweaver",
+"b": "sombra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lucio",
+"b": "widowmaker",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "lucio",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "ramattra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "lucio",
+"b": "lifeweaver",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "lucio",
+"b": "junker-queen",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lucio",
+"b": "sierra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lucio",
+"b": "ashe",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lucio",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "lucio",
+"b": "illari",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mauga",
+"b": "doomfist",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "mauga",
+"b": "venture",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "mauga",
+"b": "cassidy",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "mauga",
+"b": "lucio",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "mauga",
+"b": "winston",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "mauga",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "pharah",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mauga",
+"b": "zarya",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mauga",
+"b": "ramattra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "mei",
+"b": "ramattra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "mei",
+"b": "dva",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "mei",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mei",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mei",
+"b": "junker-queen",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mei",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mei",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mei",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mei",
+"b": "doomfist",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "mei",
+"b": "shion",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "mei",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mei",
+"b": "symmetra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mei",
+"b": "anran",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mei",
+"b": "wrecking-ball",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "mercy",
+"b": "doomfist",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mercy",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mercy",
+"b": "wuyang",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "mercy",
+"b": "winston",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mercy",
+"b": "mei",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mercy",
+"b": "vendetta",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mercy",
+"b": "symmetra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mercy",
+"b": "mizuki",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mizuki",
+"b": "doomfist",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "mizuki",
+"b": "venture",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "mizuki",
+"b": "wrecking-ball",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mizuki",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mizuki",
+"b": "dva",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mizuki",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mizuki",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mizuki",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mizuki",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "mizuki",
+"b": "winston",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mizuki",
+"b": "mei",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mizuki",
+"b": "cassidy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mizuki",
+"b": "tracer",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mizuki",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mizuki",
+"b": "juno",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "moira",
+"b": "ramattra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "moira",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "moira",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "moira",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "moira",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "moira",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "moira",
+"b": "anran",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "moira",
+"b": "reinhardt",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "moira",
+"b": "orisa",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "moira",
+"b": "symmetra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "moira",
+"b": "wuyang",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "moira",
+"b": "jetpack-cat",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "moira",
+"b": "juno",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "orisa",
+"b": "domina",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "orisa",
+"b": "reinhardt",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "orisa",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "orisa",
+"b": "doomfist",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "orisa",
+"b": "mei",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "orisa",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "orisa",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "orisa",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "orisa",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "orisa",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "orisa",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "orisa",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "orisa",
+"b": "ramattra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "orisa",
+"b": "brigitte",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "orisa",
+"b": "dva",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "orisa",
+"b": "soldier-76",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "orisa",
+"b": "sierra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "orisa",
+"b": "anran",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "orisa",
+"b": "cassidy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "orisa",
+"b": "torbjorn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "orisa",
+"b": "roadhog",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "orisa",
+"b": "dmon",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "orisa",
+"b": "venture",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "orisa",
+"b": "sojourn",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "orisa",
+"b": "ashe",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "pharah",
+"b": "doomfist",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "zarya",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "hazard",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "genji",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "reaper",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "vendetta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "junkrat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "wuyang",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "pharah",
+"b": "orisa",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "pharah",
+"b": "mei",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "pharah",
+"b": "venture",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "pharah",
+"b": "anran",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "pharah",
+"b": "lifeweaver",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "pharah",
+"b": "moira",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "pharah",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "pharah",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "pharah",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "pharah",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "pharah",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "pharah",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "pharah",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "pharah",
+"b": "domina",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "pharah",
+"b": "hanzo",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "pharah",
+"b": "ramattra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "pharah",
+"b": "sombra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ramattra",
+"b": "brigitte",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "ramattra",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ramattra",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ramattra",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ramattra",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ramattra",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ramattra",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "ramattra",
+"b": "dva",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ramattra",
+"b": "venture",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ramattra",
+"b": "baptiste",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "ramattra",
+"b": "zarya",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ramattra",
+"b": "dmon",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ramattra",
+"b": "genji",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ramattra",
+"b": "sierra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ramattra",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "ramattra",
+"b": "hazard",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "ramattra",
+"b": "hanzo",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "reaper",
+"b": "winston",
+"pp": 5,
+"hard": true,
+"src": "사용자 피드백: 월즈 Dallas Fuel(윈스턴) vs Zeta, 지브롤터"
+},
+{
+"a": "reaper",
+"b": "domina",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "ramattra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "hazard",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "dmon",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "venture",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "tracer",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "mercy",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reaper",
+"b": "doomfist",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "reaper",
+"b": "wrecking-ball",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "reaper",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reaper",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reaper",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reaper",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reaper",
+"b": "symmetra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "reaper",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reaper",
+"b": "zarya",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reaper",
+"b": "junker-queen",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reaper",
+"b": "mei",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reaper",
+"b": "bastion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reaper",
+"b": "baptiste",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reaper",
+"b": "kiriko",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reaper",
+"b": "brigitte",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "reinhardt",
+"b": "domina",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reinhardt",
+"b": "sigma",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "reinhardt",
+"b": "doomfist",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "sojourn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "ashe",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "widowmaker",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "reinhardt",
+"b": "vendetta",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "reinhardt",
+"b": "junker-queen",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reinhardt",
+"b": "hazard",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "reinhardt",
+"b": "dmon",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "roadhog",
+"b": "hazard",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "vendetta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "venture",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "shion",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "tracer",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "lucio",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "moira",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "mizuki",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "baptiste",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "roadhog",
+"b": "wrecking-ball",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "roadhog",
+"b": "winston",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "roadhog",
+"b": "symmetra",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "roadhog",
+"b": "anran",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "roadhog",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "roadhog",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "roadhog",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "roadhog",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "roadhog",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "roadhog",
+"b": "doomfist",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "roadhog",
+"b": "ramattra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "roadhog",
+"b": "torbjorn",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "roadhog",
+"b": "mauga",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "roadhog",
+"b": "sigma",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "roadhog",
+"b": "dmon",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "roadhog",
+"b": "bastion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "roadhog",
+"b": "echo",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "roadhog",
+"b": "brigitte",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "roadhog",
+"b": "reinhardt",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "roadhog",
+"b": "mei",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "shion",
+"b": "tracer",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "shion",
+"b": "wuyang",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "shion",
+"b": "zenyatta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "shion",
+"b": "juno",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "shion",
+"b": "widowmaker",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "shion",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "shion",
+"b": "illari",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "shion",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "shion",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "shion",
+"b": "anran",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "shion",
+"b": "reinhardt",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "shion",
+"b": "junker-queen",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "shion",
+"b": "venture",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "shion",
+"b": "symmetra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "shion",
+"b": "ashe",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "shion",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "shion",
+"b": "echo",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "sierra",
+"b": "cassidy",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sierra",
+"b": "torbjorn",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sierra",
+"b": "vendetta",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sierra",
+"b": "moira",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sierra",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "wrecking-ball",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "junker-queen",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sierra",
+"b": "dmon",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sierra",
+"b": "symmetra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sigma",
+"b": "mauga",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sigma",
+"b": "sierra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sigma",
+"b": "ashe",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sigma",
+"b": "illari",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sigma",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "widowmaker",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "freja",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sigma",
+"b": "sojourn",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sigma",
+"b": "hazard",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sigma",
+"b": "soldier-76",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sigma",
+"b": "torbjorn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sigma",
+"b": "hanzo",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sigma",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sigma",
+"b": "zenyatta",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sigma",
+"b": "junker-queen",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "sigma",
+"b": "reaper",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "sigma",
+"b": "bastion",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "sigma",
+"b": "venture",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "sojourn",
+"b": "domina",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sojourn",
+"b": "symmetra",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sojourn",
+"b": "mercy",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sojourn",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sojourn",
+"b": "mauga",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sojourn",
+"b": "junker-queen",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sojourn",
+"b": "brigitte",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sojourn",
+"b": "ana",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sojourn",
+"b": "zenyatta",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sojourn",
+"b": "juno",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sojourn",
+"b": "vendetta",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "venture",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "echo",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "cassidy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "pharah",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "lucio",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "jetpack-cat",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "kiriko",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "sojourn",
+"b": "freja",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "sojourn",
+"b": "illari",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "soldier-76",
+"b": "torbjorn",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "soldier-76",
+"b": "jetpack-cat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "soldier-76",
+"b": "juno",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "soldier-76",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "tracer",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "freja",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "soldier-76",
+"b": "junker-queen",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "soldier-76",
+"b": "bastion",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "soldier-76",
+"b": "pharah",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "soldier-76",
+"b": "ramattra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "soldier-76",
+"b": "zarya",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "soldier-76",
+"b": "sojourn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "soldier-76",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "soldier-76",
+"b": "zenyatta",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "soldier-76",
+"b": "domina",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "soldier-76",
+"b": "reaper",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "soldier-76",
+"b": "mizuki",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "soldier-76",
+"b": "baptiste",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "soldier-76",
+"b": "ana",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "sombra",
+"b": "mauga",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sombra",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sombra",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sombra",
+"b": "baptiste",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sombra",
+"b": "jetpack-cat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "sombra",
+"b": "domina",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sombra",
+"b": "winston",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sombra",
+"b": "mei",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "sombra",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sombra",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sombra",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sombra",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sombra",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sombra",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sombra",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "sombra",
+"b": "dva",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sombra",
+"b": "doctrine",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "sombra",
+"b": "ana",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "symmetra",
+"b": "domina",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "symmetra",
+"b": "dva",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "symmetra",
+"b": "genji",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "symmetra",
+"b": "dmon",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "symmetra",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "symmetra",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "symmetra",
+"b": "reinhardt",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "symmetra",
+"b": "mauga",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "symmetra",
+"b": "mizuki",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "symmetra",
+"b": "baptiste",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "symmetra",
+"b": "brigitte",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "symmetra",
+"b": "ana",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "symmetra",
+"b": "ramattra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "symmetra",
+"b": "wrecking-ball",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "symmetra",
+"b": "orisa",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "symmetra",
+"b": "tracer",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "symmetra",
+"b": "lucio",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "symmetra",
+"b": "ashe",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "symmetra",
+"b": "widowmaker",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "symmetra",
+"b": "illari",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "symmetra",
+"b": "zenyatta",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "torbjorn",
+"b": "genji",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "torbjorn",
+"b": "vendetta",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "torbjorn",
+"b": "tracer",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "torbjorn",
+"b": "moira",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "torbjorn",
+"b": "juno",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "torbjorn",
+"b": "anran",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "torbjorn",
+"b": "winston",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "mizuki",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "jetpack-cat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "torbjorn",
+"b": "wrecking-ball",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "torbjorn",
+"b": "symmetra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "torbjorn",
+"b": "doomfist",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "torbjorn",
+"b": "dmon",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "torbjorn",
+"b": "dva",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "torbjorn",
+"b": "echo",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "torbjorn",
+"b": "cassidy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "torbjorn",
+"b": "baptiste",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "torbjorn",
+"b": "mercy",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "torbjorn",
+"b": "illari",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "tracer",
+"b": "echo",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "tracer",
+"b": "orisa",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "tracer",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "tracer",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "tracer",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "tracer",
+"b": "freja",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "tracer",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "tracer",
+"b": "juno",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "tracer",
+"b": "sigma",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "tracer",
+"b": "mei",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "tracer",
+"b": "sojourn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "tracer",
+"b": "widowmaker",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "tracer",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "tracer",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "tracer",
+"b": "ramattra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "tracer",
+"b": "junker-queen",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "tracer",
+"b": "ana",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "vendetta",
+"b": "dva",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "vendetta",
+"b": "soldier-76",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "vendetta",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "vendetta",
+"b": "domina",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "vendetta",
+"b": "wrecking-ball",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "vendetta",
+"b": "winston",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "vendetta",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "vendetta",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "vendetta",
+"b": "widowmaker",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "vendetta",
+"b": "hanzo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "vendetta",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "vendetta",
+"b": "brigitte",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "vendetta",
+"b": "baptiste",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "vendetta",
+"b": "illari",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "vendetta",
+"b": "juno",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "vendetta",
+"b": "moira",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "vendetta",
+"b": "kiriko",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "venture",
+"b": "dva",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "venture",
+"b": "symmetra",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "venture",
+"b": "anran",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "venture",
+"b": "domina",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "venture",
+"b": "genji",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "venture",
+"b": "soldier-76",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "venture",
+"b": "tracer",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "venture",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "venture",
+"b": "illari",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "venture",
+"b": "widowmaker",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "venture",
+"b": "wuyang",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "widowmaker",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "widowmaker",
+"b": "pharah",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "widowmaker",
+"b": "freja",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "widowmaker",
+"b": "doctrine",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "widowmaker",
+"b": "mizuki",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "widowmaker",
+"b": "ana",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "widowmaker",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "mauga",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "soldier-76",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "emre",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "illari",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "widowmaker",
+"b": "sojourn",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "widowmaker",
+"b": "ashe",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "widowmaker",
+"b": "echo",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "widowmaker",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "widowmaker",
+"b": "brigitte",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "winston",
+"b": "sigma",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "winston",
+"b": "zarya",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "winston",
+"b": "genji",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "winston",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "winston",
+"b": "widowmaker",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "winston",
+"b": "kiriko",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "winston",
+"b": "sierra",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "winston",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "soldier-76",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "symmetra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "doctrine",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "baptiste",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "wuyang",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "winston",
+"b": "wrecking-ball",
+"pp": 3,
+"hard": true,
+"src": "사용자 의견: 볼은 맞다이브 탱커 윈스턴에 불리 (나무위키 가위바위보 문서는 볼 유리로 서술)"
+},
+{
+"a": "winston",
+"b": "mei",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "winston",
+"b": "sojourn",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "winston",
+"b": "ashe",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "winston",
+"b": "echo",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "winston",
+"b": "tracer",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "winston",
+"b": "illari",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "winston",
+"b": "juno",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "winston",
+"b": "domina",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "winston",
+"b": "shion",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "winston",
+"b": "pharah",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "winston",
+"b": "lifeweaver",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "winston",
+"b": "lucio",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "winston",
+"b": "ramattra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "winston",
+"b": "venture",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "wrecking-ball",
+"b": "sojourn",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "wrecking-ball",
+"b": "widowmaker",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "wrecking-ball",
+"b": "doctrine",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "wrecking-ball",
+"b": "baptiste",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "wrecking-ball",
+"b": "domina",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "wrecking-ball",
+"b": "wuyang",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "wrecking-ball",
+"b": "ramattra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "genji",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "soldier-76",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "ashe",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "pharah",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "hanzo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "juno",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wrecking-ball",
+"b": "sigma",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "emre",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "junkrat",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "tracer",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "moira",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "sombra",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "illari",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "jetpack-cat",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wrecking-ball",
+"b": "orisa",
+"pp": 0,
+"hard": false,
+"src": "사용자 의견: 볼 vs 오리사는 불리로 보기 어려움(투창 적중에 따라 다름)"
+},
+{
+"a": "wuyang",
+"b": "torbjorn",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "wuyang",
+"b": "brigitte",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "wuyang",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "orisa",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "reaper",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "soldier-76",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "sierra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "junkrat",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "lifeweaver",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "zenyatta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "wuyang",
+"b": "mauga",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "wuyang",
+"b": "symmetra",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "wuyang",
+"b": "sigma",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wuyang",
+"b": "vendetta",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wuyang",
+"b": "widowmaker",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "wuyang",
+"b": "ramattra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "wuyang",
+"b": "anran",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "zarya",
+"b": "orisa",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zarya",
+"b": "junker-queen",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zarya",
+"b": "dva",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zarya",
+"b": "genji",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zarya",
+"b": "anran",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zarya",
+"b": "junkrat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zarya",
+"b": "tracer",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "zarya",
+"b": "domina",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "sigma",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "venture",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "shion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "cassidy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "lucio",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "brigitte",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "sombra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "ana",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "illari",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "kiriko",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zarya",
+"b": "mizuki",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "zarya",
+"b": "hazard",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "zarya",
+"b": "mercy",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "zarya",
+"b": "symmetra",
+"pp": 0.75,
+"hard": false,
+"src": "나무위키",
+"lv": 0.5
+},
+{
+"a": "zenyatta",
+"b": "orisa",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zenyatta",
+"b": "jetpack-cat",
+"pp": 4.5,
+"hard": true,
+"src": "나무위키",
+"lv": 3.0
+},
+{
+"a": "zenyatta",
+"b": "domina",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "zenyatta",
+"b": "mauga",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "zenyatta",
+"b": "brigitte",
+"pp": 3.75,
+"hard": true,
+"src": "나무위키",
+"lv": 2.5
+},
+{
+"a": "zenyatta",
+"b": "ramattra",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "reinhardt",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "roadhog",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "winston",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "zarya",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "hazard",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "dmon",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "mei",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "bastion",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "vendetta",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "echo",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "torbjorn",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "pharah",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "mercy",
+"pp": 3.0,
+"hard": false,
+"src": "나무위키",
+"lv": 2.0
+},
+{
+"a": "zenyatta",
+"b": "lifeweaver",
+"pp": 2.25,
+"hard": false,
+"src": "나무위키",
+"lv": 1.5
+},
+{
+"a": "zenyatta",
+"b": "doomfist",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "zenyatta",
+"b": "reaper",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "zenyatta",
+"b": "anran",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "zenyatta",
+"b": "lucio",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "zenyatta",
+"b": "mizuki",
+"pp": 1.5,
+"hard": false,
+"src": "나무위키",
+"lv": 1.0
+},
+{
+"a": "mauga",
+"b": "wrecking-ball",
+"pp": 3,
+"hard": true,
+"src": "사용자 의견: 볼이 한 번 찍을 때 마우가 화력이 너무 셈"
+}
+]
 }
