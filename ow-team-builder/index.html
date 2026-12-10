@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OW 팀 조합 시뮬레이터 — 임베딩 승률 모델</title>
+<meta name="description" content="오버워치 팀 조합 예상 승률을 개인 강도 + 임베딩 시너지/카운터 모델로 계산합니다. 넥슨 팀 빌더 공식의 이중 반영 버그를 고친 버전.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__inner">
+    <div>
+      <div class="eyebrow">TEAM BUILDER · EMBEDDING MODEL</div>
+      <h1>팀 조합 시뮬레이터</h1>
+    </div>
+    <div class="filters">
+      <label>등급 <select id="tier"></select></label>
+      <label>전장 <select id="map"></select></label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card predict" aria-live="polite">
+    <div class="predict__main">
+      <div class="predict__label">예상 승률 <span class="muted">(임베딩 모델)</span></div>
+      <div class="predict__rate" id="rate">—</div>
+      <div class="predict__msg" id="msg">영웅을 배치하세요</div>
+      <div class="gauge"><div class="gauge__fill" id="gauge"></div><div class="gauge__mid"></div></div>
+      <div class="predict__orig">넥슨 사이트 공식: <b id="orig">—</b></div>
+    </div>
+    <div class="predict__factors" id="factors"></div>
+    <div class="predict__actions">
+      <button class="btn btn--primary" id="optimize">조합 최적화</button>
+      <button class="btn" id="share">링크 복사</button>
+      <button class="btn btn--ghost" id="reset">초기화</button>
+    </div>
+  </section>
+
+  <section class="teams">
+    <div class="team team--ally"><h2>우리 팀</h2><ol class="slots" id="ally"></ol></div>
+    <div class="vs">VS</div>
+    <div class="team team--enemy"><h2>상대 팀</h2><ol class="slots" id="enemy"></ol></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h3>교체 추천 <span class="muted">우리 팀 · 승률이 오르는 순</span></h3><div id="swaps"></div></div>
+    <div class="card"><h3>밴 추천 <span class="muted">우리 팀이 상대하기 어려운 영웅</span></h3><ol class="bans" id="bans"></ol></div>
+  </section>
+
+  <section class="card explain">
+    <h3>왜 넥슨 팀 빌더는 캐서디를 넣으면 승률이 항상 내려갔나</h3>
+    <p>넥슨 사이트는 두 영웅의 <b>쌍 승률 − 50</b>을 그대로 시너지·카운터로 씁니다. 이 값에는 두 영웅의 <b>개인 승률</b>이 섞여 있습니다.
+      지난 시즌 데이터로 재 보면 쌍 승률 차이의 91%(같은 팀)와 95%(맞대결)가 개인 강도만으로 설명됩니다.
+      개인 승률이 낮은 영웅은 누구와 짝지어도 음수가 나와서, 넣기만 하면 승률이 떨어집니다.</p>
+    <p>이 페이지의 모델은 로짓 공간에서 <b>영웅 강도 b</b>와 <b>임베딩 상호작용</b>(같은 팀 u<sub>i</sub>·u<sub>j</sub>, 맞대결 p<sub>i</sub>·q<sub>j</sub>−p<sub>j</sub>·q<sub>i</sub>)을 따로 학습합니다.
+      상호작용은 픽률 가중 평균 0으로 중심화해서 강도가 b에만 남게 했습니다. 팀 승률은 sigmoid(Σ강도차 + Σ시너지차 + Σ카운터 + 전장)이고, 빈 슬롯은 평균 영웅으로 봅니다.</p>
+    <table class="tbl">
+      <caption>지난 시즌으로 학습해서 이번 시즌 쌍 결과를 예측 (게임당 로그손실, 개인 강도만 쓴 모델 대비, 1e-4 nats, 낮을수록 좋음)</caption>
+      <tr><th>임베딩 (중심화, 이 페이지)</th><td class="pos">−1.09</td></tr>
+      <tr><th>넥슨식 (쌍 승률 − 50)</th><td class="neg">+6.49</td></tr>
+      <tr><th>넥슨식 + 개인 강도 (이중 반영)</th><td class="neg">+22.5</td></tr>
+    </table>
+    <p class="muted">진짜 시너지·카운터는 표준편차 약 0.7~1%p로 작습니다. 시즌 초반에는 이번 시즌 쌍 데이터가 노이즈 수준이라 상호작용은 직전 시즌으로 학습하고, 강도는 이번 시즌 값을 씁니다.
+      넥슨 사이트 위에 바로 패널을 띄우고 싶다면 <a href="ow-teambuilder-embed.user.js">유저스크립트</a>를 Tampermonkey에 설치하세요.</p>
+  </section>
+</main>
+
+<footer class="wrap foot" id="foot">데이터 로딩 중…</footer>
+
+<dialog id="picker">
+  <form method="dialog" class="picker">
+    <div class="picker__head">
+      <b id="pickerTitle"></b>
+      <input id="pickerSearch" type="search" placeholder="이름 검색" autocomplete="off">
+      <button class="btn btn--ghost" value="close" aria-label="닫기">✕</button>
+    </div>
+    <div class="picker__hint muted">숫자 = 이 슬롯에 넣었을 때 예상 승률 변화</div>
+    <ul class="picker__grid" id="pickerGrid"></ul>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
