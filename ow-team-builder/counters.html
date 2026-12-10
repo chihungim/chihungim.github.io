@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4312bfb">
+<link rel="stylesheet" href="style.css?v=eadf36b">
 <style>
   .ct-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
   .ct-head select{background:var(--panel);border:1px solid var(--line);padding:6px 10px;color:var(--text)}
@@ -31,6 +31,13 @@
   .seg button.on{background:var(--accent);border-color:var(--accent);color:#1a1205}
   .gctl label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
   .grid-wrap{overflow:auto;max-height:80vh;border:1px solid var(--line);width:max-content;max-width:100%}
+  .grid-wrap{scrollbar-width:thin;scrollbar-color:var(--accent) var(--navy)}
+  .grid-wrap::-webkit-scrollbar{width:10px;height:10px}
+  .grid-wrap::-webkit-scrollbar-track{background:var(--navy)}
+  .grid-wrap::-webkit-scrollbar-thumb{background:#3a4c66;border:2px solid var(--navy);border-radius:0}
+  .grid-wrap::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+  .grid-wrap::-webkit-scrollbar-corner{background:var(--navy)}
+  .grid-wrap::-webkit-scrollbar-button{display:none;width:0;height:0}
   table.big{border-collapse:separate;border-spacing:0}
   table.big th,table.big td{width:38px;min-width:38px;height:34px;text-align:center;padding:0;border-right:1px solid #0d1828;border-bottom:1px solid #0d1828}
   table.big thead th{position:sticky;top:0;background:var(--navy-2);z-index:2;height:52px;vertical-align:middle}
