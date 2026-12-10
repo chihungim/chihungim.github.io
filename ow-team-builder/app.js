@@ -108,7 +108,7 @@
   }
 
   // ---------- UI ----------
-  const img = (h, cls = '') => h?.img ? `<img class="${cls}" src="${esc(h.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="${cls}">?</span>`;
+  const img = (h, cls = '') => h?.img ? `<img class="${cls}" src="${esc(h.img)}" alt="" decoding="async" referrerpolicy="no-referrer">` : `<span class="${cls}">?</span>`;
 
   function slotHTML(side, k) {
     const id = state[side][k], h = id && heroById.get(id);
