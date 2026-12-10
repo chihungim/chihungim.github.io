@@ -10,7 +10,7 @@
 ```
 ow-team-builder/
 ├─ index.html, app.js, style.css    정적 웹앱 (학습된 JSON만 읽음)
-├─ counters.html                    55×55 상성표 + 영웅별 유리/불리 (피드백 링크)
+├─ counters.html                    영웅별 유리/불리 + 역할별로 잘라 보는 상성표 (피드백 링크)
 ├─ expert-counters.json             상성 사전 (자동 생성)
 ├─ model.js                          학습 라이브러리 (브라우저/Node 공용, 의존성 없음)
 ├─ ow-teambuilder-embed.user.js      넥슨 사이트 위에 패널을 띄우는 유저스크립트 (빌드 산출물)
@@ -48,7 +48,7 @@ python -m http.server -d ow-team-builder 8000
 ```
 
 ## 상성 사전과 피드백
-- `counters.html`: 55×55 상성표와 영웅별 유리/불리 목록
+- `counters.html`: 위쪽은 영웅 하나의 유리/불리 목록입니다. 아래쪽 상성표는 행·열을 역할(돌격/공격/지원/전체)로 잘라 보고, 숫자는 ±2.5%p 이상만 표시하며, 마우스를 올리면 행·열 영웅이 강조됩니다.
 - `expert-counters.json`: 앱이 쓰는 상성 사전입니다. `_tools/build-counters.mjs`가 아래 두 원천을 합쳐 자동으로 생성합니다.
   - `_tools/counters/namu.json`: 나무위키 각 영웅 문서 상성 항목의 판정(양쪽 문서 평균)을 숫자 행렬로 바꾼 것입니다. 판정 라벨만 쓰고 본문은 넣지 않았습니다.
   - `_tools/counters/feedback.json`: 반영된 피드백 원장입니다.
@@ -58,6 +58,8 @@ python -m http.server -d ow-team-builder 8000
 - 사이트의 "피드백" 버튼이나 상성표 칸·✎를 누르면 평문 이슈 양식(`.github/ISSUE_TEMPLATE/feedback.yml`, 라벨 `feedback`)이 열립니다. 채팅하듯 자유롭게 쓰면 되고, 보고 있던 화면은 자동으로 채워집니다.
 - 반영: `node ow-team-builder/_tools/feedback-inbox.mjs`로 열린 의견을 읽습니다. 의견을 해석해 `_tools/counters/feedback.json`에 `{a, b, lv, issue, src}` 항목을 추가하고, `build-counters.mjs`를 실행한 뒤 이슈에 바꾼 내용을 답하고 닫습니다. (Claude에게 "피드백 반영해"라고 하면 이 과정을 대신 합니다.)
 - 저장소 Settings → General → Features → **Issues**가 켜져 있어야 합니다.
+- 반영은 자동이 아니라 사람이 확인하고 합니다. Actions에서 AI로 자동 반영하면 API 비용이 들고, 누구나 쓸 수 있는 이슈 내용이 그대로 가중치를 바꿀 수 있기 때문입니다. 피드백이 많아지면 주인이 승인 라벨을 붙인 이슈만 처리하는 자동화를 검토합니다.
+- 운영 원칙: 신뢰할 수 있는 사용자 의견을 가장 중요하게 봅니다. 다만 의견 하나로 결과가 과하게 흔들리는지는 반영할 때마다 확인합니다(한 쌍 최대 ±4.5%p, 모든 변경은 git 기록으로 되돌릴 수 있음).
 
 ## 넥슨 원식 (`app-assets/hcbVQ783.js`의 `ri()`)
 ```
@@ -101,8 +103,16 @@ API: `overwatch-api.nexon.com` `/Labs/{seasons,heroes,pairs,combos}`, `/Hero/met
 
 캐서디는 이번 시즌 실제로 약한 영웅(46.8%)이라 평균적으로는 여전히 내려갑니다. 다만 이제 상대와 아군에 따라 결과가 달라집니다.
 
+## 배포
+- 소스는 `master` 브랜치(기본 브랜치)에 있습니다. `master`에 `ow-team-builder/**`가 푸시되면 `.github/workflows/ow-team-builder.yml`이 유저스크립트를 빌드합니다. 그다음 `_tools`를 뺀 결과물을 `gh-pages` 브랜치의 `ow-team-builder/`로 복사하고, CSS·JS 주소에 커밋 해시를 붙여 캐시를 무효화합니다.
+- `gh-pages`는 배포 결과물만 담습니다. 소스와 빌드 도구(`_tools`)는 `master`에만 있으므로 `master`를 지우면 안 됩니다.
+- 기존 al-folio 배포(`deploy.yml`)는 이 폴더 변경에는 돌지 않도록 `paths-ignore`를 걸어 두었습니다.
+
 ## 한계
 - 공개 API에 5대5 경기 단위 데이터가 없습니다. 그래서 팀 단위 보정은 검증하지 못했습니다.
 - 자동 갱신이 없습니다. 넥슨 API가 브라우저 밖의 요청을 막기 때문입니다. 갱신은 위의 수동 절차로 합니다.
+- 모델 입력은 "누가 누구와 같은 팀이고 누구를 상대하는가"와 등급·전장뿐입니다. "창을 맞히면 괜찮다"처럼 조건이 붙은 의견은 평균값 하나로 들어갑니다. 조건(전장 종류, 조합 성향)을 피처로 넣는 것은 피드백이 모인 뒤 검토합니다.
+- 상성 사전을 100%로 반영하면 맞대결 25쌍의 보정이 모두 더해져 80%대 같은 극단적인 승률이 나올 수 있습니다. 설정의 상성 사전 반영 비율로 줄일 수 있습니다.
+- 신규 영웅은 데이터를 갱신하면 강도부터 반영됩니다. 시너지·카운터는 직전 시즌으로 학습하므로 다음 시즌까지 중립이고, 나무위키 상성도 문서가 정리될 때까지 비어 있습니다(피드백으로 먼저 채울 수 있음).
 
 비공식 팬 프로젝트이며 넥슨·블리자드와 관계없습니다.
