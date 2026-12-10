@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=32ee193">
+<link rel="stylesheet" href="style.css?v=8cac0bf">
 <style>
   .ct-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
   .ct-head select{background:var(--panel);border:1px solid var(--line);padding:6px 10px;color:var(--text)}
@@ -22,6 +22,10 @@
   .vlist li img{width:28px;height:28px;object-fit:cover}
   .vlist li b{font:800 15px var(--display);font-style:italic}
   .vlist li.is-user{outline:1px solid var(--accent)}
+  .vlist li a.fb{color:var(--dim);text-decoration:none;margin-left:2px;padding:0 2px}
+  .vlist li a.fb:hover{color:var(--accent)}
+  table.big td[data-a]{cursor:pointer}
+  .fbnote{font-size:13px;color:var(--dim);margin:0 0 12px}
   .grid-wrap{overflow:auto;max-height:78vh;border:1px solid var(--line)}
   table.big{border-collapse:separate;border-spacing:0;font-size:11px}
   table.big th,table.big td{width:26px;min-width:26px;height:26px;text-align:center;padding:0;border-right:1px solid #0d1828;border-bottom:1px solid #0d1828}
@@ -50,6 +54,7 @@
       <span class="legend">불리 <i style="background:rgba(229,72,77,.75)"></i><i style="background:rgba(229,72,77,.35)"></i><i style="background:var(--navy-2)"></i><i style="background:rgba(63,169,245,.35)"></i><i style="background:rgba(63,169,245,.75)"></i> 유리</span>
       <span class="dim" id="meta"></span>
     </div>
+    <p class="fbnote">상성이 이상하면 표의 칸이나 영웅 옆 ✎를 눌러 피드백을 남겨 주세요(GitHub 이슈, 영웅 이름이 채워진 양식이 열립니다). 모인 피드백은 주기적으로 가중치에 반영됩니다.</p>
     <div class="focus" id="focus"></div>
   </section>
 
@@ -58,7 +63,7 @@
     <div class="grid-wrap"><table class="big" id="big"></table></div>
   </section>
 
-  <footer class="foot">출처: 나무위키 각 영웅 문서의 상성 항목(양쪽 문서의 판정을 평균, CC BY-NC-SA 2.0 KR)과 사용자 의견(주황 테두리). 판정만 숫자로 옮겼고 설명 본문은 포함하지 않았습니다. 일반적 경향이며 실력·조합·전장에 따라 뒤집힐 수 있습니다.</footer>
+  <footer class="foot">출처: 나무위키 각 영웅 문서의 상성 항목(양쪽 문서의 판정을 평균, CC BY-NC-SA 2.0 KR)과 사용자 의견(주황 테두리). 판정만 숫자로 옮겼고 설명 본문은 포함하지 않았습니다. 피드백은 저장소 주인 의견이면 나무위키를 덮어쓰고, 그 외에는 1건당 나무위키의 2배 무게로 평균합니다. 일반적 경향이며 실력·조합·전장에 따라 뒤집힐 수 있습니다.</footer>
 </div>
 <script>
 (async () => {
@@ -73,6 +78,7 @@
   const bg = (v) => { const a = Math.min(Math.abs(v) / 4.5, 1) * 0.8; return v > 0 ? `rgba(63,169,245,${a})` : v < 0 ? `rgba(229,72,77,${a})` : ''; };
   const sgn = (v) => (v > 0 ? '+' : '') + (Math.round(v * 10) / 10);
   const isUser = (p) => p && p.src !== '나무위키';
+  const fbUrl = (a, b, cur) => 'https://github.com/chihungim/chihungim.github.io/issues/new?' + new URLSearchParams({ template: 'counter-feedback.yml', title: `[상성] ${a} vs ${b}`, hero_a: a, hero_b: b, current: cur }).toString();
   document.getElementById('meta').textContent = `${ex.pairs.length}개 상성 · 영웅 ${heroes.length}명`;
 
   // 전체 표
@@ -84,18 +90,20 @@
       const sep = j && heroes[j - 1].role !== b.role ? ' sepc' : '';
       if (a.id === b.id) { html += `<td class="${sep}" style="background:#0b1220"></td>`; return; }
       const r = val(a.id, b.id);
-      html += r ? `<td class="${sep}" style="background:${bg(r.v)}" title="${esc(`${a.name} vs ${b.name}: ${sgn(r.v)}%p (${r.p.src})`)}">${r.v ? sgn(r.v).replace('+', '') : '0'}</td>` : `<td class="${sep}" title="${esc(a.name)} vs ${esc(b.name)}: 자료 없음"></td>`;
+      html += r ? `<td class="${sep}" data-a="${esc(a.name)}" data-b="${esc(b.name)}" data-cur="${sgn(r.v)}%p" style="background:${bg(r.v)}" title="${esc(`${a.name} vs ${b.name}: ${sgn(r.v)}%p (${r.p.src}) · 클릭하면 피드백`)}">${r.v ? sgn(r.v).replace('+', '') : '0'}</td>` : `<td class="${sep}" data-a="${esc(a.name)}" data-b="${esc(b.name)}" data-cur="자료 없음" title="${esc(a.name)} vs ${esc(b.name)}: 자료 없음 · 클릭하면 피드백"></td>`;
     });
     html += '</tr>';
   });
   big.innerHTML = html + '</tbody>';
+  big.addEventListener('click', (e) => { const td = e.target.closest('td[data-a]'); if (td) window.open(fbUrl(td.dataset.a, td.dataset.b, td.dataset.cur), '_blank', 'noopener'); });
 
   // 영웅 하나 보기
   const pick = document.getElementById('pick');
   pick.innerHTML = heroes.map((h) => `<option value="${h.id}">${esc(h.name)}</option>`).join('');
-  const chip = (id, r) => { const h = by.get(id); return `<li data-id="${id}" class="${isUser(r.p) ? 'is-user' : ''}" title="${esc(r.p.src)}">${h.img ? `<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(h.name)} <b class="${r.v > 0 ? 'pos' : 'neg'}">${sgn(r.v)}</b></li>`; };
+  let cur = 'winston';
+  const chip = (id, r) => { const h = by.get(id); return `<li data-id="${id}" class="${isUser(r.p) ? 'is-user' : ''}" title="${esc(r.p.src)}">${h.img ? `<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(h.name)} <b class="${r.v > 0 ? 'pos' : 'neg'}">${sgn(r.v)}</b><a class="fb" href="${esc(fbUrl(by.get(cur).name, h.name, sgn(r.v) + '%p'))}" target="_blank" rel="noopener" title="이 상성에 피드백 보내기" aria-label="${esc(h.name)} 상성 피드백">✎</a></li>`; };
   function show(id) {
-    const h = by.get(id);
+    cur = id; const h = by.get(id);
     const rows = heroes.filter((b) => b.id !== id).map((b) => ({ id: b.id, r: val(id, b.id) })).filter((x) => x.r && x.r.v);
     const good = rows.filter((x) => x.r.v > 0).sort((x, y) => y.r.v - x.r.v), bad = rows.filter((x) => x.r.v < 0).sort((x, y) => x.r.v - y.r.v);
     document.getElementById('focus').innerHTML = `<div class="focus__hero">${h.img ? `<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer">` : ''}<b>${esc(h.name)}</b></div>
@@ -104,7 +112,7 @@
     pick.value = id; history.replaceState(null, '', '#' + id);
   }
   pick.onchange = () => show(pick.value);
-  document.getElementById('focus').addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (li) show(li.dataset.id); });
+  document.getElementById('focus').addEventListener('click', (e) => { if (e.target.closest('a.fb')) return; const li = e.target.closest('li[data-id]'); if (li) show(li.dataset.id); });
   show(by.has(location.hash.slice(1)) ? location.hash.slice(1) : 'winston');
 })();
 </script>
