@@ -70,7 +70,7 @@ if (!process.exitCode && !argv.includes('--no-push')) {
   run('git', ['add', 'ow-team-builder/_tools/counters/namu.json', 'ow-team-builder/expert-counters.json']);
   if (!out('git', ['diff', '--cached', '--name-only'])) console.log('변경 없음');
   else {
-    run('git', ['commit', '-m', `ow-team-builder: namu.wiki counters refresh ${new Date().toISOString().slice(0, 10)}`]);
+    run('git', ['commit', '-m', `ow-team-builder: namu.wiki counters refresh ${new Date().toLocaleDateString('sv-SE')}`]);
     run('git', ['pull', '--rebase', 'origin', 'master']);
     run('git', ['push', 'origin', 'HEAD:master']);
     console.log('푸시 완료 — 1~2분 뒤 상성표에 반영됩니다.');

@@ -69,7 +69,7 @@ if (!process.exitCode && !argv.includes('--no-push')) {
   run('git', ['add', 'ow-team-builder/data']);
   if (!out('git', ['diff', '--cached', '--name-only'])) console.log('변경 없음');
   else {
-    run('git', ['commit', '-m', `ow-team-builder: data refresh ${new Date().toISOString().slice(0, 10)}`]);
+    run('git', ['commit', '-m', `ow-team-builder: data refresh ${new Date().toLocaleDateString('sv-SE')}`]);
     run('git', ['pull', '--rebase', 'origin', 'master']);
     run('git', ['push', 'origin', 'HEAD:master']);
     console.log('푸시 완료 — 1~2분 뒤 https://chihungim.github.io/ow-team-builder/ 에 반영됩니다.');
