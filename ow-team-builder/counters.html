@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=83de5fe">
+<link rel="stylesheet" href="style.css?v=1d2c894">
 <style>
   .ct-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
   .ct-head select{background:var(--panel);border:1px solid var(--line);padding:6px 10px;color:var(--text)}
@@ -24,20 +24,32 @@
   .vlist li.is-user{outline:1px solid var(--accent)}
   .vlist li a.fb{color:var(--dim);text-decoration:none;margin-left:2px;padding:0 2px}
   .vlist li a.fb:hover{color:var(--accent)}
-  table.big td[data-a]{cursor:pointer}
   .fbnote{font-size:13px;color:var(--dim);margin:0 0 12px}
-  .grid-wrap{overflow:auto;max-height:78vh;border:1px solid var(--line)}
-  table.big{border-collapse:separate;border-spacing:0;font-size:11px}
-  table.big th,table.big td{width:26px;min-width:26px;height:26px;text-align:center;padding:0;border-right:1px solid #0d1828;border-bottom:1px solid #0d1828}
-  table.big thead th{position:sticky;top:0;background:var(--navy-2);z-index:2;height:auto;vertical-align:bottom;padding:4px 0}
-  table.big thead th span{writing-mode:vertical-rl;white-space:nowrap;font-weight:500}
-  table.big tbody th{position:sticky;left:0;background:var(--navy-2);z-index:1;width:auto;white-space:nowrap;text-align:right;padding:0 8px;font-weight:500}
-  table.big thead th:first-child{left:0;z-index:3}
-  table.big td{font:700 11px var(--display);cursor:default}
-  table.big th.r-tank{color:#9cc9ff}table.big th.r-damage{color:#ffb4b4}table.big th.r-support{color:#b9f0c8}
+  .gctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:4px 0 12px;font-size:13px;color:var(--dim)}
+  .seg{display:inline-flex;margin-left:8px}
+  .seg button{background:var(--navy-2);border:1px solid var(--line);color:var(--dim);padding:5px 12px;font:600 13px var(--body);cursor:pointer;margin-left:-1px}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:#1a1205}
+  .gctl label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+  .grid-wrap{overflow:auto;max-height:80vh;border:1px solid var(--line);width:max-content;max-width:100%}
+  table.big{border-collapse:separate;border-spacing:0}
+  table.big th,table.big td{width:38px;min-width:38px;height:34px;text-align:center;padding:0;border-right:1px solid #0d1828;border-bottom:1px solid #0d1828}
+  table.big thead th{position:sticky;top:0;background:var(--navy-2);z-index:2;height:52px;vertical-align:middle}
+  table.big thead th img{width:32px;height:32px;object-fit:cover;display:block;margin:0 auto;opacity:.85}
+  table.big thead th small{display:block;font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;max-width:38px}
+  table.big tbody th{position:sticky;left:0;background:var(--navy-2);z-index:1;width:auto;min-width:120px;white-space:nowrap;text-align:left;padding:0 10px 0 4px;font:600 13px var(--body);cursor:pointer}
+  table.big tbody th img{width:26px;height:26px;object-fit:cover;vertical-align:middle;margin-right:8px}
+  table.big thead th:first-child{left:0;z-index:3;font:500 11px var(--body);color:var(--dim);text-align:left;padding:0 8px;line-height:1.3}
+  table.big td{font:800 13px var(--display);font-style:italic;color:#fff}
+  table.big td[data-a]{cursor:pointer}
+  table.big td.weak{color:transparent}
+  table.big td.self{background:#0b1220}
+  table.big .r-tank{box-shadow:inset 3px 0 #5b9be0}table.big .r-damage{box-shadow:inset 3px 0 #e07a7a}table.big .r-support{box-shadow:inset 3px 0 #6fcf8f}
+  table.big thead th.r-tank,table.big thead th.r-damage,table.big thead th.r-support{box-shadow:none}
   table.big tr.sep th,table.big tr.sep td{border-top:2px solid var(--accent)}
   table.big td.sepc,table.big th.sepc{border-left:2px solid var(--accent)}
-  table.big tr:hover th,table.big td:hover{outline:1px solid var(--accent)}
+  table.big th.hl{background:#24405f;color:#fff}table.big th.hl img{opacity:1}
+  table.big td:hover{outline:2px solid var(--accent);outline-offset:-2px}
+  table.big tr.focus-row th{color:var(--accent)}
   @media (max-width:760px){.focus{grid-template-columns:1fr}.focus__hero{flex-direction:row;width:auto}}
 </style>
 </head>
@@ -59,7 +71,12 @@
   </section>
 
   <section class="panel" style="margin-top:10px">
-    <h2 class="panel__title">전체 상성표 <small>행 영웅이 열 영웅을 상대로 갖는 상성(%p). 칸에 올리면 출처</small></h2>
+    <h2 class="panel__title">전체 상성표 <small>왼쪽 영웅이 위쪽 영웅을 만났을 때(%p). 파랑이면 왼쪽이 유리</small></h2>
+    <div class="gctl">
+      <span>왼쪽<span class="seg" id="rowRole"></span></span>
+      <span>위쪽<span class="seg" id="colRole"></span></span>
+      <label><input type="checkbox" id="strong" checked> 숫자는 큰 상성(±2.5%p 이상)만</label>
+    </div>
     <div class="grid-wrap"><table class="big" id="big"></table></div>
   </section>
 
@@ -72,6 +89,7 @@
   const order = { tank: 0, damage: 1, support: 2 };
   const heroes = meta.heroes.slice().sort((a, b) => order[a.role] - order[b.role] || a.name.localeCompare(b.name, 'ko'));
   const by = new Map(heroes.map((h) => [h.id, h]));
+  let cur = 'winston';
   const M = new Map(); // "a>b" -> {pp, src}
   for (const p of ex.pairs) { M.set(`${p.a}>${p.b}`, p); }
   const val = (a, b) => { const p = M.get(`${a}>${b}`); if (p) return { v: p.pp, p }; const q = M.get(`${b}>${a}`); if (q) return { v: -q.pp, p: q }; return null; };
@@ -81,26 +99,46 @@
   const fbUrl = (a, b, cur) => 'https://github.com/chihungim/chihungim.github.io/issues/new?' + new URLSearchParams({ template: 'feedback.yml', title: `[피드백] ${a} vs ${b}`, context: `상성표: ${a} vs ${b} (지금 ${cur})` }).toString();
   document.getElementById('meta').textContent = `${ex.pairs.length}개 상성 · 영웅 ${heroes.length}명`;
 
-  // 전체 표
+  // 전체 표: 역할별로 잘라서 보기
   const big = document.getElementById('big');
-  let html = '<thead><tr><th></th>' + heroes.map((h, j) => `<th class="r-${h.role}${j && heroes[j - 1].role !== h.role ? ' sepc' : ''}" title="${esc(h.name)}"><span>${esc(h.name)}</span></th>`).join('') + '</tr></thead><tbody>';
-  heroes.forEach((a, i) => {
-    html += `<tr class="${i && heroes[i - 1].role !== a.role ? 'sep' : ''}"><th class="r-${a.role}">${esc(a.name)}</th>`;
-    heroes.forEach((b, j) => {
-      const sep = j && heroes[j - 1].role !== b.role ? ' sepc' : '';
-      if (a.id === b.id) { html += `<td class="${sep}" style="background:#0b1220"></td>`; return; }
-      const r = val(a.id, b.id);
-      html += r ? `<td class="${sep}" data-a="${esc(a.name)}" data-b="${esc(b.name)}" data-cur="${sgn(r.v)}%p" style="background:${bg(r.v)}" title="${esc(`${a.name} vs ${b.name}: ${sgn(r.v)}%p (${r.p.src}) · 클릭하면 피드백`)}">${r.v ? sgn(r.v).replace('+', '') : '0'}</td>` : `<td class="${sep}" data-a="${esc(a.name)}" data-b="${esc(b.name)}" data-cur="자료 없음" title="${esc(a.name)} vs ${esc(b.name)}: 자료 없음 · 클릭하면 피드백"></td>`;
+  const ROLES = [['tank', '돌격'], ['damage', '공격'], ['support', '지원'], ['all', '전체']];
+  const st = { row: 'tank', col: 'all', strong: true };
+  const thumb = (h, cls) => (h.img ? `<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer"${cls ? ` class="${cls}"` : ''}>` : '');
+  function drawBig() {
+    const R = heroes.filter((h) => st.row === 'all' || h.role === st.row), C = heroes.filter((h) => st.col === 'all' || h.role === st.col);
+    let html = '<thead><tr><th>왼쪽 ↓<br>위쪽 →</th>' + C.map((h, j) => `<th data-c="${j}" class="${j && C[j - 1].role !== h.role ? 'sepc' : ''}" title="${esc(h.name)}">${thumb(h)}<small>${esc(h.name)}</small></th>`).join('') + '</tr></thead><tbody>';
+    R.forEach((a, i) => {
+      html += `<tr class="${i && R[i - 1].role !== a.role ? 'sep' : ''}${a.id === cur ? ' focus-row' : ''}"><th class="r-${a.role}" data-id="${a.id}" title="${esc(a.name)} 자세히 보기">${thumb(a)}${esc(a.name)}</th>`;
+      C.forEach((b, j) => {
+        const sep = j && C[j - 1].role !== b.role ? ' sepc' : '';
+        if (a.id === b.id) { html += `<td class="self${sep}" data-c="${j}"></td>`; return; }
+        const r = val(a.id, b.id);
+        const weak = !r || (st.strong && Math.abs(r.v) < 2.5);
+        html += r ? `<td class="${sep}${weak ? ' weak' : ''}" data-c="${j}" data-a="${esc(a.name)}" data-b="${esc(b.name)}" data-cur="${sgn(r.v)}%p" style="background:${bg(r.v)}" title="${esc(`${a.name} vs ${b.name}: ${sgn(r.v)}%p (${r.p.src}) · 클릭하면 피드백`)}">${r.v ? sgn(r.v).replace('+', '') : ''}</td>` : `<td class="${sep}" data-c="${j}" data-a="${esc(a.name)}" data-b="${esc(b.name)}" data-cur="자료 없음" title="${esc(a.name)} vs ${esc(b.name)}: 자료 없음 · 클릭하면 피드백"></td>`;
+      });
+      html += '</tr>';
     });
-    html += '</tr>';
+    big.innerHTML = html + '</tbody>';
+  }
+  const seg = (el, key) => { el.innerHTML = ROLES.map(([k, n]) => `<button type="button" data-k="${k}">${n}</button>`).join(''); const sync = () => el.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.k === st[key])); sync(); el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.k; sync(); drawBig(); }; };
+  seg(document.getElementById('rowRole'), 'row'); seg(document.getElementById('colRole'), 'col');
+  document.getElementById('strong').onchange = (e) => { st.strong = e.target.checked; drawBig(); };
+  let hl = [];
+  big.addEventListener('mouseover', (e) => {
+    hl.forEach((x) => x.classList.remove('hl')); hl = [];
+    const td = e.target.closest('td'); if (!td) return;
+    const rowTh = td.parentElement.querySelector('th'), colTh = big.querySelector(`thead th[data-c="${td.dataset.c}"]`);
+    hl = [rowTh, colTh].filter(Boolean); hl.forEach((x) => x.classList.add('hl'));
   });
-  big.innerHTML = html + '</tbody>';
-  big.addEventListener('click', (e) => { const td = e.target.closest('td[data-a]'); if (td) window.open(fbUrl(td.dataset.a, td.dataset.b, td.dataset.cur), '_blank', 'noopener'); });
+  big.addEventListener('mouseleave', () => { hl.forEach((x) => x.classList.remove('hl')); hl = []; });
+  big.addEventListener('click', (e) => {
+    const th = e.target.closest('tbody th[data-id]'); if (th) { show(th.dataset.id); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const td = e.target.closest('td[data-a]'); if (td) window.open(fbUrl(td.dataset.a, td.dataset.b, td.dataset.cur), '_blank', 'noopener');
+  });
 
   // 영웅 하나 보기
   const pick = document.getElementById('pick');
   pick.innerHTML = heroes.map((h) => `<option value="${h.id}">${esc(h.name)}</option>`).join('');
-  let cur = 'winston';
   const chip = (id, r) => { const h = by.get(id); return `<li data-id="${id}" class="${isUser(r.p) ? 'is-user' : ''}" title="${esc(r.p.src)}">${h.img ? `<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(h.name)} <b class="${r.v > 0 ? 'pos' : 'neg'}">${sgn(r.v)}</b><a class="fb" href="${esc(fbUrl(by.get(cur).name, h.name, sgn(r.v) + '%p'))}" target="_blank" rel="noopener" title="이 상성에 피드백 보내기" aria-label="${esc(h.name)} 상성 피드백">✎</a></li>`; };
   function show(id) {
     cur = id; const h = by.get(id);
@@ -110,6 +148,8 @@
       <div><h3 class="panel__title">유리한 상대 <small>${good.length}명</small></h3><ul class="vlist">${good.map((x) => chip(x.id, x.r)).join('') || '<li>없음</li>'}</ul></div>
       <div><h3 class="panel__title">불리한 상대 <small>${bad.length}명</small></h3><ul class="vlist">${bad.map((x) => chip(x.id, x.r)).join('') || '<li>없음</li>'}</ul></div>`;
     pick.value = id; history.replaceState(null, '', '#' + id);
+    if (st.row !== 'all' && st.row !== h.role) { st.row = h.role; seg(document.getElementById('rowRole'), 'row'); }
+    drawBig();
   }
   pick.onchange = () => show(pick.value);
   document.getElementById('focus').addEventListener('click', (e) => { if (e.target.closest('a.fb')) return; const li = e.target.closest('li[data-id]'); if (li) show(li.dataset.id); });
