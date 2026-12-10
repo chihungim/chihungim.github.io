@@ -95,7 +95,7 @@ export async function buildCounters(opts = {}) {
       const v = clamp(raw.owner ? raw.lv : lv + COND_K * (raw.lv - lv));
       if (Math.abs(v - lv) < 0.1 && !raw.owner) continue; // 기본값과 같음
       const parts = [];
-      if (nv != null) parts.push(`나무위키 ${r2(nv)} (${[...s.namuLabels].join(', ')})`);
+      if (nv != null) parts.push(`나무위키 {{${r2(nv)}}} (${[...s.namuLabels].join(', ')})`); // {{}} = 아래에서 출력 a 관점으로 부호를 맞춤
       if (s.srcs.length) parts.push(...s.srcs);
       cond[id] = { lv: v, src: parts.join(' / ') + (raw.owner ? '' : ` → 기본값에서 ${COND_K * 100}%만 반영`) };
       condCount.set(id, (condCount.get(id) || 0) + 1);
@@ -106,7 +106,7 @@ export async function buildCounters(opts = {}) {
     const row = { a, b, pp: r2(lv * PP_PER_LV), hard: lv >= HARD_LV, lv: r2(lv), src: src || '나무위키 중립' };
     if (Object.keys(cond).length) {
       row.cond = {};
-      for (const [id, c] of Object.entries(cond)) { const v = sign * c.lv; row.cond[id] = { pp: r2(v * PP_PER_LV), lv: r2(v), hard: Math.abs(v) >= HARD_LV, src: c.src }; }
+      for (const [id, c] of Object.entries(cond)) { const v = sign * c.lv; row.cond[id] = { pp: r2(v * PP_PER_LV), lv: r2(v), hard: Math.abs(v) >= HARD_LV, src: c.src.replace(/\{\{(-?[\d.]+)\}\}/, (_, x) => `${r2(sign * Number(x))}단계`) }; }
     }
     out.push(row);
   }
