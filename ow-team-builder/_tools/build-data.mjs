@@ -155,6 +155,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     console.log('done');
   } catch (e) {
     console.error('BUILD FAILED (기존 데이터 유지):', e.message);
-    await writeFile(path.join(DATA, 'status.json'), JSON.stringify({ ok: false, at: new Date().toISOString(), error: String(e.message) }, null, 1));
+    const probe = {};
+    for (const p of ['/Labs/seasons', '/Hero/meta', '/HeroRate/filters', '/Labs/heroes?queueType=2&tier=0&map=all']) {
+      try { const r = await fetch(BASE + p, { headers: { Referer: 'https://overwatch.nexon.com/' } }); probe[p] = r.status; } catch (x) { probe[p] = String(x.message); }
+    }
+    console.error('probe:', JSON.stringify(probe));
+    await writeFile(path.join(DATA, 'status.json'), JSON.stringify({ ok: false, at: new Date().toISOString(), error: String(e.message), probe }, null, 1));
   }
 }
