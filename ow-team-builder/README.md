@@ -1,0 +1,80 @@
+# OW 팀 조합 시뮬레이터: 임베딩 승률 모델
+
+**페이지:** https://chihungim.github.io/ow-team-builder/
+
+넥슨 [팀 조합 시뮬레이터](https://overwatch.nexon.com/hero/team-builder)의 예상 승률 공식을 역분석했습니다.
+그 공식에 있는 **개인 승률 이중 반영 버그**를 고친 승률 모델입니다.
+예를 들어 넥슨 사이트에서는 개인 승률이 낮은 캐서디를 어떤 조합에 넣어도 예상 승률이 떨어집니다.
+
+## 구조
+```
+ow-team-builder/
+├─ index.html, app.js, style.css    정적 웹앱 (학습된 JSON만 읽음)
+├─ model.js                          학습 라이브러리 (브라우저/Node 공용, 의존성 없음)
+├─ ow-teambuilder-embed.user.js      넥슨 사이트 위에 패널을 띄우는 유저스크립트 (빌드 산출물)
+├─ data/                             meta.json, tier-<0..8>.json, status.json (Actions가 갱신)
+└─ _tools/                           Jekyll이 무시하는 빌드 도구
+   ├─ build-data.mjs                 Labs API → 학습 → data/*.json
+   ├─ build-userscript.mjs           header + model.js + overlay.js → user.js
+   ├─ overlay.js, userscript-header.txt
+```
+`.github/workflows/ow-team-builder.yml`이 매일 04:17(KST)에 실행됩니다. 데이터를 받아 학습한 뒤 `master`에 커밋하고 `gh-pages/ow-team-builder/`에 배포합니다.
+수동 실행: Actions 탭 → ow-team-builder → Run workflow.
+
+github.io에서는 넥슨 API를 직접 호출할 수 없습니다(CORS). 그래서 학습은 Actions(서버)에서 하고, 페이지는 결과 JSON만 읽습니다.
+
+## 로컬 실행
+```bash
+node ow-team-builder/_tools/build-data.mjs            # 전 등급 + 전장 (약 1~2분)
+node ow-team-builder/_tools/build-data.mjs --tiers 0 --no-maps
+node ow-team-builder/_tools/build-userscript.mjs
+npx serve ow-team-builder                            # 또는 python -m http.server
+```
+
+## 넥슨 원식 (`app-assets/hcbVQ783.js`의 `ri()`)
+```
+Z(i,j)  = 쌍승률(i,j) − 50          (w<200 이면 (w·Z + 200·prior)/(w+200), prior = 전체 등급 값 또는 0)
+counter = mean Z₂(우리 a, 상대 b)
+synergy = mean Z₁(우리 쌍) − mean Z₁(상대 쌍)
+map     = Σ우리(전장 WR − 전체 WR) − Σ상대(…)     (nEff ≥ 30)
+rate    = clamp(sigmoid((counter+synergy+map)/25 × (0.45 + 0.55×배치수/10)), 10%, 90%)
+```
+API: `overwatch-api.nexon.com` `/Labs/{seasons,heroes,pairs,combos}`, `/Hero/meta`, `/HeroRate/filters`. 지난 시즌은 `&season=<hex>`로 조회합니다.
+
+## 버그
+`쌍승률 − 50`에는 두 영웅의 개인 승률이 들어 있습니다.
+시즌 5 실측에서 쌍 승률 분산의 91%(같은 팀)와 95%(맞대결)가 개인 강도로 설명됩니다. 진짜 상호작용은 표준편차 약 0.7~1%p입니다.
+
+## 모델
+- 개인 `logit = b_i`
+- 같은 팀 `b_i + b_j + u_i·u_j`
+- 맞대결 `b_i − b_j + p_i·q_j − p_j·q_i` (반대칭)
+- 가중 이항 로그우도로 학습합니다(Adam, dim 16, L2 1e-6, 800 epoch).
+- 상호작용은 **직전 시즌**으로 학습합니다. 강도 `b`는 이번 시즌 값을 직전 시즌 쪽으로 수축(K=1500)해서 씁니다.
+- 상호작용은 픽률 가중 평균 0으로 **중심화**합니다. 중심화하지 않으면 영웅별 오프셋(강도와 상관 −0.54)이 팀 안에서 9번 더해집니다.
+- 팀 예측은 `sigmoid(Σb차 + Σ시너지차 + Σ카운터 + 전장)`입니다. 빈 슬롯 = 평균 영웅.
+
+## 검증
+시즌 5로 학습해 시즌 6 쌍 결과를 예측했습니다. 게임당 로그손실을 개인 강도만 쓴 모델과 비교한 값이며, 단위는 1e-4 nats입니다.
+
+| 방법 | Δ |
+|---|---|
+| 임베딩 (중심화, 채택) | −1.09 |
+| 임베딩 (비중심) | −1.53 |
+| 넥슨식 (지난 시즌 쌍 승률) | +6.49 |
+| 넥슨식 + 개인 강도 | +22.5 |
+
+캐서디 (무작위 조합 2,000개, 빈 공격 슬롯에 투입):
+
+| | 넥슨 | 이 모델 |
+|---|---|---|
+| 승률이 오른 비율 | 2.9% | 23.8% |
+| 평균 변화 | −1.06%p | −1.74%p |
+
+캐서디는 이번 시즌 실제로 약한 영웅(46.8%)이라 평균적으로는 여전히 내려갑니다. 다만 이제 상대와 아군에 따라 결과가 달라집니다.
+
+## 한계
+- 공개 API에 5대5 경기 단위 데이터가 없습니다. 그래서 팀 단위 보정은 검증하지 못했습니다.
+- 넥슨 API가 해외 IP(Actions 러너)를 막으면 자동 갱신이 실패합니다. 이때는 `data/status.json`에 오류가 남고, 페이지는 이전 데이터를 씁니다.
+
+비공식 팬 프로젝트이며 넥슨·블리자드와 관계없습니다.

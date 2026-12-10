@@ -1,0 +1,68 @@
+name: ow-team-builder
+
+# 넥슨 Labs API에서 데이터를 받아 모델을 학습하고, 결과를 gh-pages 의 /ow-team-builder/ 에 배포한다.
+on:
+  schedule:
+    - cron: '17 19 * * *'   # 매일 04:17 KST
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'ow-team-builder/**'
+      - '.github/workflows/ow-team-builder.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ow-team-builder
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build userscript
+        run: node ow-team-builder/_tools/build-userscript.mjs
+
+      - name: Fetch data & train
+        run: node ow-team-builder/_tools/build-data.mjs
+
+      - name: Commit data to master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ow-team-builder/data ow-team-builder/ow-teambuilder-embed.user.js
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            # [skip ci]: 이 커밋으로 al-folio deploy / 이 워크플로가 다시 돌지 않게
+            git commit -m "ow-team-builder: data refresh [skip ci]"
+            for i in 1 2 3; do git pull --rebase origin master && git push origin HEAD:master && break; sleep 5; done
+          fi
+
+      - name: Deploy to gh-pages/ow-team-builder
+        run: |
+          set -e
+          rm -rf /tmp/pages
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/pages
+          rm -rf /tmp/pages/ow-team-builder
+          mkdir -p /tmp/pages/ow-team-builder
+          rsync -a --exclude '_tools' ow-team-builder/ /tmp/pages/ow-team-builder/
+          cd /tmp/pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ow-team-builder
+          if git diff --cached --quiet; then echo "nothing to deploy"; exit 0; fi
+          git commit -m "deploy ow-team-builder ${GITHUB_SHA::7} [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && break; sleep 5; done
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

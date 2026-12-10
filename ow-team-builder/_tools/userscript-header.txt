@@ -1,0 +1,9 @@
+// ==UserScript==
+// @name         OW 팀 빌더 — 임베딩 승률 모델
+// @namespace    ow-embed
+// @version      1.0
+// @description  overwatch.nexon.com 팀 조합 시뮬레이터의 예상 승률을 개인강도+임베딩 시너지/카운터 모델로 다시 계산해 패널로 표시
+// @match        https://overwatch.nexon.com/hero/team-builder*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==

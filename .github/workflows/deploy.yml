@@ -5,6 +5,10 @@ on:
     branches:
       - master
       - main
+    # ow-team-builder 는 자체 워크플로(ow-team-builder.yml)가 gh-pages/ow-team-builder 로 배포한다
+    paths-ignore:
+      - 'ow-team-builder/**'
+      - '.github/workflows/ow-team-builder.yml'
   pull_request:
     branches:
       - master
