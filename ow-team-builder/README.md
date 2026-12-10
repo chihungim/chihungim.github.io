@@ -52,6 +52,7 @@ python -m http.server -d ow-team-builder 8000
 - `expert-counters.json`: 앱이 쓰는 상성 사전입니다. `_tools/build-counters.mjs`가 아래 두 원천을 합쳐 자동으로 생성합니다.
   - `_tools/counters/namu.json`: 나무위키 각 영웅 문서 상성 항목의 판정(양쪽 문서 평균)을 숫자 행렬로 바꾼 것입니다. 판정 라벨만 쓰고 본문은 넣지 않았습니다.
   - `_tools/counters/feedback.json`: 반영된 피드백 원장입니다.
+- 나무위키 갱신: `update.html`의 "나무위키 상성 내보내기" 북마클릿을 namu.wiki에서 실행(약 4분) → `node ow-team-builder/_tools/refresh-namu.mjs --latest`. 판정 라벨만 읽고, 한 문서에 조건별 판정이 여러 개면(예: 대인전 매우 불리, 팀파이트 유리) 평균합니다. 피드백 원장은 유지되어 다시 합쳐집니다.
 - 합치는 규칙: 단계 −3..+3을 1단계 1.5%p로 환산합니다. 저장소 주인 의견은 나무위키를 덮어쓰고, 다른 피드백은 1건당 나무위키의 2배 무게로 평균합니다. 2.5단계 이상은 하드 카운터(⚠)로 표시합니다.
 
 ### 피드백 받기
