@@ -54,7 +54,7 @@ export async function buildCounters() {
   const doc = {
     about: '전문가 상성 사전 (자동 생성: _tools/build-counters.mjs). a 가 b 상대로 pp(%p)만큼 유리. 나무위키 영웅 문서 상성 판정(양쪽 문서 평균) + 피드백 원장(_tools/counters/feedback.json). 저장소 주인 의견은 나무위키를 덮어쓰고, 다른 피드백은 1건당 나무위키의 2배 무게로 평균한다. 1단계 = 1.5%p, 2.5단계 이상은 hard.',
     version: 3, generatedAt: new Date().toISOString(),
-    sources: { 나무위키: `나무위키 각 영웅 문서 상성 항목, ${namu.collected} 수집 (${namu.license})`, 피드백: 'GitHub Issues 라벨 counter-feedback' },
+    sources: { 나무위키: `나무위키 각 영웅 문서 상성 항목, ${namu.collected} 수집 (${namu.license})`, 피드백: 'GitHub Issues 라벨 feedback' },
     feedbackCount: fb.entries.length, pairs: out,
   };
   await writeFile(path.join(ROOT, 'expert-counters.json'), JSON.stringify(doc, null, 0).replace(/\},\{/g, '},\n{'));
