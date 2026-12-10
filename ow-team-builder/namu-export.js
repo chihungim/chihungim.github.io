@@ -1,6 +1,6 @@
 /*
  * 나무위키 상성 판정 내보내기 (북마클릿용). namu.wiki 페이지에서 실행합니다.
- * 영웅 문서 "<이름>(오버워치)"를 하나씩 숨은 iframe으로 열어(사람이 보는 속도, 문서당 약 3초)
+ * 영웅 문서 "<이름>(오버워치)" 또는 "<이름>"을 하나씩 숨은 iframe으로 열어(사람이 보는 속도, 문서당 약 3초)
  * "상성" 절의 "vs 영웅 - [매우|약간] 유리/불리/중립" 판정 라벨만 읽습니다. 본문 설명은 가져오지 않습니다.
  * 결과: namu-counters-YYYY-MM-DD.json (counters/namu.json과 같은 형식) 다운로드.
  * 반영: node ow-team-builder/_tools/refresh-namu.mjs --latest
@@ -75,27 +75,46 @@
       }
       return out;
     }
-    function load(title) {
+    // 문서 하나를 숨은 iframe으로 열어 판정을 읽는다. 없는 문서면 null.
+    function loadOne(title) {
       return new Promise((resolve) => {
         const f = document.createElement('iframe');
         f.style.cssText = 'position:fixed;left:-10000px;top:0;width:1000px;height:800px;visibility:hidden';
         f.src = '/w/' + encodeURIComponent(title);
         document.body.appendChild(f);
         const t0 = Date.now();
-        const tick = async () => {
-          let res;
-          try { const d = f.contentDocument; if (d && d.querySelectorAll('h2').length && [...d.querySelectorAll('h2')].some((h) => /상성/.test(h.textContent))) res = parse(d); } catch (e) { /* 아직 로딩 */ }
-          if (res || Date.now() - t0 > 20000) { f.remove(); resolve(res || null); } else setTimeout(tick, 500);
+        const done = (v) => { f.remove(); resolve(v); };
+        const tick = () => {
+          try {
+            const d = f.contentDocument;
+            if (d && d.body) {
+              if (/문서를 찾을 수 없습니다/.test(d.body.textContent || '')) return done(null);
+              const hs = d.querySelectorAll('h2');
+              if (hs.length && [...hs].some((h) => /상성/.test(h.textContent))) return done(parse(d));
+              if (hs.length > 3 && Date.now() - t0 > 6000) return done(null); // 렌더는 됐는데 상성 절이 없음
+            }
+          } catch (e) { /* 아직 로딩 */ }
+          if (Date.now() - t0 > 20000) return done(null);
+          setTimeout(tick, 500);
         };
         setTimeout(tick, 800);
       });
+    }
+    // 문서 제목은 "이름(오버워치)" 또는 "이름" 둘 중 하나
+    async function load(name) {
+      for (const t of [`${name}(오버워치)`, name]) {
+        const r = await loadOne(t);
+        if (r && r.size) return r;
+        await sleep(800);
+      }
+      return null;
     }
 
     const pages = new Map();
     for (let k = 0; k < heroes.length; k++) {
       const h = heroes[k];
       status(`${k + 1}/${heroes.length} ${h.name} 문서 읽는 중…`, k / heroes.length);
-      const res = await load(`${h.name}(오버워치)`);
+      const res = await load(h.name);
       if (res && res.size) pages.set(h.id, res); else addWarn(h.name);
       await sleep(1200);
     }
