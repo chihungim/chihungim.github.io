@@ -72,6 +72,66 @@
    "owner": true,
    "src": "채팅: 볼 vs 오리사는 불리로 보기 어려움(투창 적중에 따라 다름)",
    "at": "2026-12-11"
+  },
+  {
+   "a": "widowmaker",
+   "b": "tracer",
+   "lv": -2.5,
+   "by": "hung90088-oss",
+   "owner": false,
+   "issue": 1,
+   "at": "2026-12-11",
+   "src": "#1 볼파트루아 상대: 기동성 좋은 트레이서는 저격수를 잡기 쉽고 맞추기 매우 어려움"
+  },
+  {
+   "a": "hanzo",
+   "b": "wrecking-ball",
+   "lv": -2.5,
+   "by": "hung90088-oss",
+   "owner": false,
+   "issue": 1,
+   "at": "2026-12-11",
+   "src": "#1 볼파트루아 상대: 볼파트루아 상대로 저격수는 매우 좋지 않음"
+  },
+  {
+   "a": "hanzo",
+   "b": "tracer",
+   "lv": -2,
+   "by": "hung90088-oss",
+   "owner": false,
+   "issue": 1,
+   "at": "2026-12-11",
+   "src": "#1 볼파트루아 상대: 볼파트루아 상대로 저격수는 매우 좋지 않음"
+  },
+  {
+   "a": "brigitte",
+   "b": "tracer",
+   "lv": 2,
+   "by": "hung90088-oss",
+   "owner": false,
+   "issue": 1,
+   "at": "2026-12-11",
+   "src": "#1 볼파트루아 상대: 캐서디·브리·토르비욘으로 받아치며 진입 억제"
+  },
+  {
+   "a": "torbjorn",
+   "b": "wrecking-ball",
+   "lv": 2,
+   "by": "hung90088-oss",
+   "owner": false,
+   "issue": 1,
+   "at": "2026-12-11",
+   "src": "#1 볼파트루아 상대: 포탑으로 진입 억제"
+  },
+  {
+   "a": "ana",
+   "b": "tracer",
+   "lv": 1,
+   "by": "hung90088-oss",
+   "owner": false,
+   "issue": 1,
+   "at": "2026-12-11",
+   "src": "#1 볼파트루아 상대: 수면으로 진입 억제(어느 정도 타당)"
   }
  ]
 }
