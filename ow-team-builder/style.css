@@ -84,6 +84,16 @@ dialog::backdrop{background:#000a}
 .pick__d{font-size:12px;font-weight:700}
 .pick[disabled]{opacity:.35;cursor:not-allowed}
 
+
+.grid2+.grid2{margin-top:16px}
+.mx{border-collapse:collapse;width:100%;font-size:12px}
+.mx th,.mx td{border:1px solid var(--line);padding:6px;text-align:center}
+.mx th{color:var(--muted);font-weight:600}
+.mx td.pos{background:#4f95ff1f}.mx td.neg{background:#f875751f}
+.mx sup{color:var(--accent)}
+.settings label{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.settings input[type=range]{width:100%;accent-color:var(--accent)}
+
 @media (max-width:820px){
   .predict{grid-template-columns:1fr}
   .predict__actions{flex-direction:row;flex-wrap:wrap}

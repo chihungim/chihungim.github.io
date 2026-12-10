@@ -45,6 +45,18 @@
   </section>
 
   <section class="grid2">
+    <div class="card"><h3>상성표 <span class="muted">우리 팀(행) vs 상대 팀(열)</span></h3><div id="matrix"></div></div>
+    <div class="card settings"><h3>모델 설정</h3>
+      <label>영웅 강도 반영 <b id="wsVal"></b>
+        <input type="range" id="ws" min="0" max="100" step="5">
+        <span class="muted">래더 승률 자체(스머프·숙련도 편향 포함)를 얼마나 믿을지. 0%면 상성·시너지만 봅니다.</span></label>
+      <label>상성 사전 반영 <b id="weVal"></b>
+        <input type="range" id="we" min="0" max="200" step="10">
+        <span class="muted"><a href="expert-counters.json">expert-counters.json</a> (<span id="expertCount"></span>)에 적힌 프로·사용자 상성 지식을 래더 상성에 더하는 비율입니다.</span></label>
+    </div>
+  </section>
+
+  <section class="grid2">
     <div class="card"><h3>교체 추천 <span class="muted">우리 팀 · 승률이 오르는 순</span></h3><div id="swaps"></div></div>
     <div class="card"><h3>밴 추천 <span class="muted">우리 팀이 상대하기 어려운 영웅</span></h3><ol class="bans" id="bans"></ol></div>
   </section>
@@ -62,6 +74,12 @@
       <tr><th>넥슨식 (쌍 승률 − 50)</th><td class="neg">+6.49</td></tr>
       <tr><th>넥슨식 + 개인 강도 (이중 반영)</th><td class="neg">+22.5</td></tr>
     </table>
+    <h3 style="margin-top:16px">래더 데이터가 직관과 어긋나는 이유</h3>
+    <p>예를 들어 이번 시즌 래더 통계에서는 윈스턴이 리퍼(+6.4%p)와 D.Va(+9.8%p)를 오히려 이기는 것으로 나옵니다. 모델 탓이 아니라 데이터 쪽 편향입니다.</p>
+    <p><b>교체 편향:</b> 지고 있는 팀이 카운터 영웅으로 바꾸는 경우가 많아서, 카운터 영웅의 맞대결 승률이 실제보다 낮게 찍힙니다.
+      <b>스머프 편향:</b> 숙련자가 낮은 계정으로 즐겨 고르는 영웅(예: 젠야타)은 개인 승률이 부풀려집니다.
+      <b>래더와 프로의 차이:</b> 프로 경기처럼 연계가 맞물리는 상황은 래더 평균에 묻힙니다.
+      이런 편향은 상성 사전과 두 슬라이더로 보정하고, 근거는 상성표와 추천 칩의 툴팁에서 확인할 수 있습니다. 상위 등급 필터를 고르면 스머프 영향도 줄어듭니다.</p>
     <p class="muted">진짜 시너지·카운터는 표준편차 약 0.7~1%p로 작습니다. 시즌 초반에는 이번 시즌 쌍 데이터가 노이즈 수준이라 상호작용은 직전 시즌으로 학습하고, 강도는 이번 시즌 값을 씁니다.
       넥슨 사이트 위에 바로 패널을 띄우고 싶다면 <a href="ow-teambuilder-embed.user.js">유저스크립트</a>를 Tampermonkey에 설치하세요.</p>
   </section>
