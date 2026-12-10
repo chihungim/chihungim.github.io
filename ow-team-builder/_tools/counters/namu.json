@@ -1,4 +1,7 @@
 {
+ "about": "나무위키 영웅 문서 상성 항목 판정을 양쪽 문서 평균한 행렬. ids 순서의 상삼각(i<j)을 한 글자씩: \".\"=자료 없음, 그 외 (charCode-103)/2 = i 가 j 상대로의 단계(-3..+3). 판정 라벨만 사용, 본문 미포함.",
+ "collected": "2026-12-11",
+ "license": "CC BY-NC-SA 2.0 KR (namu.wiki)",
  "ids": [
   "genji",
   "domina",
@@ -57,11 +60,9 @@
   "dva"
  ],
  "m": "ficegfciggikccgmgceckkgcagigamakikmaeafgcmjgkagaekg.eicacjabjcakikjkcgbekcfbcaiikggcgbgkekchacbigegcdeci.cicgkgak.kkkickccgglgcfgki.c.eici.ac.gkkkkmekggmkgg.gcicgidmbacegadggjfil.giklckibgbmmkehgdcegeeegaahg.ggckedcafiacggjgjmge.keigeggecefgfbifbecgkkkfedhh.ijmggdkggkgkccckjccikggieicbckccegkeekdgjgikbaak.mgefcccgcekcgjkkkegmdceggkbcackcgkiabcgcggccaci.iebgbdificcmcgcmkiheckdgkcidlmiikeiigkckdikgjg.egmcikgmmimmmiccgilcmakgichkclegfecdkkkjmcbgm.igkagkgcgcgkeec.keikkgigckimeiciegegcgggccca.ggimigggikmhcfcgigkgmdcggccmbiiceegcicmagem.mgkeggfegmgdcbadckakcgcegclegeckbkmeggkcak.kciciccigkbc.eicecfcgcgjciceccgccagfegcgg.cagefdgggccbhgcjkigeccccdckkcacgebgebccd.kmefgfefee.kibggjegciiegggagigiakaebacc.gbfgklfcf.cdgkgkecgcgaiedggjeiigciceak.fkgkkmcfcfjckbigcglggmgheckckkikckaak.mgeikgfagdjkgkdjigigcihekkkkikekkica.kigjemcglbgccgakegkkiggaaciahagacke.fmfei.glceglgbgfhhfkcdecgcaecibedc.cmdcgmdchalcbbdbehbceaabfcecjaaai.ame.dlkgjfeigggedhgjkijjiikeihgc.fe.eggghefkkfcccggjkmimgkmkjkea.ggkm..im...k..l.c..m.kak..e....gjcmgkclakhekalcheeickgiegkii.a.dejdhacidhchhacahkdeekaafd.lmkgdckcfccbcgkkckkmcmgggce.ibkjihgcmkekcigkmmckgmggcc.ccmdggcgbcjckelgkkagflgeg.facgkffmaiafaaegabbkbcmd.cmkgfiediikkmhklfkhllgc.kacikedfjmmdccadeajcim.cjjgcgkkkkmkkkklimkca.cacgcgdkakbcjchcchej.fiicekckakeekmgacec.cdakkmkggkkekemmec.kcjmecgcjgmcjifke.cccfikkkjgfgilfc.gammacgkkklagai.cmaakkgaifaadi.gkagcgkikaaek.mgaackckmgki.ccgcgkckbck.kgciadkega.eakemllce.cacmcccc.kemcbbk.iickeg.cacjm.cakk.gaa.kc.gc..g",
- "collected": "2026-12-11",
- "license": "CC BY-NC-SA 2.0 KR (namu.wiki)",
  "stats": {
-  "heroes": 55,
   "pages": 54,
+  "heroes": 55,
   "pairs": 1400,
   "skipped": [
    "허드슨"
