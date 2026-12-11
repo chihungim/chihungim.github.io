@@ -64,8 +64,35 @@
     t.E = E; t.Esrc = Esrc;
   }
   function setConditions() { for (const p of cache.values()) p.then(applyExpert); if (T) applyExpert(T); render(); }
+  // 등급별 상호작용(시너지 S, 카운터 C) 수축: 상위 등급은 판 수가 적어 S·C가 잡음으로 3~4배 커진다
+  // (그마 S 표준편차 0.12 vs 전체 0.04). 전체 등급 모델보다 더 퍼진 부분은 잡음으로 보고
+  // S_t' = S_0 + λ(S_t − S_0), λ = min(1, (sd_0 / sd_t)²) 로 전체 등급 쪽으로 당긴다 (경험적 베이즈 근사).
+  const sd = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0) / (a.length || 1));
+  function shrinkToward(d, base) {
+    if (!base) return;
+    // 등급 파일마다 ids 순서가 달라서 기준(전체 등급) 값을 d 의 순서로 옮겨 온다
+    const n = d.ids.length, bi = new Map(base.ids.map((id, k) => [id, k])), bn = base.ids.length;
+    const at = (f, i, j, anti) => { // base 상삼각 배열에서 (i,j) 값
+      if (i === j || i == null || j == null) return null;
+      const [x, y, s] = i < j ? [i, j, 1] : [j, i, anti ? -1 : 1];
+      return s * f[x * bn - (x * (x + 1)) / 2 + (y - x - 1)];
+    };
+    d.shrink = {};
+    for (const [k, anti] of [['S', false], ['C', true]]) {
+      const ref = []; let q = 0;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) ref[q++] = at(base[k], bi.get(d.ids[i]), bi.get(d.ids[j]), anti);
+      const both = d[k].map((v, i) => [v, ref[i]]).filter(([, r]) => r != null);
+      const lam = Math.min(1, (sd(both.map((x) => x[1])) / (sd(both.map((x) => x[0])) || 1)) ** 2);
+      d[k] = d[k].map((v, i) => (ref[i] == null ? lam * v : ref[i] + lam * (v - ref[i])));
+      d.shrink[k] = lam;
+    }
+  }
   async function loadTier(t) {
-    if (!cache.has(t)) cache.set(t, getJSON(`data/tier-${t}.json`).then(decode));
+    if (!cache.has(t)) cache.set(t, (async () => {
+      const d = await getJSON(`data/tier-${t}.json`);
+      if (t) shrinkToward(d, await getJSON('data/tier-0.json').catch(() => null));
+      return decode(d);
+    })());
     return cache.get(t);
   }
 
@@ -83,7 +110,8 @@
     for (let x = 0; x < B.length; x++) for (let y = x + 1; y < B.length; y++) syn -= T.S[B[x]][B[y]];
     for (const i of A) for (const j of B) cnt += cAB(i, j);
     const z = hero + syn + cnt + map, rate = sig(z) * 100;
-    const pp = (part) => rate - sig(z - part) * 100;
+    // 항목별 기여 = (승률 − 50) 을 로짓 크기 비율로 나눔 → 타일 합 = 승률 − 50 (포화 구간에서도 합이 맞음)
+    const pp = (part) => (z ? (rate - 50) * (part / z) : 0);
     return { rate, n: A.length + B.length, f: { '영웅 강도': pp(hero), '카운터': pp(cnt), '시너지': pp(syn), '전장': pp(map) } };
   }
 
