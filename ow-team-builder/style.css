@@ -57,7 +57,7 @@ button,select,input{font:inherit;color:inherit}
 .card__body{position:relative;padding:4px 16px 10px;display:flex;flex-direction:column;gap:1px;flex:1}
 .card__role{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--dim);white-space:nowrap}
 .card__role svg{width:12px;height:12px;fill:currentColor;flex:none}
-.card__name{font:900 16px/1.2 var(--body);font-style:italic;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card__name{font:900 clamp(12px,1.15vw,16px)/1.2 var(--body);font-style:italic;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
 .card__meta{font:700 13px/1.2 var(--display);color:var(--dim);font-style:italic}
 .card__warn{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:3px;font:700 11px/1.35 var(--body);color:var(--enemy)}
 .card__warn span{white-space:nowrap}
