@@ -298,14 +298,14 @@
     const sits = EXPERT.conditions.filter((c) => c.kind === 'situation' && c.pairs);
     const hs = EXPERT.conditions.filter((c) => (c.kind === 'perk' || c.kind === 'skill') && c.pairs && inLineup.has(c.hero));
     // 지금 라인업(우리×상대)의 칸 중 상황 값이 쓰인 칸 수
-    let used = 0;
-    for (const a of state.ally) for (const b of state.enemy) { if (!a || !b) continue;
+    let used = 0, total = 0;
+    for (const a of state.ally) for (const b of state.enemy) { if (!a || !b) continue; total++;
       const e = T && (T.Esrc.get(`${a}>${b}`) || T.Esrc.get(`${b}>${a}`)); if (e && e.cond) used++; }
     const chip = (c, key, on) => `<button type="button" class="chip chip--cond${on ? ' on' : ''}" data-${key}="${esc(c.id)}" aria-pressed="${on}" title="${esc(c.desc)} (상성 ${c.pairs}쌍)">${esc(c.name)}</button>`;
     const any = state.cs.length || state.ck.length;
     $('#conds').innerHTML = `<span class="conds__label">상황</span><button type="button" class="chip chip--cond${any ? '' : ' on'}" data-clear aria-pressed="${!any}" title="태그를 하나도 안 켜면 모든 판정의 평균을 씁니다">평균</button>` + sits.map((c) => chip(c, 'cs', state.cs.includes(c.id))).join('') +
       (hs.length ? `<span class="conds__label">특전·스킬</span>` + hs.map((c) => chip(c, 'ck', state.ck.includes(c.id))).join('') : '') +
-      (any ? `<span class="conds__now dim">이 조합에 ${used}칸 적용</span>` : '');
+      (any && total ? `<span class="conds__now dim">${used ? `맞대결 ${total}쌍 중 ${used}쌍에 상황 반영` : `이 맞대결 ${total}쌍에는 상황별 자료가 없어 평균과 같아요`}</span>` : '');
   }
 
   // ---------- URL 상태 ----------
