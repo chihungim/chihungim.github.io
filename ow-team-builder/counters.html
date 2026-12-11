@@ -58,10 +58,8 @@
   table.big td:hover{outline:2px solid var(--accent);outline-offset:-2px}
   table.big tr.focus-row th{color:var(--accent)}
   .ctags{margin:-4px 0 12px;font-size:13px}
+  .ctags{display:flex;flex-direction:column;gap:6px}
   .ctags__row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-  .ctags__more{margin-top:8px}
-  .ctags__more summary{cursor:pointer;color:var(--dim);font-size:12px;margin-bottom:6px}
-  .ctags__more .ctags__row{margin-top:6px}
   .condnote{font-size:13px;color:var(--text);margin:-6px 0 12px}
   .vlist li.is-cond{outline:1px dashed #6fcf8f}
   table.big td.cond{box-shadow:inset 0 0 0 2px rgba(111,207,143,.8)}
@@ -196,18 +194,28 @@
     pick.value = id; history.replaceState(null, '', '#' + id + (sel.length ? `&c=${sel.join(',')}` : ''));
     if (st.row !== 'all' && st.row !== h.role) { st.row = h.role; seg(document.getElementById('rowRole'), 'row'); }
     drawBig();
+    drawTags();
   }
   pick.onchange = () => show(pick.value);
 
   // 상황 선택: 경기 상황 + 영웅별 특전·스킬
-  const KIND = { situation: '경기 상황', perk: '개별 특전', skill: '영웅 스킬·형태', base: '기본' };
   const tags = document.getElementById('ctags');
+  const KIND = { situation: '경기 상황', perk: '개별 특전', skill: '영웅 스킬·형태', base: '기본' };
+  // 줄 1 = 경기 상황, 줄 2 = 특전·스킬. 태그 옆 숫자 = 지금 영웅이 낀 상성 중 그 상황 값이 있는 쌍 수
+  const MORE = 10; const open = { s: false, p: false };
   function drawTags() {
-    const chip = (c) => `<button type="button" class="chip chip--cond${sel.includes(c.id) ? ' on' : ''}" data-id="${esc(c.id)}" aria-pressed="${sel.includes(c.id)}" title="${esc(c.desc)} (상성 ${c.pairs}쌍)">${esc(c.name)}</button>`;
-    const grp = (k) => CONDS.filter((c) => c.kind === k && c.pairs);
-    const extra = [...grp('perk'), ...grp('skill')], onExtra = extra.filter((c) => sel.includes(c.id)).length;
-    tags.innerHTML = `<div class="ctags__row"><span class="conds__label">상황</span><button type="button" class="chip chip--cond${sel.length ? '' : ' on'}" data-clear aria-pressed="${!sel.length}" title="태그를 하나도 안 켜면 모든 판정의 평균을 씁니다">평균</button>${grp('situation').map(chip).join('')}</div>` +
-      `<details class="ctags__more"${onExtra || tags.dataset.open ? ' open' : ''}><summary>영웅 특전·스킬 ${extra.length}개${onExtra ? ` (${onExtra}개 켬)` : ''}</summary><div class="ctags__row">${extra.map(chip).join('')}</div></details>`;
+    const n = (id) => { let k = 0; for (const p of ex.pairs) if ((p.a === cur || p.b === cur) && p.cond && p.cond[id]) k++; return k; };
+    const chip = (x) => `<button type="button" class="chip chip--cond${x.on ? ' on' : ''}${x.k ? '' : ' is-zero'}" data-id="${esc(x.c.id)}" aria-pressed="${x.on}" title="${esc(x.c.desc)}\n${esc(by.get(cur).name)}의 상성 중 ${x.k}쌍에 이 상황 값이 있습니다 (전체 ${x.c.pairs}쌍)">${esc(x.c.name)}<small>${x.k}</small></button>`;
+    const row = (label, list, key, lead = '') => {
+      const items = list.map((c) => ({ c, k: n(c.id), on: sel.includes(c.id) })).sort((x, y) => (key === 's' ? 0 : (y.on - x.on) || (y.k - x.k) || (y.c.pairs - x.c.pairs)));
+      const show = open[key] ? items : items.slice(0, Math.max(MORE, items.filter((x) => x.on).length));
+      const rest = items.length - show.length;
+      return `<div class="ctags__row"><span class="conds__label">${label}</span>${lead}${show.map(chip).join('')}` +
+        (rest > 0 ? `<button type="button" class="chip chip--more" data-more="${key}">+${rest}개 더</button>` : open[key] && items.length > MORE ? `<button type="button" class="chip chip--more" data-more="${key}">접기</button>` : '') + '</div>';
+    };
+    const grp = (...k) => CONDS.filter((c) => k.includes(c.kind) && c.pairs);
+    const avg = `<button type="button" class="chip chip--cond${sel.length ? '' : ' on'}" data-clear aria-pressed="${!sel.length}" title="태그를 하나도 안 켜면 모든 판정의 평균을 씁니다. 누르면 켠 태그를 모두 끕니다">평균</button>`;
+    tags.innerHTML = row('상황', grp('situation'), 's', avg) + row('특전·스킬', grp('perk', 'skill'), 'p');
   }
   function setCond(ids) {
     sel = ids.filter((id) => CB.has(id) && id !== 'base');
@@ -219,10 +227,10 @@
     history.replaceState(null, '', '#' + cur + (sel.length ? `&c=${sel.join(',')}` : ''));
     show(cur);
   }
-  tags.addEventListener('toggle', (e) => { tags.dataset.open = e.target.open ? '1' : ''; }, true);
   tags.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-clear')) return setCond([]);
+    if (b.dataset.more) { open[b.dataset.more] = !open[b.dataset.more]; return drawTags(); }
     const id = b.dataset.id; setCond(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
   });
 
@@ -237,7 +245,7 @@
   const [h0, ...hq] = location.hash.slice(1).split('&'); const hc = new URLSearchParams(hq.join('&')).get('c');
   if (h0 === 'conditions') document.getElementById('conditions').scrollIntoView();
   cur = by.has(h0) ? h0 : 'winston';
-  if (hc) setCond(hc.split(',')); else { drawTags(); show(cur); }
+  if (hc) setCond(hc.split(',')); else show(cur);
 })();
 </script>
 </body>

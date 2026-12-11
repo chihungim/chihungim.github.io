@@ -181,7 +181,13 @@ button,select,input{font:inherit;color:inherit}
 }
 
 /* 상황·특전 선택 줄 */
-.conds{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:13px}
+.conds{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;font-size:13px}
+.conds__row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.conds__label{min-width:64px}
+.chip--cond small{font:700 11px var(--body);margin-left:6px;padding:0 5px;background:rgba(255,255,255,.1);border-radius:8px}
+.chip--cond.on small{background:rgba(0,0,0,.18)}
+.chip--cond.is-zero:not(.on){opacity:.45}
+.chip--more{font-size:12px;padding:3px 10px;background:transparent;color:var(--dim);border-style:dashed}
 .conds__label{font:700 12px var(--body);color:var(--dim);letter-spacing:.04em}
 .conds__now{color:var(--text)}
 .chip--cond{font-size:12px;padding:3px 10px}
