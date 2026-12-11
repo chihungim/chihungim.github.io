@@ -14,6 +14,7 @@
   // cs = 켠 경기 상황 id 목록(태그, 비면 평균), ck = 켠 영웅 전용 조건(개별 특전·스킬) id 목록
   const state = { tier: 0, map: 'all', ally: Array(5).fill(null), enemy: Array(5).fill(null), ws: 1, we: 1, cs: [], ck: [], active: { side: 'ally', k: 0 } };
   let EXPERT = { pairs: [], conditions: [] }; // expert-counters.json (상황표 conditions 포함)
+  let PAIR = new Map(); // "a>b" -> 상성 사전 원본 쌍
   let COND = new Map(); // 상황 id -> {id,name,kind,hero,desc,pairs}
   let META = null, T = null; // 현재 등급 데이터 (디코드됨)
   const cache = new Map();
@@ -292,20 +293,30 @@
     }
   }
 
-  // 상황 선택(태그): 경기 상황 여러 개 + 지금 라인업 영웅의 개별 특전·스킬
+  // 상황 선택(태그). 줄 1 = 경기 상황, 줄 2 = 라인업 영웅의 특전·스킬.
+  // 태그 옆 숫자 = 지금 라인업 맞대결(우리×상대) 중 그 상황 값이 있는 쌍 수. 0이면 켜도 이 조합엔 변화 없음.
+  const MORE = 10; let condOpen = { cs: false, ck: false };
   function renderConds() {
     const inLineup = new Set([...state.ally, ...state.enemy].filter(Boolean));
+    const n = (id) => { let k = 0;
+      for (const a of state.ally) for (const b of state.enemy) { if (!a || !b) continue;
+        const p = PAIR.get(`${a}>${b}`) || PAIR.get(`${b}>${a}`); if (p && p.cond && p.cond[id]) k++; }
+      return k; };
+    const chip = (c, key, on, k) => `<button type="button" class="chip chip--cond${on ? ' on' : ''}${k ? '' : ' is-zero'}" data-${key}="${esc(c.id)}" aria-pressed="${on}" title="${esc(c.desc)}\n지금 맞대결 중 ${k}쌍에 이 상황 값이 있습니다${k ? '' : ' (켜도 이 조합엔 변화 없음)'}">${esc(c.name)}<small>${k}</small></button>`;
+    // 많아지면: 켠 것 + 숫자 큰 순으로 MORE개만, 나머지는 "더 보기"
+    const row = (label, list, key, arr, lead = '') => {
+      if (!list.length && !lead) return '';
+      const items = list.map((c) => ({ c, k: n(c.id), on: arr.includes(c.id) })).sort((x, y) => (key === 'cs' ? 0 : (y.on - x.on) || (y.k - x.k)));
+      const show = condOpen[key] ? items : items.slice(0, Math.max(MORE, items.filter((x) => x.on).length));
+      const rest = items.length - show.length;
+      return `<div class="conds__row"><span class="conds__label">${label}</span>${lead}${show.map((x) => chip(x.c, key, x.on, x.k)).join('')}` +
+        (rest > 0 ? `<button type="button" class="chip chip--more" data-more="${key}">+${rest}개 더</button>` : condOpen[key] && items.length > MORE ? `<button type="button" class="chip chip--more" data-more="${key}">접기</button>` : '') + '</div>';
+    };
+    const any = state.cs.length || state.ck.length;
+    const avg = `<button type="button" class="chip chip--cond${any ? '' : ' on'}" data-clear aria-pressed="${!any}" title="태그를 하나도 안 켜면 모든 판정의 평균을 씁니다. 누르면 켠 태그를 모두 끕니다">평균</button>`;
     const sits = EXPERT.conditions.filter((c) => c.kind === 'situation' && c.pairs);
     const hs = EXPERT.conditions.filter((c) => (c.kind === 'perk' || c.kind === 'skill') && c.pairs && inLineup.has(c.hero));
-    // 지금 라인업(우리×상대)의 칸 중 상황 값이 쓰인 칸 수
-    let used = 0, total = 0;
-    for (const a of state.ally) for (const b of state.enemy) { if (!a || !b) continue; total++;
-      const e = T && (T.Esrc.get(`${a}>${b}`) || T.Esrc.get(`${b}>${a}`)); if (e && e.cond) used++; }
-    const chip = (c, key, on) => `<button type="button" class="chip chip--cond${on ? ' on' : ''}" data-${key}="${esc(c.id)}" aria-pressed="${on}" title="${esc(c.desc)} (상성 ${c.pairs}쌍)">${esc(c.name)}</button>`;
-    const any = state.cs.length || state.ck.length;
-    $('#conds').innerHTML = `<span class="conds__label">상황</span><button type="button" class="chip chip--cond${any ? '' : ' on'}" data-clear aria-pressed="${!any}" title="태그를 하나도 안 켜면 모든 판정의 평균을 씁니다">평균</button>` + sits.map((c) => chip(c, 'cs', state.cs.includes(c.id))).join('') +
-      (hs.length ? `<span class="conds__label">특전·스킬</span>` + hs.map((c) => chip(c, 'ck', state.ck.includes(c.id))).join('') : '') +
-      (any && total ? `<span class="conds__now dim">${used ? `맞대결 ${total}쌍 중 ${used}쌍에 상황 반영` : `이 맞대결 ${total}쌍에는 상황별 자료가 없어 평균과 같아요`}</span>` : '');
+    $('#conds').innerHTML = row('상황', sits, 'cs', state.cs, avg) + row('특전·스킬', hs, 'ck', state.ck);
   }
 
   // ---------- URL 상태 ----------
@@ -366,7 +377,8 @@
     $('#tier').onchange = async (e) => { state.tier = Number(e.target.value); T = await loadTier(state.tier); render(); };
     $('#map').onchange = (e) => { state.map = e.target.value; render(); };
     $('#conds').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-ck],[data-cs],[data-clear]'); if (!b) return;
+      const b = e.target.closest('[data-ck],[data-cs],[data-clear],[data-more]'); if (!b) return;
+      if (b.dataset.more) { condOpen[b.dataset.more] = !condOpen[b.dataset.more]; return renderConds(); }
       const tog = (arr, id) => (arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
       if (b.dataset.ck) state.ck = tog(state.ck, b.dataset.ck);
       else if (b.dataset.cs) state.cs = tog(state.cs, b.dataset.cs);
@@ -399,6 +411,7 @@
     EXPERT = await getJSON('expert-counters.json').catch(() => ({ pairs: [] }));
     EXPERT.conditions ||= [];
     COND = new Map(EXPERT.conditions.map((c) => [c.id, c]));
+    PAIR = new Map((EXPERT.pairs || []).map((p) => [`${p.a}>${p.b}`, p]));
     state.cs = state.cs.filter((id) => COND.has(id));
     state.ck = state.ck.filter((id) => COND.has(id));
     $('#ws').value = Math.round(state.ws * 100); $('#we').value = Math.round(state.we * 100);
