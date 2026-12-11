@@ -186,3 +186,5 @@ button,select,input{font:inherit;color:inherit}
 .conds__now{color:var(--text)}
 .chip--cond{font-size:12px;padding:3px 10px}
 .chip--cond.on{background:var(--accent);border-color:var(--accent);color:#1a1205}
+.chip--clear{font-size:12px;padding:3px 10px;color:var(--dim);background:transparent;border-style:dashed}
+.chip--clear:hover{color:var(--text);border-color:var(--accent)}
