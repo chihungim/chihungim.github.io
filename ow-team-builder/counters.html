@@ -206,8 +206,7 @@
     const chip = (c) => `<button type="button" class="chip chip--cond${sel.includes(c.id) ? ' on' : ''}" data-id="${esc(c.id)}" aria-pressed="${sel.includes(c.id)}" title="${esc(c.desc)} (상성 ${c.pairs}쌍)">${esc(c.name)}</button>`;
     const grp = (k) => CONDS.filter((c) => c.kind === k && c.pairs);
     const extra = [...grp('perk'), ...grp('skill')], onExtra = extra.filter((c) => sel.includes(c.id)).length;
-    tags.innerHTML = `<div class="ctags__row"><span class="conds__label">경기 상황</span>${grp('situation').map(chip).join('')}` +
-      (sel.length ? `<button type="button" class="chip chip--clear" data-clear>✕ 평균으로</button>` : '<span class="dim">여러 개 고를 수 있어요. 안 고르면 평균</span>') + '</div>' +
+    tags.innerHTML = `<div class="ctags__row"><span class="conds__label">상황</span><button type="button" class="chip chip--cond${sel.length ? '' : ' on'}" data-clear aria-pressed="${!sel.length}" title="태그를 하나도 안 켜면 모든 판정의 평균을 씁니다">평균</button>${grp('situation').map(chip).join('')}</div>` +
       `<details class="ctags__more"${onExtra || tags.dataset.open ? ' open' : ''}><summary>영웅 특전·스킬 ${extra.length}개${onExtra ? ` (${onExtra}개 켬)` : ''}</summary><div class="ctags__row">${extra.map(chip).join('')}</div></details>`;
   }
   function setCond(ids) {

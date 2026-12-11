@@ -303,9 +303,9 @@
       const e = T && (T.Esrc.get(`${a}>${b}`) || T.Esrc.get(`${b}>${a}`)); if (e && e.cond) used++; }
     const chip = (c, key, on) => `<button type="button" class="chip chip--cond${on ? ' on' : ''}" data-${key}="${esc(c.id)}" aria-pressed="${on}" title="${esc(c.desc)} (상성 ${c.pairs}쌍)">${esc(c.name)}</button>`;
     const any = state.cs.length || state.ck.length;
-    $('#conds').innerHTML = `<span class="conds__label">상황</span>` + sits.map((c) => chip(c, 'cs', state.cs.includes(c.id))).join('') +
+    $('#conds').innerHTML = `<span class="conds__label">상황</span><button type="button" class="chip chip--cond${any ? '' : ' on'}" data-clear aria-pressed="${!any}" title="태그를 하나도 안 켜면 모든 판정의 평균을 씁니다">평균</button>` + sits.map((c) => chip(c, 'cs', state.cs.includes(c.id))).join('') +
       (hs.length ? `<span class="conds__label">특전·스킬</span>` + hs.map((c) => chip(c, 'ck', state.ck.includes(c.id))).join('') : '') +
-      (any ? `<button type="button" class="chip chip--clear" data-clear title="모든 상황 끄기">✕ 평균으로</button><span class="conds__now">이 조합에 ${used}칸 적용</span>` : '<span class="conds__now dim">여러 개 고를 수 있어요. 안 고르면 평균</span>');
+      (any ? `<span class="conds__now dim">이 조합에 ${used}칸 적용</span>` : '');
   }
 
   // ---------- URL 상태 ----------
